@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1070" viewBox="0 0 1320 1070" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">MeasureTrue v0.2 architecture</title>
+<desc id="desc">The Oracle approves the reference. The shared replay engine gives permitted evidence to testers. An optional blind reviewer assesses every obligation in isolation. Scoring joins frozen judgments with the reference only after assessment.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="7" markerHeight="7"><path d="M0 0L10 5L0 10Z" fill="#57758a"/></marker><marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="7" markerHeight="7"><path d="M0 0L10 5L0 10Z" fill="#6746a5"/></marker></defs>
+<rect x="0" y="0" width="1320" height="1070" rx="0" fill="#f5f9fb" stroke="#f5f9fb" stroke-width="2"/>
+<rect x="0" y="0" width="1320" height="109" rx="0" fill="#102c3e" stroke="#102c3e" stroke-width="2"/>
+<text x="42" y="45" fill="#fff" font-size="29" font-weight="700" >MeasureTrue</text>
+<text x="236" y="45" fill="#5ee4cd" font-size="29" font-weight="600" >v0.2</text>
+<text x="42" y="81" fill="#c4dce5" font-size="21" font-weight="400" >Local architecture  /  Customer Returns</text>
+<text x="1276" y="65" fill="#5ee4cd" font-size="18" font-weight="700" text-anchor="end" letter-spacing="2">REPLAY  +  MEASURE</text>
+<rect x="40" y="139" width="410" height="114" rx="16" fill="#ffffff" stroke="#c6d8df" stroke-width="2"/>
+<text x="62" y="175" fill="#123147" font-size="23" font-weight="700" >React workbench</text>
+<text x="62" y="208" fill="#415d71" font-size="19" font-weight="400" >Oracle, editor, runs and results</text>
+<text x="62" y="236" fill="#415d71" font-size="19" font-weight="400" >English and code share one definition.</text>
+<rect x="502" y="139" width="340" height="114" rx="16" fill="#ffffff" stroke="#c6d8df" stroke-width="2"/>
+<text x="524" y="175" fill="#123147" font-size="23" font-weight="700" >Fastify API</text>
+<text x="524" y="208" fill="#415d71" font-size="19" font-weight="400" >REST and OpenAPI</text>
+<text x="524" y="236" fill="#415d71" font-size="19" font-weight="400" >Checks versions and access.</text>
+<rect x="894" y="139" width="386" height="114" rx="16" fill="#ffffff" stroke="#c6d8df" stroke-width="2"/>
+<text x="916" y="175" fill="#123147" font-size="23" font-weight="700" >Browser-free harness</text>
+<text x="916" y="208" fill="#415d71" font-size="19" font-weight="400" >Calls the same engine directly.</text>
+<text x="916" y="236" fill="#415d71" font-size="19" font-weight="400" >Uses saved evidence in CI.</text>
+<rect x="24" y="294" width="1272" height="652" rx="20" fill="#ebf2f5" stroke="#ccdbe1" stroke-width="2"/>
+<path d="M450 195H500" fill="none" stroke="#57758a" stroke-width="3"  marker-end="url(#arrow)"/>
+<path d="M672 253V346" fill="none" stroke="#57758a" stroke-width="3"  marker-end="url(#arrow)"/>
+<path d="M1087 253V273H840V346" fill="none" stroke="#57758a" stroke-width="3"  marker-end="url(#arrow)"/>
+<path d="M572 253V273H374V346" fill="none" stroke="#57758a" stroke-width="3"  marker-end="url(#arrow)"/>
+<text x="49" y="329" fill="#415d71" font-size="16" font-weight="700" letter-spacing="2">ONE LOCAL NODE.JS BACKEND</text>
+<rect x="48" y="348" width="365" height="158" rx="16" fill="#e1f7f1" stroke="#8ac9ba" stroke-width="2"/>
+<text x="70" y="384" fill="#007569" font-size="23" font-weight="700" >01   Oracle approval</text>
+<text x="70" y="417" fill="#415d71" font-size="19" font-weight="400" >Group and edit the checks.</text>
+<text x="70" y="445" fill="#415d71" font-size="19" font-weight="400" >A human approves the reference</text>
+<text x="70" y="473" fill="#415d71" font-size="19" font-weight="400" >for a specific test revision.</text>
+<rect x="477" y="348" width="792" height="158" rx="16" fill="#e1f7f1" stroke="#8ac9ba" stroke-width="2"/>
+<text x="499" y="384" fill="#007569" font-size="23" font-weight="700" >02   Shared replay engine</text>
+<text x="499" y="417" fill="#415d71" font-size="19" font-weight="400" >Pin the approved revision and starting data.</text>
+<text x="499" y="445" fill="#415d71" font-size="19" font-weight="400" >Run from step 1 to a chosen step or to the end.</text>
+<text x="499" y="473" fill="#415d71" font-size="19" font-weight="400" >Capture saved AUT replies, records and step status.</text>
+<path d="M413 428H474" fill="none" stroke="#57758a" stroke-width="3"  marker-end="url(#arrow)"/>
+<path d="M231 506V577" fill="none" stroke="#6746a5" stroke-width="3"  marker-end="url(#purple)"/>
+<path d="M678 506V577" fill="none" stroke="#57758a" stroke-width="3"  marker-end="url(#arrow)"/>
+<path d="M1080 506V577" fill="none" stroke="#6746a5" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#purple)"/>
+<text x="485" y="553" fill="#415d71" font-size="18" font-weight="600" >Permitted evidence</text>
+<text x="890" y="553" fill="#6746a5" font-size="18" font-weight="600" >Isolated evidence</text>
+<rect x="48" y="579" width="365" height="142" rx="16" fill="#f4f0ff" stroke="#c4b2e4" stroke-width="2"/>
+<text x="70" y="615" fill="#6746a5" font-size="23" font-weight="700" >Approved reference</text>
+<text x="70" y="648" fill="#415d71" font-size="19" font-weight="400" >Keep expected judgments hidden</text>
+<text x="70" y="676" fill="#415d71" font-size="19" font-weight="400" >from testing and review.</text>
+<text x="70" y="704" fill="#415d71" font-size="19" font-weight="400" >Reveal only after grades are saved.</text>
+<rect x="477" y="579" width="362" height="142" rx="16" fill="#fff" stroke="#a8c5e3" stroke-width="2"/>
+<text x="499" y="615" fill="#235dab" font-size="23" font-weight="700" >03   Testing profile</text>
+<text x="499" y="648" fill="#415d71" font-size="19" font-weight="400" >TP0 runs deterministic checks.</text>
+<text x="499" y="676" fill="#415d71" font-size="19" font-weight="400" >TP1 assesses the evidence.</text>
+<text x="499" y="704" fill="#415d71" font-size="19" font-weight="400" >Save each original finding.</text>
+<rect x="890" y="579" width="379" height="142" rx="16" fill="#f4f0ff" stroke="#c4b2e4" stroke-width="2"/>
+<text x="912" y="615" fill="#6746a5" font-size="23" font-weight="700" >RP1d   ·   Research option</text>
+<text x="912" y="648" fill="#415d71" font-size="19" font-weight="400" >Establish facts from records.</text>
+<text x="912" y="676" fill="#415d71" font-size="19" font-weight="400" >Review every check blind.</text>
+<text x="912" y="704" fill="#415d71" font-size="19" font-weight="400" >Save findings independently.</text>
+<path d="M231 721V838H474" fill="none" stroke="#6746a5" stroke-width="3"  marker-end="url(#purple)"/>
+<text x="67" y="800" fill="#6746a5" font-size="18" font-weight="600" >Scoring only</text>
+<path d="M658 721V772" fill="none" stroke="#57758a" stroke-width="3"  marker-end="url(#arrow)"/>
+<path d="M1080 721V772" fill="none" stroke="#6746a5" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#purple)"/>
+<rect x="477" y="774" width="792" height="146" rx="16" fill="#ffffff" stroke="#c6d8df" stroke-width="2"/>
+<text x="499" y="810" fill="#123147" font-size="23" font-weight="700" >04   Score and compare</text>
+<text x="499" y="843" fill="#415d71" font-size="19" font-weight="400" >Join saved findings with the reference, one obligation at a time.</text>
+<text x="499" y="871" fill="#415d71" font-size="19" font-weight="400" >Show coverage, false passes, false fails and unresolved checks.</text>
+<text x="499" y="899" fill="#415d71" font-size="19" font-weight="400" >Compare checker revisions, elapsed time, calls, tokens and cost.</text>
+<rect x="40" y="972" width="1240" height="68" rx="16" fill="#102c3e" stroke="#102c3e" stroke-width="2"/>
+<text x="63" y="1014" fill="#69e3cc" font-size="22" font-weight="700" >SQLite + local artifacts</text>
+<text x="333" y="1014" fill="#ffffff" font-size="20" font-weight="400" >Test revisions, approvals, evidence, findings, attempts and performance history</text>
+</svg>

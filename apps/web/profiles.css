@@ -1,0 +1,124 @@
+.pfTabs,
+.pfAction,
+.pfLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pfTabs {
+  margin: 0 0 18px;
+  border-bottom: 1px solid #d7e4e5;
+}
+.pfTabs button {
+  padding: 9px 15px;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+.pfTabs button[aria-pressed="true"] {
+  border-color: var(--teal);
+  color: var(--teal);
+  font-weight: 650;
+}
+@media (max-width: 560px) {
+  .pfTabs {
+    gap: 4px;
+  }
+  .pfTabs button {
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+}
+.pfGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 174px), 1fr));
+  gap: 9px;
+  margin: 8px 0 18px;
+}
+.pfPage .runChoice {
+  padding: 12px;
+  border: 1px solid #dae6ea;
+  border-radius: 10px;
+  gap: 8px;
+}
+.pfPage .runChoice:has(input:checked),
+.pfSelected {
+  background: #ebfaf6;
+  border-color: #60ac9d;
+}
+.pfPage .runChoice:has(input:disabled) {
+  background: #f4f6f7;
+  opacity: 0.72;
+}
+.pfPage select {
+  padding: 8px 12px;
+  border: 1px solid #afc3cb;
+  border-radius: 7px;
+  background: white;
+  font-size: 14px;
+  max-width: 100%;
+}
+.pfAction {
+  justify-content: space-between;
+  background: #f0f6fa;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.pfScroll {
+  overflow: auto;
+  margin: 10px 0 22px;
+}
+.pfPage table {
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.pfPage td,
+.pfPage th {
+  padding: 9px;
+  border-bottom: 1px solid #dce6e9;
+  text-align: left;
+  vertical-align: top;
+}
+.pfPage th {
+  color: #476173;
+  font-size: 12px;
+  background: #f5f8fa;
+}
+.pfPage td:first-child {
+  min-width: 178px;
+}
+.pfPage td:not(:first-child) {
+  white-space: nowrap;
+}
+.pfPage td button,
+.pfPage summary,
+.pfLink {
+  color: var(--teal);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.pfPage details p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0;
+}
+.pfPage .runHead {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pfPage fieldset {
+  border: none;
+  padding: 0;
+}
+.pfPage .runHead label {
+  font-size: 14px;
+}
+.pfPage input {
+  accent-color: var(--teal);
+}

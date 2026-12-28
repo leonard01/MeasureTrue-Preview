@@ -1,0 +1,196 @@
+.vc {
+  min-width: 0;
+}
+.vc .mtCounts b {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.vcBar,
+.vcSwitch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vcSwitch {
+  background: #edf3f6;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+  font-size: 14px;
+}
+.vcSwitch button {
+  padding: 8px 12px;
+  border-radius: 7px;
+  color: #415a6d;
+  font-weight: 600;
+}
+.vcSwitch button[aria-pressed="true"] {
+  background: white;
+  color: var(--teal);
+  box-shadow: 0 1px 4px #1a455328;
+}
+.vc .vcBar + h2 {
+  margin-top: 19px;
+}
+.vcSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 14px 0 20px;
+}
+.vcSplit > * {
+  min-width: 0;
+}
+.vcImpact,
+.vcProposal,
+.vcSplit article {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f3f7fa;
+}
+.vc .vcSplit article h3 {
+  margin: 0 0 8px;
+}
+.vcImpact {
+  background: #fff6e8;
+  color: #713907;
+}
+.vc .vcImpact p:last-child {
+  margin-bottom: 0;
+}
+.vc blockquote {
+  background: #edf6f6;
+  color: #164347;
+  border-left: 3px solid #309a91;
+  padding: 13px 16px;
+  margin: 12px 0;
+  border-radius: 0 8px 8px 0;
+}
+.vc summary {
+  padding: 11px 0;
+  font-weight: 600;
+  color: var(--teal);
+  font-size: 14px;
+}
+.vcCase,
+.vcMutation,
+.vc details details {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+}
+.vc .vcCase[open] {
+  padding: 6px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.vc pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow: auto;
+  font-size: 13px;
+}
+.vcLine,
+.vcGrades > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(62px, 17%));
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.vcMutation summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vcMutation summary:before {
+  content: "▸";
+}
+.vcMutation[open] > summary:before {
+  content: "▾";
+}
+.vcMutation .vcLine {
+  border: 0;
+  flex: 1;
+  padding: 0;
+}
+.vcLine > :not(:first-child),
+.vcGrades > div > :not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vcGrades > div {
+  grid-template-columns: 1.3fr 1fr repeat(3, 0.75fr);
+}
+.vc .vcWrong {
+  color: #a33727;
+}
+.vc .vcOpen {
+  color: #905506;
+}
+.vc .actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vcProposal label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+.vcProposal select,
+.vcProposal textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid #bfcdd8;
+  background: white;
+  margin-top: 6px;
+  font-weight: 400;
+}
+@media (max-width: 820px) {
+  .vcSplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .vc .mtCounts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vc .mtFocus {
+    padding: 16px;
+  }
+  .vc .vcSwitch {
+    width: 100%;
+  }
+  .vcSwitch button {
+    flex: 1;
+    font-size: 13px;
+    padding: 6px;
+  }
+  .vcLine,
+  .vcGrades > div {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .vc .vcCase[open] {
+    padding: 4px;
+  }
+  .vc .vcGrades > div {
+    grid-template-columns: 1.1fr 1fr repeat(3, 0.7fr);
+  }
+  .vc .vcSplit article {
+    padding: 12px;
+  }
+  .vcMutation summary {
+    gap: 4px;
+  }
+  .vc .mtCounts b {
+    font-size: 20px;
+  }
+}

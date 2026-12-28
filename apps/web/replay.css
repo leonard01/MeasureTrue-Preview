@@ -1,0 +1,202 @@
+.wfGrid {
+  display: grid;
+  grid-template-columns: minmax(330px, 2fr) minmax(0, 3fr);
+  gap: 18px;
+  align-items: start;
+}
+.wfResults {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.wfPage h2,
+.wfButtons,
+.wfMetrics,
+.wfGrade {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.wfPage .runHead {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+.wfPage select,
+.wfPage input:not([type="checkbox"]),
+.wfPage textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #bccfd4;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 400;
+  font-size: 14px;
+  display: block;
+  margin: 6px 0;
+}
+.wfPage .runHead select {
+  width: auto;
+}
+.wfPage label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 13px 0;
+}
+.wfSteps {
+  margin: 18px 0;
+}
+.wfSteps button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.wfSteps button span {
+  border-radius: 50%;
+  background: #edf2f6;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+.wfSteps button[aria-pressed="true"],
+.wfDiff {
+  background: #e9f9f6;
+  border-color: var(--teal);
+}
+.wfSteps button[aria-pressed="true"] span {
+  background: var(--teal);
+  color: white;
+}
+.wfSteps svg {
+  margin-left: auto;
+  color: var(--teal);
+}
+.wfPage small {
+  color: var(--muted);
+  display: block;
+}
+.wfPage summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--teal);
+  padding: 9px 0;
+}
+.wfPage pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  margin: 8px 0;
+  max-height: 360px;
+  overflow: auto;
+}
+.wfMetrics,
+.wfDiff {
+  padding: 14px;
+  border-radius: 9px;
+  background: #edf6fc;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.wfMetrics,
+.wfGrade {
+  justify-content: space-between;
+}
+.wfGrade,
+.wfTrace {
+  padding: 9px 0;
+  border-bottom: 1px solid #e0e9ed;
+  font-size: 14px;
+}
+.wfPage .panel {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .wfGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wfPage .runHead select {
+    width: 100%;
+  }
+}
+.wfPage fieldset.panel {
+  margin: 0;
+}
+.wfPage fieldset:disabled {
+  opacity: 0.58;
+}
+.wfLink {
+  font-weight: 600;
+  color: var(--teal);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.wfLink[aria-pressed="true"] {
+  border-bottom: 2px solid var(--teal);
+}
+.wfCondition {
+  border-left: 3px solid #bcdad8;
+  padding: 4px 0 4px 12px;
+  margin: 8px 0;
+}
+.wfCondition .wfButtons select {
+  width: auto;
+  flex: 1;
+  min-width: 100px;
+}
+.wfEdit .wfTrace {
+  background: #f7fafb;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+.wfEdit p {
+  padding: 3px 0 9px;
+}
+.wfPage .wfButtons {
+  margin: 8px 0;
+}
+.studyCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+  gap: 14px;
+}
+.studyCards article {
+  border: 1px solid #cfdfe3;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-variant-numeric: tabular-nums;
+}
+.studyCards hr {
+  margin: 12px 0;
+  border-color: #dce6e9;
+}
+.studyCards small {
+  display: block;
+  margin-top: 10px;
+}
+.studyError {
+  color: #a33524;
+}
+.study details {
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+.study .pfScroll {
+  max-width: 100%;
+}
+.study {
+  min-width: 0;
+}

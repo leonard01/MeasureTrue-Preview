@@ -1,0 +1,68 @@
+.vi > section {
+  min-width: 0;
+}
+.vi .viScroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 16px 0;
+}
+.vi table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.vi th,
+.vi td {
+  padding: 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.vi th:first-child {
+  text-align: left;
+}
+.vi thead {
+  background: #edf3f6;
+  color: #415a6d;
+}
+.vi td.vcWrong,
+.vi td.vcOpen {
+  font-weight: bold;
+  background: #fff6e8;
+}
+.viTabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.viTabs button {
+  border: 1px solid #c2d4dc;
+  padding: 9px 16px;
+  border-radius: 8px;
+  color: #365571;
+  font-weight: 600;
+}
+.viTabs button[aria-pressed="true"] {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+.vi pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 820px) {
+  .viTabs button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .vi th,
+  .vi td {
+    padding: 9px;
+  }
+  .vi .vcSwitch {
+    flex-wrap: wrap;
+  }
+}

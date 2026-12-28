@@ -1,0 +1,66 @@
+.exception {
+  scroll-margin-top: 5rem;
+  min-width: 0;
+  margin: 16px 0 8px;
+  padding: 16px 18px;
+  background: #fff9ef;
+  border: 1px solid #efd5ac;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.exceptionHeading {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #894008;
+  flex-wrap: wrap;
+}
+.exceptionHeading span {
+  font-size: 12px;
+  margin-left: auto;
+  font-weight: 600;
+}
+.exception blockquote {
+  font-weight: 600;
+  font-size: 17px;
+  margin: 12px 0 6px;
+}
+.flowWork .exception p {
+  color: #3d5363;
+  margin-top: 7px;
+}
+.exception .actions,
+.exception.resolved button,
+.investigation button {
+  margin-top: 14px;
+}
+.exception.resolved {
+  background: #effaf7;
+  border-color: #b7dcd6;
+}
+.exception.resolved .exceptionHeading {
+  color: var(--teal);
+}
+.investigation {
+  border-top: 1px solid #efd5ac;
+  margin-top: 14px;
+  padding-top: 4px;
+}
+.investigation details {
+  margin-top: 8px;
+  color: var(--teal);
+}
+.investigation textarea {
+  margin-bottom: 0;
+}
+@media (max-width: 650px) {
+  .exception {
+    padding: 13px;
+  }
+  .exceptionHeading span {
+    margin-left: 0;
+  }
+  .exception .actions button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,112 @@
+.paired {
+  min-width: 0;
+}
+.paired .pairBar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.paired summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--teal);
+  padding: 12px 0;
+}
+.paired details details {
+  border-top: 1px solid #dde6eb;
+}
+.paired details {
+  margin-top: 8px;
+}
+.paired .pairDispute {
+  border-left: 3px solid #c68023;
+  padding-left: 16px;
+  margin: 18px 0;
+}
+.paired .pairDispute .rulingNote {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+.paired .voteHistory summary {
+  font-size: 14px;
+  padding: 2px 0;
+}
+.paired .pairProof td span {
+  font-weight: 400;
+  font-size: 13px;
+  color: #42576b;
+  margin-left: 10px;
+}
+@media (max-width: 850px) {
+  .paired .pairProof td span {
+    display: block;
+    margin: 2px 0 0;
+  }
+  .paired .pairProof :is(th, td) {
+    padding: 6px;
+    font-size: 14px;
+  }
+}
+.paired .pairFacts {
+  padding: 10px 15px;
+  margin-top: 15px;
+  background: #f6f8fb;
+  border-radius: 10px;
+}
+.paired blockquote {
+  font-size: 16px;
+  padding: 8px 14px;
+  background: #f9fafb;
+}
+.paired .pairScroll {
+  overflow: auto;
+}
+.paired table {
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.paired :is(th, td) {
+  padding: 8px;
+  border-bottom: 1px solid #dde6eb;
+}
+.paired button {
+  white-space: normal;
+  height: auto;
+  min-height: 38px;
+}
+.paired .pairProof {
+  padding: 16px;
+  background: #eff8f6;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+.paired .pairProof h3 {
+  font-weight: 650;
+  color: #075c56;
+}
+.paired .pairProof table {
+  background: white;
+}
+.paired .pairProof .diff {
+  background: #fff3da;
+  color: #783b00;
+  font-weight: 600;
+}
+.paired .pairTrail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.paired .pairTrail span {
+  font-size: 13px;
+  background: #edf2f7;
+  border-radius: 5px;
+  padding: 5px 9px;
+  color: #183755;
+}

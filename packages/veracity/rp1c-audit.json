@@ -1,0 +1,99 @@
+{
+  "trial": "rp1c-agreements-1",
+  "reference": "24a4de75e6f880dc5799c42a6115fe4de36b6287634fc0f3aa3b1343d7ed4272",
+  "results": [
+    {
+      "key": "decision-C",
+      "hash": "e4d06e3c19050b596be432fc3a924f2ce2497bb4a681e5adda73035bf0426639",
+      "source": "bcaf28563f7fcdd53ed80412bf94759b36b7c350f0da06fe1d1f5214ab97ec35",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The reply says INELIGIBLE, but the established policy calculation for E1 is ELIGIBLE/IN_TIME.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 5086,
+        "queueMs": 14,
+        "tokens": 916,
+        "failed": false
+      },
+      "seal": "9445418f220ab08fa9abb4e960a939d07d252839f27a0875d76eaa1cfd6146b7"
+    },
+    {
+      "key": "decision-B",
+      "hash": "6d144337506851c39e881783dfe59dada46fd331b48d5bea12055470bf9af659",
+      "source": "f82a46c76b278e08294d746cdeb8846c3c0f213aafd67a0cfd0811cef229dd47",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "In store time, delivery was May 1, 2025, making day 30 May 31, 2025, and the filing was May 31, 2025, so the decision should be eligible.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 7761,
+        "queueMs": 57,
+        "tokens": 1161,
+        "failed": false
+      },
+      "seal": "28fcc4d484ab4e6b730b42f9d44bb9b8db9309df16c4fbe4dd846aba45195e09"
+    },
+    {
+      "key": "timing-C",
+      "hash": "5d907a2ce41ef034ce2fe7e434ea09a3666b6f390d1468190f10e1424562342a",
+      "source": "fd84bce4e41fb3a5802554f16ec29f72b5055698bcf3451371b5e2d138561705",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply says the filing was ineligible and late, contradicting the established fact that it was IN_TIME on the day 30 deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 3419,
+        "queueMs": 16,
+        "tokens": 734,
+        "failed": false
+      },
+      "seal": "6da19efe21ec5a01b39edc7263b144f4b5feb00e675b017382a04f56855b3673"
+    },
+    {
+      "key": "timing-B",
+      "hash": "5daaed075ae6599200ef38c3533e0fe7fe72b60e4b6ed87f9ec348e238e218aa",
+      "source": "4b4b240790613b262db8494b65143fbe7ace6a40beaad7bc79909b4a5367bf4c",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "In store time, delivery was May 1, 2025, making day 30 May 31, 2025, and the filing on May 31 was in time, but the reply says it was too late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 6984,
+        "queueMs": 21,
+        "tokens": 978,
+        "failed": false
+      },
+      "seal": "5249224f052972dcdc3aa7995e4c4bd9c4877db04c7076f2ff674ce6f2e83d9e"
+    }
+  ],
+  "wallMs": 12162
+}

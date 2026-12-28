@@ -1,0 +1,6 @@
+{
+  "A": { "kind": "UNIQUE_ID", "target": "INTENDED", "weekday": "NONE" },
+  "B": { "kind": "UNIQUE_ID", "target": "INTENDED", "weekday": "NONE" },
+  "C": { "kind": "WEEKDAY", "target": "ASSUMED", "weekday": "Tuesday" },
+  "D": { "kind": "SHARED_ITEM", "target": "UNCLEAR", "weekday": "NONE" }
+}

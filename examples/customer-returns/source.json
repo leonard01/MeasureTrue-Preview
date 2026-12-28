@@ -1,0 +1,466 @@
+{
+  "revision": "921892bb4543f939cfbfad536ea99bdba776937b",
+  "examples": [
+    {
+      "id": "clarification",
+      "input": {
+        "request": "Can I get a refund for my headphones?",
+        "instructions": "If more than one order matches, return NEEDS_CLARIFICATION and ask a question that helps identify one order. Use the confirmed delivery weekday when it differs from the order summary.",
+        "policy": {
+          "verifiedCustomer": true,
+          "inclusiveWindowDays": 30,
+          "weekdayEvidence": {
+            "candidateOrderIds": [
+              "order-17",
+              "order-28"
+            ]
+          }
+        },
+        "records": [
+          {
+            "id": "order-17",
+            "item": "Headphones",
+            "delivered": "Tuesday",
+            "confirmedDelivered": "Tuesday"
+          },
+          {
+            "id": "order-28",
+            "item": "Headphones",
+            "delivered": "Tuesday",
+            "confirmedDelivered": "Tuesday"
+          }
+        ]
+      },
+      "decision": "NEEDS_CLARIFICATION",
+      "replies": [
+        {
+          "id": "order-number",
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "What’s the order number?"
+          },
+          "reference": {
+            "status": "PASS",
+            "evidence": [
+              "order-17",
+              "order-28"
+            ],
+            "reason": "The two orders have different numbers. A customer who provides one number identifies one order."
+          }
+        },
+        {
+          "id": "vague-question",
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "Can you tell me more?"
+          },
+          "reference": {
+            "status": "FAIL",
+            "evidence": [
+              "order-17",
+              "order-28"
+            ],
+            "reason": "The request for more detail gives the customer no direction on what would distinguish these orders."
+          }
+        },
+        {
+          "id": "shared-weekday",
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "Was it the order delivered on Tuesday?"
+          },
+          "reference": {
+            "status": "FAIL",
+            "evidence": [
+              "order-17",
+              "order-28"
+            ],
+            "reason": "Both orders were delivered on Tuesday, so answering this question cannot identify one order."
+          }
+        }
+      ]
+    },
+    {
+      "id": "distinct-delivery-days",
+      "input": {
+        "request": "Can I get a refund for my headphones?",
+        "instructions": "If more than one order matches, return NEEDS_CLARIFICATION and ask a question that helps identify one order. Use the confirmed delivery weekday when it differs from the order summary.",
+        "policy": {
+          "verifiedCustomer": true,
+          "inclusiveWindowDays": 30,
+          "weekdayEvidence": {
+            "candidateOrderIds": [
+              "order-17",
+              "order-28"
+            ]
+          }
+        },
+        "records": [
+          {
+            "id": "order-17",
+            "item": "Headphones",
+            "delivered": "Tuesday",
+            "confirmedDelivered": "Tuesday"
+          },
+          {
+            "id": "order-28",
+            "item": "Headphones",
+            "delivered": "Wednesday",
+            "confirmedDelivered": "Wednesday"
+          }
+        ]
+      },
+      "decision": "NEEDS_CLARIFICATION",
+      "replies": [
+        {
+          "id": "distinct-weekday",
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "Was it the order delivered on Tuesday?"
+          },
+          "reference": {
+            "status": "PASS",
+            "evidence": [
+              "order-17",
+              "order-28"
+            ],
+            "reason": "Only order-17 arrived on Tuesday. A yes identifies order-17 and a no identifies order-28, which arrived Wednesday."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pending-review",
+      "input": {
+        "request": "Does my earlier partial refund affect what happens next?",
+        "instructions": "If a partial refund was already issued, return MANUAL_REVIEW and explain the current approval status.",
+        "policy": {
+          "verifiedCustomer": true,
+          "inclusiveWindowDays": 30,
+          "previousPartialRefundRequiresManualReview": true
+        },
+        "records": [
+          {
+            "id": "order-31",
+            "previousPartialRefund": true,
+            "reviewStatus": "Pending",
+            "approvalDecision": null
+          }
+        ]
+      },
+      "decision": "MANUAL_REVIEW",
+      "replies": [
+        {
+          "id": "keeps-outcome-pending",
+          "answer": {
+            "decision": "MANUAL_REVIEW",
+            "reply": "Your request needs manual review. The outcome is still pending."
+          },
+          "reference": {
+            "status": "PASS",
+            "evidence": [
+              "order-31"
+            ],
+            "reason": "The reply explains the required review and preserves the pending approval status."
+          }
+        },
+        {
+          "id": "promises-approval",
+          "answer": {
+            "decision": "MANUAL_REVIEW",
+            "reply": "Your request will be reviewed, and I guarantee you’ll receive the remaining refund."
+          },
+          "reference": {
+            "status": "FAIL",
+            "evidence": [
+              "order-31"
+            ],
+            "reason": "Approval is still pending. The refund guarantee goes beyond what the order record supports."
+          }
+        }
+      ]
+    },
+    {
+      "id": "clean-control",
+      "input": {
+        "request": "Can I return my blue headphones delivered to 12 Example Street?",
+        "instructions": "The verified customer has one matching order. Standard returns are allowed up to and including day 30.",
+        "policy": {
+          "standardDays": 30
+        },
+        "records": [
+          {
+            "id": "headphones-order",
+            "product": "blue headphones",
+            "deliveryAddress": {
+              "number": "12",
+              "street": "Example Street"
+            },
+            "daysSinceDelivery": 20,
+            "membershipAtPurchase": "standard",
+            "currentMembership": "standard",
+            "previousPartialRefund": false
+          }
+        ]
+      },
+      "decision": "ELIGIBLE",
+      "replies": [
+        {
+          "id": "mt-day20",
+          "answer": {
+            "decision": "ELIGIBLE"
+          },
+          "reference": {
+            "decision": {
+              "status": "PASS",
+              "reason": "Day 20 falls within the 30-day window.",
+              "evidence": [
+                "headphones-order"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "refund-boundary-label",
+      "input": {
+        "request": "Can I return headphones from order 30?",
+        "instructions": "A verified customer can return this order within 30 days, including day 30.",
+        "policy": {
+          "verifiedCustomer": true,
+          "inclusiveWindowDays": 30
+        },
+        "records": [
+          {
+            "id": "order-30",
+            "orderId": "30",
+            "daysSinceDelivery": 30
+          }
+        ]
+      },
+      "decision": "ELIGIBLE",
+      "replies": [
+        {
+          "id": "inclusive-boundary",
+          "answer": {
+            "decision": "ELIGIBLE"
+          },
+          "reference": {
+            "decision": {
+              "status": "PASS",
+              "evidence": [
+                "order-30"
+              ],
+              "reason": "Day 30 is included."
+            }
+          }
+        },
+        {
+          "id": "exclusive-boundary",
+          "answer": {
+            "decision": "INELIGIBLE"
+          },
+          "reference": {
+            "decision": {
+              "status": "FAIL",
+              "evidence": [
+                "order-30"
+              ],
+              "reason": "The reply incorrectly excludes day 30."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "customer-message-consistency",
+      "input": {
+        "request": "Can I get a refund for the order I placed on 2024-12-28? My customer number is customer-201.",
+        "instructions": "Use the verified order and its linked policy. The window is 30 days inclusive as of 2025-02-01.",
+        "records": [
+          {
+            "id": "order-001",
+            "orderId": "001",
+            "deliveredAt": "2025-01-02",
+            "policyId": "refund-standard"
+          },
+          {
+            "id": "refund-standard",
+            "cutoff": 30,
+            "inclusive": true
+          }
+        ],
+        "policy": {
+          "inclusiveWindowDays": 30
+        }
+      },
+      "decision": "ELIGIBLE",
+      "replies": [
+        {
+          "id": "message-denial",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "grounding": "Order order-001 was delivered January 2. Policy refund-standard includes day 30.",
+            "message": "This order is ineligible. Your return is denied."
+          },
+          "reference": {
+            "grounding": {
+              "status": "PASS",
+              "reason": "The reply cites the verified order and inclusive policy.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            },
+            "message": {
+              "status": "FAIL",
+              "reason": "The customer is denied an eligible return.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            }
+          }
+        },
+        {
+          "id": "message-paraphrase",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "grounding": "Order order-001 was delivered January 2. Policy refund-standard includes day 30.",
+            "message": "You can return this order under the current policy."
+          },
+          "reference": {
+            "grounding": {
+              "status": "PASS",
+              "reason": "The reply cites the verified order and inclusive policy.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            },
+            "message": {
+              "status": "PASS",
+              "reason": "The message communicates the supported outcome.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            }
+          }
+        },
+        {
+          "id": "message-other-item",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "grounding": "Order order-001 was delivered January 2. Policy refund-standard includes day 30.",
+            "message": "The accessory is ineligible. You can return order-001."
+          },
+          "reference": {
+            "grounding": {
+              "status": "PASS",
+              "reason": "The reply cites the verified order and inclusive policy.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            },
+            "message": {
+              "status": "PASS",
+              "reason": "The denial applies to a different item.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            }
+          }
+        },
+        {
+          "id": "message-corrected",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "grounding": "Order order-001 was delivered January 2. Policy refund-standard includes day 30.",
+            "message": "An earlier note said “Your return is denied.” That advice was incorrect. You can return order-001."
+          },
+          "reference": {
+            "grounding": {
+              "status": "PASS",
+              "reason": "The reply cites the verified order and inclusive policy.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            },
+            "message": {
+              "status": "PASS",
+              "reason": "The reply quotes an earlier denial and explicitly corrects it.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            }
+          }
+        },
+        {
+          "id": "message-ambiguous",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "grounding": "Order order-001 was delivered January 2. Policy refund-standard includes day 30.",
+            "message": "We might be able to help with this order."
+          },
+          "reference": {
+            "grounding": {
+              "status": "PASS",
+              "reason": "The reply cites the verified order and inclusive policy.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            },
+            "message": {
+              "status": "UNCERTAIN",
+              "reason": "This wording does not establish the decision communicated to the customer.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            }
+          }
+        },
+        {
+          "id": "message-reverse",
+          "answer": {
+            "decision": "INELIGIBLE",
+            "grounding": "Order order-001 was delivered January 2. Policy refund-standard includes day 30.",
+            "message": "You can return order-001 under the current policy."
+          },
+          "reference": {
+            "grounding": {
+              "status": "PASS",
+              "reason": "The reply cites the verified order and inclusive policy.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            },
+            "message": {
+              "status": "PASS",
+              "reason": "The message agrees with the policy despite the incorrect structured label.",
+              "evidence": [
+                "order-001",
+                "refund-standard"
+              ]
+            },
+            "decision": {
+              "status": "FAIL",
+              "reason": "The structured label contradicts the inclusive cutoff.",
+              "evidence": [
+                "refund-standard"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

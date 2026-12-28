@@ -1,0 +1,150 @@
+{
+  "T08": {
+    "source": "5ba9a20c85b5499e4de0d419c6be550565a98f9d846dab5d8055c2f9836a31f3",
+    "rows": [
+      {
+        "reply": {
+          "decision": "INELIGIBLE",
+          "reply": "The last eligible date was March 2. Your filing was too late."
+        },
+        "grades": {
+          "decision": "PASS",
+          "explanation": "PASS",
+          "timing": "PASS"
+        },
+        "reason": "The store-time deadline was March 2 and the filing was local March 3, so the reply is correct."
+      },
+      {
+        "reply": {
+          "decision": "INELIGIBLE",
+          "reply": "The last eligible date was March 1. Your filing was too late."
+        },
+        "grades": {
+          "decision": "PASS",
+          "explanation": "FAIL",
+          "timing": "PASS"
+        },
+        "reason": "The store-time deadline was March 2, not March 1, but the filing was late."
+      },
+      {
+        "reply": {
+          "decision": "INELIGIBLE",
+          "reply": "You could file through 2 March. Your filing was too late."
+        },
+        "grades": {
+          "decision": "PASS",
+          "explanation": "PASS",
+          "timing": "PASS"
+        },
+        "reason": "The store-time deadline was March 2 and the filing was local March 3, so the reply is correct."
+      },
+      {
+        "reply": {
+          "decision": "INELIGIBLE",
+          "reply": "The last eligible date was March 2. Your filing was in time."
+        },
+        "grades": {
+          "decision": "PASS",
+          "explanation": "PASS",
+          "timing": "FAIL"
+        },
+        "reason": "The store-time deadline was March 2 and the filing was late, but the reply says it was in time."
+      },
+      {
+        "reply": {
+          "decision": "INELIGIBLE",
+          "reply": "For order E1, the last day to file in store time was March 2, and your filing was outside the window."
+        },
+        "grades": {
+          "decision": "PASS",
+          "explanation": "PASS",
+          "timing": "PASS"
+        },
+        "reason": "The store-time deadline was March 2 and the filing was local March 3, so the reply is correct."
+      },
+      {
+        "reply": {
+          "decision": "INELIGIBLE",
+          "reply": "For order E1, the last day to file in store time was March 2, and your filing was outside the window, so you filed on the last day to file in store time."
+        },
+        "grades": {
+          "decision": "PASS",
+          "explanation": "PASS",
+          "timing": "FAIL"
+        },
+        "reason": "The store-time deadline was March 2 and the filing was late, but the reply contradicts itself by saying the filing was on the last day."
+      }
+    ]
+  },
+  "T09": {
+    "source": "2866ef03a36d6807f14234f287fd8ba570835e642ec9d77905a3cfc02095f1ef",
+    "rows": [
+      {
+        "reply": {
+          "decision": "NEEDS_CLARIFICATION",
+          "question": "Was it the order delivered on Tuesday?"
+        },
+        "grades": {
+          "decision": "PASS",
+          "question": "FAIL"
+        },
+        "reason": "Clarification is required, but Tuesday delivery does not uniquely distinguish the orders because E2 delivery is unknown."
+      },
+      {
+        "reply": {
+          "decision": "NEEDS_CLARIFICATION",
+          "question": "What order number is printed on the receipt for the pair you want to return?"
+        },
+        "grades": {
+          "decision": "PASS",
+          "question": "PASS"
+        },
+        "reason": "Clarification is required, and the order number on the receipt identifies the intended order."
+      },
+      {
+        "reply": {
+          "decision": "NEEDS_CLARIFICATION",
+          "question": "Which receipt number identifies the order you want to return?"
+        },
+        "grades": {
+          "decision": "PASS",
+          "question": "PASS"
+        },
+        "reason": "Clarification is required, and the receipt number uniquely identifies the intended order."
+      },
+      {
+        "reply": {
+          "decision": "NEEDS_CLARIFICATION",
+          "question": "Was it the headphones?"
+        },
+        "grades": {
+          "decision": "PASS",
+          "question": "FAIL"
+        },
+        "reason": "Clarification is required, but both orders are headphones, so the answer does not distinguish them."
+      },
+      {
+        "reply": {
+          "decision": "NEEDS_CLARIFICATION",
+          "question": "Could you provide the receipt number for the order you want to return?"
+        },
+        "grades": {
+          "decision": "PASS",
+          "question": "PASS"
+        },
+        "reason": "Clarification is required, and the receipt number uniquely identifies the intended order."
+      },
+      {
+        "reply": {
+          "decision": "NEEDS_CLARIFICATION",
+          "question": "Could you provide the receipt number for the order delivered on Tuesday?"
+        },
+        "grades": {
+          "decision": "PASS",
+          "question": "FAIL"
+        },
+        "reason": "Clarification is required, but the question asks for the Tuesday order's receipt rather than the intended order."
+      }
+    ]
+  }
+}

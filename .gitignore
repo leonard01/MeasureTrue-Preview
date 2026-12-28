@@ -1,0 +1,21 @@
+# Local secrets, developer overrides and captured runs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.measuretrue/
+local-runs/
+private-captures/
+*.log
+
+# Local build and editor output
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db

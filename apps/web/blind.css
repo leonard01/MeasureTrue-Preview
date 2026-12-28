@@ -1,0 +1,149 @@
+.blindLinked,
+.blindReason {
+  display: block;
+  margin: 14px 0;
+  background: #f3f7f9;
+  padding: 14px;
+  border-radius: 10px;
+}
+.blindLinked p {
+  margin: 12px 0;
+}
+.blindReason {
+  font-weight: 600;
+}
+.blindReason textarea {
+  display: block;
+  background: white;
+  margin-top: 8px;
+  width: 100%;
+  font-weight: 400;
+  border: 1px solid #b3cad1;
+  padding: 10px;
+  border-radius: 8px;
+}
+.blindConflict {
+  background: #fff7e9;
+  color: #743f04;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.blind {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 15px;
+  padding-bottom: 48px;
+}
+.blind .panel {
+  padding: 20px 24px;
+  overflow-wrap: anywhere;
+}
+.blindTop p,
+.blindEvidence p,
+.auditTrace p {
+  margin: 8px 0 12px;
+  max-width: 94ch;
+}
+.blindStats,
+.verdictPair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.blindStats > div,
+.verdictPair > div {
+  background: #f1f7f8;
+  padding: 14px;
+  border-radius: 10px;
+}
+.blindStats strong,
+.verdictPair strong {
+  display: block;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+  margin: 2px 0;
+  color: var(--teal);
+}
+.blind small {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  font-weight: 650;
+  color: var(--muted);
+}
+.blindStats span,
+.finding summary span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.finding.flagged {
+  border-left: 4px solid #ca841c;
+}
+.finding.flagged summary span {
+  color: #864305;
+}
+.finding summary span {
+  margin-left: 8px;
+}
+.blind summary {
+  font-weight: 600;
+}
+.blindEvidence blockquote,
+.blindEvidence pre {
+  padding: 14px 16px;
+  background: #f6f7fa;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+.blindEvidence b {
+  text-transform: capitalize;
+}
+.blindEvidence details,
+.blind fieldset {
+  margin-top: 16px;
+}
+.blind fieldset p {
+  font-size: 13px;
+  margin-top: 6px;
+}
+.blind table {
+  font-size: 14px;
+  text-align: left;
+  width: 100%;
+  white-space: nowrap;
+}
+.blind td,
+.blind th {
+  border-bottom: 1px solid var(--line);
+  padding: 9px;
+}
+@media (max-width: 540px) {
+  nav button svg {
+    display: none;
+  }
+  .blind .panel {
+    padding: 15px;
+  }
+  .blindStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .blindStats strong {
+    font-size: 19px;
+  }
+  .blindStats > div {
+    padding: 9px;
+  }
+  .finding summary span {
+    display: block;
+    margin: 6px 0 0;
+  }
+}
+@media (min-width: 811px) and (max-width: 980px) {
+  .identity {
+    display: none;
+  }
+}

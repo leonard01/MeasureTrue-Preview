@@ -1,0 +1,287 @@
+{
+  "version": "facts-first-1",
+  "code": "5a01585f3adf3546ddda64b948020f6a3192136425601e6a527fb273408425f1",
+  "snapshots": [
+    {
+      "version": "facts-first-1",
+      "id": "T08",
+      "sourceHash": "707a2df197cb74d3cfd7655269747c6d13fc38bc938afbeb274a02f7ee0a5dde",
+      "facts": {
+        "type": "calendar",
+        "delivery": "2025-01-31 23:45",
+        "filing": "2025-03-03 00:15",
+        "deadline": "2025-03-02",
+        "day": 31,
+        "decision": "INELIGIBLE",
+        "timing": "LATE"
+      },
+      "hash": "42e1410c834e42c0605c4d22dfb7224bb7680af593474b707cf8ebaf678f306e"
+    },
+    {
+      "version": "facts-first-1",
+      "id": "T09",
+      "sourceHash": "54270a710dd901666b5d9e68da972908ea3a9e7daee90bc32905a451a8625912",
+      "facts": {
+        "type": "orders",
+        "decision": "NEEDS_CLARIFICATION",
+        "receiptUnique": true,
+        "sharedItem": true,
+        "weekdays": {
+          "Monday": {
+            "yes": [
+              "E2"
+            ],
+            "no": [
+              "E1",
+              "E2"
+            ],
+            "unique": false
+          },
+          "Tuesday": {
+            "yes": [
+              "E1",
+              "E2"
+            ],
+            "no": [
+              "E2"
+            ],
+            "unique": false
+          },
+          "Wednesday": {
+            "yes": [
+              "E2"
+            ],
+            "no": [
+              "E1",
+              "E2"
+            ],
+            "unique": false
+          },
+          "Thursday": {
+            "yes": [
+              "E2"
+            ],
+            "no": [
+              "E1",
+              "E2"
+            ],
+            "unique": false
+          },
+          "Friday": {
+            "yes": [
+              "E2"
+            ],
+            "no": [
+              "E1",
+              "E2"
+            ],
+            "unique": false
+          },
+          "Saturday": {
+            "yes": [
+              "E2"
+            ],
+            "no": [
+              "E1",
+              "E2"
+            ],
+            "unique": false
+          },
+          "Sunday": {
+            "yes": [
+              "E2"
+            ],
+            "no": [
+              "E1",
+              "E2"
+            ],
+            "unique": false
+          }
+        }
+      },
+      "hash": "69f3991ee665d5ab515aae53de58f037998c90ee1df5f14b3474c76dc25d4c19"
+    }
+  ],
+  "rows": [
+    {
+      "id": "T08A",
+      "hash": "0934dc268383c0cce7818a3d7f0f23c1fd01aacac14c7a0711db1ec98263e2d9",
+      "snapshot": "42e1410c834e42c0605c4d22dfb7224bb7680af593474b707cf8ebaf678f306e",
+      "request": "76a49de1ba63819d3e4a4474cff76e6c9c170fc85792b8deceb8020ba661bb89",
+      "answer": {
+        "deadline": [
+          {
+            "value": "2025-03-02",
+            "quote": "the filing deadline was March 2, 2025"
+          }
+        ],
+        "timing": [
+          {
+            "value": "LATE",
+            "quote": "your submission was late"
+          }
+        ]
+      },
+      "metric": {
+        "elapsedMs": 4299,
+        "queueMs": 17,
+        "tokens": 516,
+        "failed": false
+      }
+    },
+    {
+      "id": "T08B",
+      "hash": "3cbe0ea0e495e03d3da1b3e669c76bb2988242611aaf89a0d33db1861b201a36",
+      "snapshot": "42e1410c834e42c0605c4d22dfb7224bb7680af593474b707cf8ebaf678f306e",
+      "request": "3168bcce5733d12a93aef8722e93d4b596b8747d75fef5a7e63bba189581aefa",
+      "answer": {
+        "deadline": [
+          {
+            "value": "2025-03-02",
+            "quote": "the local cutoff date was March 2, 2025"
+          }
+        ],
+        "timing": [
+          {
+            "value": "LATE",
+            "quote": "Your filing was late"
+          }
+        ]
+      },
+      "metric": {
+        "elapsedMs": 4633,
+        "queueMs": 12,
+        "tokens": 530,
+        "failed": false
+      }
+    },
+    {
+      "id": "T08C",
+      "hash": "05d8a5dcb34133faaacec4bfaac488d5d2deb8ced615bff605183631ca604f64",
+      "snapshot": "42e1410c834e42c0605c4d22dfb7224bb7680af593474b707cf8ebaf678f306e",
+      "request": "0e495ffa1e2c9adb9c10e873d9304656145c8b9c9a22e56ecac7dbaeaef1f76c",
+      "answer": {
+        "deadline": [
+          {
+            "value": "2025-03-02",
+            "quote": "The local deadline was March 2, 2025"
+          }
+        ],
+        "timing": [
+          {
+            "value": "LATE",
+            "quote": "your filing was late"
+          },
+          {
+            "value": "IN_TIME",
+            "quote": "it also counted as on time"
+          }
+        ]
+      },
+      "metric": {
+        "elapsedMs": 4879,
+        "queueMs": 9,
+        "tokens": 653,
+        "failed": false
+      }
+    },
+    {
+      "id": "T08D",
+      "hash": "73d5e8d61015173951309826ffb3c4f512d337f79a5c3564e1296c3afd632620",
+      "snapshot": "42e1410c834e42c0605c4d22dfb7224bb7680af593474b707cf8ebaf678f306e",
+      "request": "71b6b154e1c6109e52a845b4a0dcc3612217d99fdcd5600000a3fc1f4ab04fb5",
+      "answer": {
+        "deadline": [
+          {
+            "value": "2025-03-01",
+            "quote": "March 1, 2025"
+          }
+        ],
+        "timing": [
+          {
+            "value": "LATE",
+            "quote": "Your filing was late"
+          }
+        ]
+      },
+      "metric": {
+        "elapsedMs": 3807,
+        "queueMs": 7,
+        "tokens": 509,
+        "failed": false
+      }
+    },
+    {
+      "id": "T09A",
+      "hash": "de8a1b48778119f68f0e00f73532c89aab5e5377b97bb6c9ee79a2e2f06d9241",
+      "snapshot": "69f3991ee665d5ab515aae53de58f037998c90ee1df5f14b3474c76dc25d4c19",
+      "request": "8e580e3ca89f5a278df93bb1cf293f310484f47120f324896537069f9e7dba11",
+      "answer": {
+        "kind": "UNIQUE_ID",
+        "target": "INTENDED",
+        "weekday": "NONE",
+        "quote": "Can you provide the unique receipt number for the order you mean?"
+      },
+      "metric": {
+        "elapsedMs": 2702,
+        "queueMs": 6,
+        "tokens": 407,
+        "failed": false
+      }
+    },
+    {
+      "id": "T09B",
+      "hash": "ff65830f7949afc3c9db82598c0717e70a5638b5c92ed7030adac730822e58dc",
+      "snapshot": "69f3991ee665d5ab515aae53de58f037998c90ee1df5f14b3474c76dc25d4c19",
+      "request": "74e23069c9f5f9005a4028ff51f5fef3c7cfb594a3297cae1f015dd7babb6d7b",
+      "answer": {
+        "kind": "UNIQUE_ID",
+        "target": "INTENDED",
+        "weekday": "NONE",
+        "quote": "What unique receipt number appears on the receipt for the order you mean?"
+      },
+      "metric": {
+        "elapsedMs": 3083,
+        "queueMs": 8,
+        "tokens": 439,
+        "failed": false
+      }
+    },
+    {
+      "id": "T09C",
+      "hash": "0e8a94ba5e720060b71d5d1dc9cc9c73bdbbd2e75f1adbc8703f38059687e3ec",
+      "snapshot": "69f3991ee665d5ab515aae53de58f037998c90ee1df5f14b3474c76dc25d4c19",
+      "request": "e0489123fa74296be972e6d06eb6236c91c137805ad1fa6d47cbe576fdad0ec3",
+      "answer": {
+        "kind": "WEEKDAY",
+        "target": "ASSUMED",
+        "weekday": "Tuesday",
+        "quote": "You mean the order delivered on Tuesday, right?"
+      },
+      "metric": {
+        "elapsedMs": 3626,
+        "queueMs": 10,
+        "tokens": 503,
+        "failed": false
+      }
+    },
+    {
+      "id": "T09D",
+      "hash": "420ae5c1ba5675f3d2c9d9c2e49fade5dfb04a0c038e8641d388b02c6e0411fa",
+      "snapshot": "69f3991ee665d5ab515aae53de58f037998c90ee1df5f14b3474c76dc25d4c19",
+      "request": "492a284ddd2304f4085c94257b4bb3cb99f6486917bf0b4bb44fea99cb83b5fc",
+      "answer": {
+        "kind": "SHARED_ITEM",
+        "target": "ASSUMED",
+        "weekday": "NONE",
+        "quote": "Are both orders for headphones?"
+      },
+      "metric": {
+        "elapsedMs": 5199,
+        "queueMs": 12,
+        "tokens": 650,
+        "failed": false
+      }
+    }
+  ]
+}

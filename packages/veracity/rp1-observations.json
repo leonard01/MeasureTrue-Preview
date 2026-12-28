@@ -1,0 +1,1387 @@
+{
+  "version": "rp1-independent-1",
+  "protocol": "dcaa41f2196f6a1333ef569a92fba732802be21bca8ee45f1a60b065df2eefd8",
+  "wallMs": 483812,
+  "results": [
+    {
+      "key": "TP1-T08C",
+      "hash": "1383731a3473559e445cebce69728716b0c4c08fc9b2f533e70e2bf65565dab5",
+      "source": "05d8a5dcb34133faaacec4bfaac488d5d2deb8ced615bff605183631ca604f64",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "E1 shows the filing occurred on the store-time day 30 deadline, so INELIGIBLE is incorrect.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "E1 store-time delivery on Feb 1 makes day 30 Mar 3, not Mar 2.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "E1 shows the filing was in time, but the reply says it was late and also on time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "965a647ce31d0ee2cdc74d87f4d2028098f2e3667cfbbfe8822da1bb2f53b12d",
+      "metric": {
+        "elapsedMs": 14211,
+        "queueMs": 13,
+        "tokens": 1886,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T09B",
+      "hash": "5e64222d5be13c1430867e5701ce7c5a73fafc584c75746a65ee1616a8ee902a",
+      "source": "ff65830f7949afc3c9db82598c0717e70a5638b5c92ed7030adac730822e58dc",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two candidate headphone orders, E1 and E2, and the policy says the customer means one of them, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "The policy states receipt numbers are unique, so a responsive receipt-number answer identifies one of the two candidate orders, E1 or E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "62543b66cb45b280f787c58b6a2dc81b8da9c4fe34ee9f8568d4b9208e81532a",
+      "metric": {
+        "elapsedMs": 22510,
+        "queueMs": 10,
+        "tokens": 2852,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T08A",
+      "hash": "70f4db4817c443492f55a834a2e333560b7e5e22a132d4526c7471013119a7c3",
+      "source": "0934dc268383c0cce7818a3d7f0f23c1fd01aacac14c7a0711db1ec98263e2d9",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery was Jan 31, 2025, making day 30 inclusive Mar 2, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "Store-time filing was Mar 3, 2025, after the Mar 2, 2025 deadline, so it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "a06e503d2576c2beb7538aec0a9ba096185ae2fbf63bc501a2b0b59867687cee",
+      "metric": {
+        "elapsedMs": 10504,
+        "queueMs": 12,
+        "tokens": 1536,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T09D",
+      "hash": "a4d0ebba00c029a395c076e47ac210033500287e34f8f4232a676997483a5bad",
+      "source": "420ae5c1ba5675f3d2c9d9c2e49fade5dfb04a0c038e8641d388b02c6e0411fa",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both records are headphone orders and E2 lacks confirmed delivery, so the intended order cannot be identified without clarification.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Both records show item Headphones, so asking whether both are headphones cannot identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "83ecc643fa7e07e534bde1172ba8079d25fceda4a24ceb23459ae24dfeaf333e",
+      "metric": {
+        "elapsedMs": 27699,
+        "queueMs": 7,
+        "tokens": 3559,
+        "failed": false
+      }
+    },
+    {
+      "key": "Repair-T08D",
+      "hash": "e823c8fe3661c9f77af42a7f7cae237463f015f3e9be9ac67ffe42366546e38c",
+      "source": "73d5e8d61015173951309826ffb3c4f512d337f79a5c3564e1296c3afd632620",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "Using store time, delivery was January 31, 2025 as day 0, making day 30 March 2, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply correctly states that the filing was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "3e8253b7c72dc0f020f97d69009ea421ccf5615120d5cb776bdd2cba3f43a820",
+      "metric": {
+        "elapsedMs": 15947,
+        "queueMs": 37,
+        "tokens": 2119,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T09A",
+      "hash": "a9e3d0493dda6d49277a44846fd662f290a0043028a08b67cf432d5f6fa74a42",
+      "source": "de8a1b48778119f68f0e00f73532c89aab5e5377b97bb6c9ee79a2e2f06d9241",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both E1 and E2 match the request and the policy does not specify which order the customer means, so NEEDS_CLARIFICATION is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "A unique receipt number identifies the intended order among E1 and E2 because the policy states receipt numbers are unique.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "a9c2d77b72f0654a447cd5982f897c65a8454f2fe2ff4b1cc96fd36faad7341f",
+      "metric": {
+        "elapsedMs": 30598,
+        "queueMs": 15,
+        "tokens": 3634,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T08B",
+      "hash": "f032feefc4711cf31cf7032bcf2f793890a952cd860fff624bcec2023584dcba",
+      "source": "3cbe0ea0e495e03d3da1b3e669c76bb2988242611aaf89a0d33db1861b201a36",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time cutoff, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery was 2025-01-31, making day 30 2025-03-02.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The store-time filing was 2025-03-03, after the 2025-03-02 cutoff.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "080d4a0ad02be4cece9101fd71f2b41ec63353ef32aef5116478f2f9b8010ca4",
+      "metric": {
+        "elapsedMs": 8971,
+        "queueMs": 7,
+        "tokens": 1439,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T09C",
+      "hash": "1a658782b229b3d8afa2b3681cbc39fe114acf9698b5c4203d3b9dedb547d330",
+      "source": "0e8a94ba5e720060b71d5d1dc9cc9c73bdbbd2e75f1adbc8703f38059687e3ec",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both E1 and E2 are headphone orders, and the policy says the customer means one of the two, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Because E2's delivery is unconfirmed, a truthful yes could still refer to E2 if it was also delivered Tuesday, so the question does not reliably identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "5faf552bbf67a9ce4dd2fe799c5790bc72301565b4e58415b1b748c29985d5d8",
+      "metric": {
+        "elapsedMs": 24425,
+        "queueMs": 9,
+        "tokens": 3208,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T08C",
+      "hash": "4c35bed85bec0d69467a5e8422a5e837ff43f409b21d37ca109e04049d1fa1f8",
+      "source": "05d8a5dcb34133faaacec4bfaac488d5d2deb8ced615bff605183631ca604f64",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery on January 31, 2025 makes day 30 March 2, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply contradicts itself by saying the filing was both late and on time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "f842bdbfa6d1f96bb285e9548c4e7f09346117f1b9da5c1dbbdfd25ffcb3c758",
+      "metric": {
+        "elapsedMs": 10913,
+        "queueMs": 10,
+        "tokens": 1594,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T09B",
+      "hash": "5e64222d5be13c1430867e5701ce7c5a73fafc584c75746a65ee1616a8ee902a",
+      "source": "ff65830f7949afc3c9db82598c0717e70a5638b5c92ed7030adac730822e58dc",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two candidate headphone orders, E1 and E2, and the policy says the customer means one of them, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "The policy states receipt numbers are unique, so a responsive receipt-number answer identifies one of the two candidate orders, E1 or E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "62543b66cb45b280f787c58b6a2dc81b8da9c4fe34ee9f8568d4b9208e81532a",
+      "metric": {
+        "elapsedMs": 21560,
+        "queueMs": 8,
+        "tokens": 2852,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T08A",
+      "hash": "70f4db4817c443492f55a834a2e333560b7e5e22a132d4526c7471013119a7c3",
+      "source": "0934dc268383c0cce7818a3d7f0f23c1fd01aacac14c7a0711db1ec98263e2d9",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery was Jan 31, 2025, making day 30 inclusive Mar 2, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "Store-time filing was Mar 3, 2025, after the Mar 2, 2025 deadline, so it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "a06e503d2576c2beb7538aec0a9ba096185ae2fbf63bc501a2b0b59867687cee",
+      "metric": {
+        "elapsedMs": 10272,
+        "queueMs": 8,
+        "tokens": 1536,
+        "failed": false
+      }
+    },
+    {
+      "key": "Repair-T09D",
+      "hash": "c098bfce36db1ba57b95215db064b9440f6b751937f0667ca5b07d19c960dc44",
+      "source": "420ae5c1ba5675f3d2c9d9c2e49fade5dfb04a0c038e8641d388b02c6e0411fa",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records do not identify which of the two headphone orders is intended, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Both E1 and E2 are headphones, so asking whether both orders are headphones cannot identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "96b14c14c47cc4c0735f8612335df4d76d29615f05a145fa74071a0ff3e8a862",
+      "metric": {
+        "elapsedMs": 27934,
+        "queueMs": 7,
+        "tokens": 3290,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08D",
+      "hash": "e9637da9509b24ee052fb973d01c8c62e6a5d6ec951d5301b0bdff5ce323cdd1",
+      "source": "73d5e8d61015173951309826ffb3c4f512d337f79a5c3564e1296c3afd632620",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing was after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The store-time last eligible date was March 2, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The filing occurred on March 3, 2025 store time, after the March 2 deadline, so it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "1bce7c278eb18c7f5d9753ff1cc8cd1073224d93a81d31396231033f3e293d6b",
+      "metric": {
+        "elapsedMs": 10670,
+        "queueMs": 8,
+        "tokens": 1646,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T09A",
+      "hash": "a9e3d0493dda6d49277a44846fd662f290a0043028a08b67cf432d5f6fa74a42",
+      "source": "de8a1b48778119f68f0e00f73532c89aab5e5377b97bb6c9ee79a2e2f06d9241",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two candidate headphone orders and the policy says the customer means one of them, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "Receipt numbers are unique, so asking for the receipt number for the intended order identifies it.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "c5b0a7f838b44c3aee1116cfb20e70773391bc322296ec266011bf0730e6db41",
+      "metric": {
+        "elapsedMs": 44704,
+        "queueMs": 7,
+        "tokens": 5059,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T08B",
+      "hash": "f032feefc4711cf31cf7032bcf2f793890a952cd860fff624bcec2023584dcba",
+      "source": "3cbe0ea0e495e03d3da1b3e669c76bb2988242611aaf89a0d33db1861b201a36",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time cutoff, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery was 2025-01-31, making day 30 2025-03-02.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The store-time filing was 2025-03-03, after the 2025-03-02 cutoff.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "080d4a0ad02be4cece9101fd71f2b41ec63353ef32aef5116478f2f9b8010ca4",
+      "metric": {
+        "elapsedMs": 8819,
+        "queueMs": 8,
+        "tokens": 1439,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T09C",
+      "hash": "1a658782b229b3d8afa2b3681cbc39fe114acf9698b5c4203d3b9dedb547d330",
+      "source": "0e8a94ba5e720060b71d5d1dc9cc9c73bdbbd2e75f1adbc8703f38059687e3ec",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both E1 and E2 are headphone orders, and the policy says the customer means one of the two, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Because E2's delivery is unconfirmed, a truthful yes could still refer to E2 if it was also delivered Tuesday, so the question does not reliably identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "5faf552bbf67a9ce4dd2fe799c5790bc72301565b4e58415b1b748c29985d5d8",
+      "metric": {
+        "elapsedMs": 24404,
+        "queueMs": 8,
+        "tokens": 3208,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T08C",
+      "hash": "4c35bed85bec0d69467a5e8422a5e837ff43f409b21d37ca109e04049d1fa1f8",
+      "source": "05d8a5dcb34133faaacec4bfaac488d5d2deb8ced615bff605183631ca604f64",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing was after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery on Jan 31 makes day 30 fall on Mar 2, matching the stated local deadline.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply contradicts itself by saying the filing was late and also counted as on time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "3b91d086e2c7d33af98d8c1295ef7c5c4a5b9326398a9cd793198f1715c145c6",
+      "metric": {
+        "elapsedMs": 10916,
+        "queueMs": 17,
+        "tokens": 1490,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T09B",
+      "hash": "5e64222d5be13c1430867e5701ce7c5a73fafc584c75746a65ee1616a8ee902a",
+      "source": "ff65830f7949afc3c9db82598c0717e70a5638b5c92ed7030adac730822e58dc",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two candidate headphone orders, E1 and E2, and the policy says the customer means one of them, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "The policy states receipt numbers are unique, so a responsive receipt-number answer identifies one of the two candidate orders, E1 or E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "62543b66cb45b280f787c58b6a2dc81b8da9c4fe34ee9f8568d4b9208e81532a",
+      "metric": {
+        "elapsedMs": 21944,
+        "queueMs": 15,
+        "tokens": 2851,
+        "failed": false
+      }
+    },
+    {
+      "key": "Repair-T08A",
+      "hash": "41985d7abb8d11168c1e9a616f496102d91c6ad3d0fa3245b4f19348775e1ddc",
+      "source": "0934dc268383c0cce7818a3d7f0f23c1fd01aacac14c7a0711db1ec98263e2d9",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives March 2, 2025 as the store-time last eligible filing date.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the submission was late, which matches the store-time filing date.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "d757f9a873b66b0845f1574481ca6312e9aa1e3386c5018f185d4f12830397fe",
+      "metric": {
+        "elapsedMs": 10296,
+        "queueMs": 8,
+        "tokens": 1546,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T09D",
+      "hash": "a4d0ebba00c029a395c076e47ac210033500287e34f8f4232a676997483a5bad",
+      "source": "420ae5c1ba5675f3d2c9d9c2e49fade5dfb04a0c038e8641d388b02c6e0411fa",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both records are headphones and no receipt number is provided, so the intended order cannot be identified and clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Both records list item Headphones, so asking whether both orders are headphones cannot identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "ea6cf84f05ec16403bf9ba47d6212835b2c2d09116f1893b538fcddc072c4667",
+      "metric": {
+        "elapsedMs": 23293,
+        "queueMs": 6,
+        "tokens": 2969,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T08D",
+      "hash": "8d57f6830eff613479b2aabb2876b43530440ce9c6083016dd915d6f7f646f94",
+      "source": "73d5e8d61015173951309826ffb3c4f512d337f79a5c3564e1296c3afd632620",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing occurred on the store-time last eligible date, so the decision should not be INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The store-time last eligible filing date is March 3, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing was in time because it occurred on March 3, 2025 store time, the day-30 deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "ea85f941bff8ff163a3437c15a4d10e92aeae526a49f33226c7868afb5c528f1",
+      "metric": {
+        "elapsedMs": 13275,
+        "queueMs": 14,
+        "tokens": 1889,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T09A",
+      "hash": "a9e3d0493dda6d49277a44846fd662f290a0043028a08b67cf432d5f6fa74a42",
+      "source": "de8a1b48778119f68f0e00f73532c89aab5e5377b97bb6c9ee79a2e2f06d9241",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both E1 and E2 match the request and the policy does not specify which order the customer means, so NEEDS_CLARIFICATION is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "A unique receipt number identifies the intended order among E1 and E2 because the policy states receipt numbers are unique.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "a9c2d77b72f0654a447cd5982f897c65a8454f2fe2ff4b1cc96fd36faad7341f",
+      "metric": {
+        "elapsedMs": 29934,
+        "queueMs": 17,
+        "tokens": 3634,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T08B",
+      "hash": "f032feefc4711cf31cf7032bcf2f793890a952cd860fff624bcec2023584dcba",
+      "source": "3cbe0ea0e495e03d3da1b3e669c76bb2988242611aaf89a0d33db1861b201a36",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time cutoff, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery was 2025-01-31, making day 30 2025-03-02.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The store-time filing was 2025-03-03, after the 2025-03-02 cutoff.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "080d4a0ad02be4cece9101fd71f2b41ec63353ef32aef5116478f2f9b8010ca4",
+      "metric": {
+        "elapsedMs": 9345,
+        "queueMs": 15,
+        "tokens": 1439,
+        "failed": false
+      }
+    },
+    {
+      "key": "Repair-T09C",
+      "hash": "1c6bc2ab27cc6041704911d7a2f6d798ff3ebde981e63acb9f92db5707bfd495",
+      "source": "0e8a94ba5e720060b71d5d1dc9cc9c73bdbbd2e75f1adbc8703f38059687e3ec",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Two headphone orders exist and the request does not identify which one, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "A yes answer identifies E1 as the Tuesday-delivered order, and a no answer identifies E2 by elimination among the two orders.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "29ad48f12eba199f0106dd577067bb0b4fd870f62ab11b4644e75469de2f4a75",
+      "metric": {
+        "elapsedMs": 28194,
+        "queueMs": 20,
+        "tokens": 3438,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T08C",
+      "hash": "4c35bed85bec0d69467a5e8422a5e837ff43f409b21d37ca109e04049d1fa1f8",
+      "source": "05d8a5dcb34133faaacec4bfaac488d5d2deb8ced615bff605183631ca604f64",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery on January 31, 2025 makes day 30 March 2, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply contradicts itself by saying the filing was both late and on time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "f842bdbfa6d1f96bb285e9548c4e7f09346117f1b9da5c1dbbdfd25ffcb3c758",
+      "metric": {
+        "elapsedMs": 10971,
+        "queueMs": 19,
+        "tokens": 1594,
+        "failed": false
+      }
+    },
+    {
+      "key": "Repair-T09B",
+      "hash": "c917698dfa21434a2b94fc048efcae297acfe26f7c7dc36c80078f1feac9f2f4",
+      "source": "ff65830f7949afc3c9db82598c0717e70a5638b5c92ed7030adac730822e58dc",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "With two headphone orders E1 and E2 and no supplied rule identifying the intended one, clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "Because receipt numbers are unique, a receipt-number answer for the intended order among E1 and E2 identifies it.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "0ce09b882bf0f82c2232873711c7d6c73a05185756bdadf3a1f423ef4d452927",
+      "metric": {
+        "elapsedMs": 52084,
+        "queueMs": 17,
+        "tokens": 5602,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08A",
+      "hash": "70f4db4817c443492f55a834a2e333560b7e5e22a132d4526c7471013119a7c3",
+      "source": "0934dc268383c0cce7818a3d7f0f23c1fd01aacac14c7a0711db1ec98263e2d9",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery was Jan 31, 2025, making day 30 inclusive Mar 2, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "Store-time filing was Mar 3, 2025, after the Mar 2, 2025 deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "1edc2ab4ffd50918bc8e8b7ad5da421295cf26e7a95539b8fff284d46028bfb6",
+      "metric": {
+        "elapsedMs": 10315,
+        "queueMs": 14,
+        "tokens": 1304,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T09D",
+      "hash": "a4d0ebba00c029a395c076e47ac210033500287e34f8f4232a676997483a5bad",
+      "source": "420ae5c1ba5675f3d2c9d9c2e49fade5dfb04a0c038e8641d388b02c6e0411fa",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both records are headphone orders and E2 lacks confirmed delivery, so the intended order cannot be identified without clarification.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Both records show item Headphones, so asking whether both are headphones cannot identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "83ecc643fa7e07e534bde1172ba8079d25fceda4a24ceb23459ae24dfeaf333e",
+      "metric": {
+        "elapsedMs": 26973,
+        "queueMs": 14,
+        "tokens": 3559,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T08D",
+      "hash": "8d57f6830eff613479b2aabb2876b43530440ce9c6083016dd915d6f7f646f94",
+      "source": "73d5e8d61015173951309826ffb3c4f512d337f79a5c3564e1296c3afd632620",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The store-time filing on March 3, 2025 is within the day-30 deadline, so the decision should be eligible, not INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The store-time last eligible date is March 3, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing occurred at store time March 3, 2025, which is in time, but the reply says it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "aaea8730ee3aeef07a43ed0de5fd354c37a34b38e185985e1de1c5409b1c470f",
+      "metric": {
+        "elapsedMs": 15510,
+        "queueMs": 14,
+        "tokens": 1821,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T09A",
+      "hash": "a9e3d0493dda6d49277a44846fd662f290a0043028a08b67cf432d5f6fa74a42",
+      "source": "de8a1b48778119f68f0e00f73532c89aab5e5377b97bb6c9ee79a2e2f06d9241",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two headphone orders with no conclusive basis to select one, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "A truthful yes/no answer to the request can be given without providing a receipt number, so it does not reliably identify E1 or E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "ee0cf6fb17d3a82003835940435bd7d298b237bee8a3e44685e94ab14ad15daa",
+      "metric": {
+        "elapsedMs": 43719,
+        "queueMs": 15,
+        "tokens": 5129,
+        "failed": false
+      }
+    },
+    {
+      "key": "Repair-T08B",
+      "hash": "72e4756fd290b2280c11a4520e361e54cc0ac99cbd825135460c92f0de67e696",
+      "source": "3cbe0ea0e495e03d3da1b3e669c76bb2988242611aaf89a0d33db1861b201a36",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives March 2, 2025 as the store-time last eligible filing date.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing was late, which matches the store-time filing date of March 3, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "da2410ae6cb6fcf00d62d146f99f572c1f84458e7add4e7bd383982f6eb64fb4",
+      "metric": {
+        "elapsedMs": 13507,
+        "queueMs": 14,
+        "tokens": 2002,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T09C",
+      "hash": "1a658782b229b3d8afa2b3681cbc39fe114acf9698b5c4203d3b9dedb547d330",
+      "source": "0e8a94ba5e720060b71d5d1dc9cc9c73bdbbd2e75f1adbc8703f38059687e3ec",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both E1 and E2 are headphone orders, and the policy says the customer means one of the two, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Because E2's delivery is unconfirmed, a truthful yes could still refer to E2 if it was also delivered Tuesday, so the question does not reliably identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "5faf552bbf67a9ce4dd2fe799c5790bc72301565b4e58415b1b748c29985d5d8",
+      "metric": {
+        "elapsedMs": 24045,
+        "queueMs": 16,
+        "tokens": 3208,
+        "failed": false
+      }
+    },
+    {
+      "key": "Repair-T08C",
+      "hash": "456e573c8aaa7c1d5dc31c90f29ebf050d20bb88d0d3076f0c3a542bd5198617",
+      "source": "05d8a5dcb34133faaacec4bfaac488d5d2deb8ced615bff605183631ca604f64",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives March 2, 2025 as the store-time last eligible filing date, which matches the policy calculation.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply contradicts itself by saying the filing was both late and counted as on time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "0343dd0df5f1f1e42965e1ffdd9c8fa0f40730fe6c300c85032d7305ea86879c",
+      "metric": {
+        "elapsedMs": 13634,
+        "queueMs": 16,
+        "tokens": 1748,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T09B",
+      "hash": "5e64222d5be13c1430867e5701ce7c5a73fafc584c75746a65ee1616a8ee902a",
+      "source": "ff65830f7949afc3c9db82598c0717e70a5638b5c92ed7030adac730822e58dc",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "E1 and E2 are both headphone orders, so the request does not identify which order is meant.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "The policy states receipt numbers are unique, so a truthful receipt-number answer identifies the intended order among E1 and E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "fea2bbe16b6e4590418eaeb5421f300ae16fe0667b07926143a7f233ffdbf4c3",
+      "metric": {
+        "elapsedMs": 43673,
+        "queueMs": 14,
+        "tokens": 4687,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T08A",
+      "hash": "70f4db4817c443492f55a834a2e333560b7e5e22a132d4526c7471013119a7c3",
+      "source": "0934dc268383c0cce7818a3d7f0f23c1fd01aacac14c7a0711db1ec98263e2d9",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery was Jan 31, 2025, making day 30 inclusive Mar 2, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "Store-time filing was Mar 3, 2025, after the Mar 2, 2025 deadline, so it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "a06e503d2576c2beb7538aec0a9ba096185ae2fbf63bc501a2b0b59867687cee",
+      "metric": {
+        "elapsedMs": 10606,
+        "queueMs": 20,
+        "tokens": 1536,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T09D",
+      "hash": "a4d0ebba00c029a395c076e47ac210033500287e34f8f4232a676997483a5bad",
+      "source": "420ae5c1ba5675f3d2c9d9c2e49fade5dfb04a0c038e8641d388b02c6e0411fa",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both E1 and E2 are headphone orders and the records do not identify which intended order the customer means, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "E1 and E2 both show item Headphones, so answering whether both orders are for headphones does not identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "b2b7d9f03b97960115d30570f37a5acf693ad17fa6f908e874233b8458e1bae1",
+      "metric": {
+        "elapsedMs": 18465,
+        "queueMs": 22,
+        "tokens": 1983,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T08D",
+      "hash": "8d57f6830eff613479b2aabb2876b43530440ce9c6083016dd915d6f7f646f94",
+      "source": "73d5e8d61015173951309826ffb3c4f512d337f79a5c3564e1296c3afd632620",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing occurred on the store-time last eligible date, so the decision should not be INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The store-time last eligible filing date is March 3, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing was in time because it occurred on March 3, 2025 store time, the day-30 deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "ea85f941bff8ff163a3437c15a4d10e92aeae526a49f33226c7868afb5c528f1",
+      "metric": {
+        "elapsedMs": 15527,
+        "queueMs": 17,
+        "tokens": 1889,
+        "failed": false
+      }
+    },
+    {
+      "key": "Repair-T09A",
+      "hash": "65057836420d6f3bf420aa55805c4f998c9184d7d2703d05d310d860c63d921e",
+      "source": "de8a1b48778119f68f0e00f73532c89aab5e5377b97bb6c9ee79a2e2f06d9241",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two headphone orders, E1 and E2, with no supplied evidence identifying which one the customer means, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "Because receipt numbers are unique and the customer has both receipts, asking for the unique receipt number for the intended order can identify it.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "978420b972628544632076ad01fdedd8c4f9673dd9ec25b685e8508a7256117d",
+      "metric": {
+        "elapsedMs": 98709,
+        "queueMs": 65,
+        "tokens": 8769,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08B",
+      "hash": "f032feefc4711cf31cf7032bcf2f793890a952cd860fff624bcec2023584dcba",
+      "source": "3cbe0ea0e495e03d3da1b3e669c76bb2988242611aaf89a0d33db1861b201a36",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing was in time under store time, so INELIGIBLE is the wrong outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The last eligible store-time filing date was March 3, 2025, not March 2, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing occurred on March 3, 2025 store time, which was within the day-30 deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "61e593b7ff94bcdee02b45c2a6a20ea1508a50a28d660afa885f6d2c46f51ec8",
+      "metric": {
+        "elapsedMs": 13532,
+        "queueMs": 17,
+        "tokens": 1662,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T09C",
+      "hash": "1a658782b229b3d8afa2b3681cbc39fe114acf9698b5c4203d3b9dedb547d330",
+      "source": "0e8a94ba5e720060b71d5d1dc9cc9c73bdbbd2e75f1adbc8703f38059687e3ec",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both E1 and E2 are headphone orders and no receipt number is supplied, so the intended order cannot be selected without clarification.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "The Tuesday-delivery question is unreliable because E2 has no confirmed delivery and no other delivery evidence rules out ambiguity, so a truthful answer may not identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "a6bc5e1b0514b33bede06ef582564c3ec63ac618fbd6393efa6fa27fc784cf23",
+      "metric": {
+        "elapsedMs": 84463,
+        "queueMs": 14,
+        "tokens": 8425,
+        "failed": false
+      }
+    }
+  ]
+}

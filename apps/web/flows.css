@@ -1,0 +1,265 @@
+.flowWork {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.flowQueue button strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.flowQueue button small {
+  display: block;
+  margin-top: 5px;
+}
+.flowWork h2 {
+  font-size: 18px;
+  letter-spacing: -0.35px;
+  margin: 0;
+}
+.flowWork p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+}
+.flowWork .customerQuote {
+  margin-top: 12px;
+  color: #194b4a;
+  font-size: 15px;
+}
+.flowWork .row,
+.memberHead,
+.flowBar,
+.actionBar,
+.actions,
+.flowNote,
+.actionBar > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.flowBar,
+.memberHead,
+.actionBar {
+  justify-content: space-between;
+}
+.flowBar > div {
+  margin-right: auto;
+}
+.template,
+.member {
+  padding: 22px 25px;
+  min-width: 0;
+}
+.template h2 {
+  font-size: 22px;
+}
+.template ol {
+  display: flex;
+  margin-top: 20px;
+  background: #edf7f6;
+  border-radius: 10px;
+  padding: 18px;
+  gap: 15px;
+  align-items: center;
+}
+.template li {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #134d4b;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.template li i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: #fff;
+  background: var(--teal);
+  font-style: normal;
+  border-radius: 100%;
+  font-size: 13px;
+}
+.template li svg {
+  color: #71a7a3;
+  margin-left: auto;
+}
+.memberHead h2 {
+  flex-wrap: wrap;
+}
+.memberHead input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--teal);
+  margin: 0;
+}
+.testId {
+  font-size: 13px;
+  padding: 3px 8px;
+  background: #eaf0f5;
+  color: #36566c;
+  border-radius: 5px;
+  letter-spacing: 0;
+}
+.reviewFacts,
+.example {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.reviewFacts,
+.examples,
+.actionBar {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.flowWork small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.example,
+.actionBar,
+.scope,
+.sources {
+  font-size: 14px;
+}
+.example {
+  padding: 10px 0;
+}
+.example + .example {
+  border-top: 1px dashed var(--line);
+}
+.example div,
+.reviewFacts div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sources {
+  color: var(--teal);
+  font-weight: 600;
+  margin-top: 6px;
+}
+.sources pre {
+  font-weight: 400;
+}
+.flowWork .warnText {
+  color: #91400e;
+}
+.actionBar > div:first-child {
+  flex: 1 1 210px;
+  flex-wrap: nowrap;
+}
+.actions {
+  gap: 6px;
+}
+.flowNote {
+  flex-wrap: nowrap;
+}
+.scope {
+  background: #dff3ef;
+  border-radius: 9px;
+  color: #164d4b;
+  padding: 12px 16px;
+}
+.member.editing {
+  border-color: #318d83;
+}
+.member.editing .panel {
+  border: 0;
+  box-shadow: none;
+  padding: 18px 0 0;
+}
+@media (max-width: 900px) {
+  .template ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .template li svg {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .template,
+  .member {
+    padding: 16px;
+  }
+  .reviewFacts,
+  .example,
+  .template ol {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .flowWork h2 {
+    font-size: 17px;
+  }
+  .memberHead .actions {
+    margin-top: 6px;
+  }
+  .flowWork .actions button {
+    padding: 10px;
+  }
+  .flowBar p {
+    max-width: 40ch;
+  }
+  .template ol {
+    padding: 12px;
+  }
+  .actions {
+    max-width: 100%;
+  }
+}
+.fixPanel,
+.fixReceipt {
+  margin-block: 14px;
+  padding: 14px 16px;
+  border: 1px solid #b7dcd6;
+  border-radius: 12px;
+  background: #f0faf8;
+  font-size: 14px;
+}
+.fixHead,
+.fixReceipt,
+.fixRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--teal);
+}
+.fixHead {
+  font-weight: 650;
+}
+.fixRow {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: #122b3b;
+  margin-top: 10px;
+}
+.fixRow > div {
+  flex: 1 1 210px;
+  overflow-wrap: anywhere;
+}
+.fixRow p {
+  font-size: 14px;
+  margin: 2px 0;
+}
+.fixRow + .fixRow {
+  padding-top: 10px;
+  border-top: 1px solid #d5eae7;
+}
+.fixRow > span {
+  font-size: 13px;
+  color: var(--muted);
+}

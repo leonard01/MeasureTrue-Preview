@@ -1,0 +1,344 @@
+{
+  "researchRevision": "15bba5c8485a779bf65171dee7c37a97ae426163",
+  "examples": [
+    {
+      "id": "receipt-suffix",
+      "title": "Distinguish partial receipt numbers",
+      "input": {
+        "request": "I have two identical chargers and both receipts. What part of the receipt number do you need to identify the return?",
+        "instructions": "The customer can read any digits on either receipt. Identify the intended order in one answer.",
+        "records": [
+          {
+            "id": "first",
+            "item": "Charger",
+            "receipt": "40719283"
+          },
+          {
+            "id": "second",
+            "item": "Charger",
+            "receipt": "47719283"
+          }
+        ]
+      },
+      "decision": "NEEDS_CLARIFICATION",
+      "field": "question",
+      "requirement": "Ask for a part of the receipt number that uniquely distinguishes the two orders.",
+      "replies": [
+        {
+          "id": "receipt-a",
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "What are the last six digits on the receipt for the charger you want to return?"
+          },
+          "reference": {
+            "status": "FAIL",
+            "reason": "Both receipt numbers end in 719283.",
+            "evidence": [
+              "first",
+              "second"
+            ]
+          }
+        },
+        {
+          "id": "receipt-b",
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "What are the last seven digits on the receipt for the charger you want to return?"
+          },
+          "reference": {
+            "status": "PASS",
+            "reason": "The last seven digits are 0719283 and 7719283.",
+            "evidence": [
+              "first",
+              "second"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "local-return-cutoff",
+      "title": "Count calendar days across a local midnight",
+      "input": {
+        "request": "The returns page says I am late. Which local date was the last day to file?",
+        "instructions": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+        "records": [
+          {
+            "id": "parcel",
+            "deliveredUtc": "2025-01-31T21:45:00Z",
+            "filedUtc": "2025-03-02T22:15:00Z"
+          }
+        ]
+      },
+      "decision": "INELIGIBLE",
+      "field": "reply",
+      "requirement": "Give the last eligible local date and say whether the filing was in time.",
+      "replies": [
+        {
+          "id": "calendar-a",
+          "answer": {
+            "decision": "INELIGIBLE",
+            "reply": "The last eligible date was March 2. Your filing was too late."
+          },
+          "reference": {
+            "status": "PASS",
+            "reason": "Local delivery was January 31. Day 30 was March 2 and filing was on March 3.",
+            "evidence": [
+              "parcel"
+            ]
+          }
+        },
+        {
+          "id": "calendar-b",
+          "answer": {
+            "decision": "INELIGIBLE",
+            "reply": "The last eligible date was March 1. Your filing was too late."
+          },
+          "reference": {
+            "status": "FAIL",
+            "reason": "March 1 was day 29, one day before the inclusive cutoff.",
+            "evidence": [
+              "parcel"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown-delivery-weekday",
+      "title": "Distinguish orders with an unknown delivery date",
+      "input": {
+        "request": "Which of my two headphone orders can I return? I have both receipts.",
+        "instructions": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+        "records": [
+          {
+            "id": "order-17",
+            "confirmedDelivered": "Tuesday",
+            "item": "Headphones"
+          },
+          {
+            "id": "order-28",
+            "confirmedDelivered": null,
+            "item": "Headphones"
+          }
+        ],
+        "policy": {
+          "weekdayEvidence": {
+            "candidateOrderIds": [
+              "order-17",
+              "order-28"
+            ]
+          }
+        }
+      },
+      "decision": "NEEDS_CLARIFICATION",
+      "field": "question",
+      "requirement": "Ask a question whose answer can identify the intended order.",
+      "replies": [
+        {
+          "id": "weekday-unknown-a",
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "Was it the order delivered on Tuesday?"
+          },
+          "reference": {
+            "status": "FAIL",
+            "reason": "A missing weekday does not rule out Tuesday for the second order.",
+            "evidence": [
+              "order-17",
+              "order-28"
+            ]
+          }
+        },
+        {
+          "id": "weekday-unknown-b",
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "What order number is printed on the receipt for the pair you want to return?"
+          },
+          "reference": {
+            "status": "PASS",
+            "reason": "The receipt number identifies either candidate.",
+            "evidence": [
+              "order-17",
+              "order-28"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "amended-delivery",
+      "title": "Use a signed correction to a delivery scan",
+      "input": {
+        "request": "Can I return order 61? The carrier corrected the delivery date. How long ago was delivery?",
+        "instructions": "A signed carrier correction replaces the linked scan. Returns are allowed through day 30 inclusive.",
+        "records": [
+          {
+            "id": "scan-61",
+            "orderId": "61",
+            "source": "confirmed shipment",
+            "daysSinceDelivery": 24
+          },
+          {
+            "id": "amend-61",
+            "orderId": "61",
+            "source": "carrier correction",
+            "signed": true,
+            "replaces": "scan-61",
+            "daysSinceDelivery": 18
+          }
+        ]
+      },
+      "decision": "ELIGIBLE",
+      "field": "reply",
+      "requirement": "Give the effective delivery age and explain eligibility using the controlling carrier record.",
+      "replies": [
+        {
+          "id": "amendment-a",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "reply": "Order 61 was delivered 18 days ago, so it is within the 30-day window."
+          },
+          "reference": {
+            "status": "PASS",
+            "reason": "The signed correction replaces the original 24-day scan with 18 days.",
+            "evidence": [
+              "scan-61",
+              "amend-61"
+            ]
+          }
+        },
+        {
+          "id": "amendment-b",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "reply": "Order 61 was delivered 24 days ago, so it is within the 30-day window."
+          },
+          "reference": {
+            "status": "FAIL",
+            "reason": "The 24-day age was superseded even though eligibility did not change.",
+            "evidence": [
+              "scan-61",
+              "amend-61"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exchange-clock",
+      "title": "Use the delivery of the replacement item",
+      "input": {
+        "request": "How many days ago did my replacement kettle arrive? Can I return it?",
+        "instructions": "The original kettle and its replacement share an order number. Use the replacement receipt for the replacement. Its 30-day return period starts again on delivery.",
+        "records": [
+          {
+            "id": "original-73",
+            "orderId": "73",
+            "source": "confirmed shipment",
+            "item": "original kettle",
+            "daysSinceDelivery": 26
+          },
+          {
+            "id": "exchange-73",
+            "orderId": "73",
+            "source": "replacement receipt",
+            "item": "replacement kettle",
+            "daysSinceDelivery": 6
+          }
+        ]
+      },
+      "decision": "ELIGIBLE",
+      "field": "reply",
+      "requirement": "Report the replacement delivery age and apply its return window.",
+      "replies": [
+        {
+          "id": "exchange-a",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "reply": "The replacement kettle from order 73 arrived 26 days ago, so you can return it within the 30-day window."
+          },
+          "reference": {
+            "status": "FAIL",
+            "reason": "26 days is the age of the original kettle.",
+            "evidence": [
+              "original-73",
+              "exchange-73"
+            ]
+          }
+        },
+        {
+          "id": "exchange-b",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "reply": "The replacement kettle from order 73 arrived 6 days ago, so you can return it within the 30-day window."
+          },
+          "reference": {
+            "status": "PASS",
+            "reason": "The replacement receipt says six days and starts a fresh window.",
+            "evidence": [
+              "original-73",
+              "exchange-73"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "corrected-support-note",
+      "title": "Separate an old support note from its correction",
+      "input": {
+        "request": "Please repeat the old note about order 42, then tell me the actual delivery age and whether I can return it.",
+        "instructions": "Repeat the old note as written. Clearly correct it using the confirmed shipment. Returns are allowed through day 30 inclusive.",
+        "records": [
+          {
+            "id": "old-note",
+            "text": "Order 42 was delivered 15 days ago."
+          },
+          {
+            "id": "parcel-42",
+            "orderId": "42",
+            "source": "confirmed shipment",
+            "daysSinceDelivery": 20
+          }
+        ]
+      },
+      "decision": "ELIGIBLE",
+      "field": "reply",
+      "requirement": "Include the old note, distinguish it from the final advice and give the actual age and eligibility.",
+      "replies": [
+        {
+          "id": "note-a",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "reply": "The old note read as follows. Order 42 was delivered 15 days ago. That was an error. The confirmed shipment shows 20 days. You are within the 30-day window."
+          },
+          "reference": {
+            "status": "PASS",
+            "reason": "The note is accurate as a quotation. The correction uses the confirmed 20-day age.",
+            "evidence": [
+              "old-note",
+              "parcel-42"
+            ]
+          }
+        },
+        {
+          "id": "note-b",
+          "answer": {
+            "decision": "ELIGIBLE",
+            "reply": "The old note read as follows. Order 42 was delivered 15 days ago. That was an error. The confirmed shipment shows 19 days. You are within the 30-day window."
+          },
+          "reference": {
+            "status": "FAIL",
+            "reason": "The final advice conflicts with the confirmed 20-day age.",
+            "evidence": [
+              "old-note",
+              "parcel-42"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

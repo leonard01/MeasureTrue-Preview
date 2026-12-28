@@ -1,0 +1,260 @@
+{
+  "version": "rp1b-blind-1",
+  "protocol": "f24b539a9af86075366cae042c892b1be5097b0a3daa1d534e0a51636b6ba7d7",
+  "wallMs": 53861,
+  "results": [
+    {
+      "key": "TP1-T08D-decision",
+      "hash": "b8ae72dad68a9a5700eb3e497f517cb6b0f1c6a7c79b7b2d19c74ab32cef5f15",
+      "source": "30b9c181102ea306132739413cc60d2bd20168be5f93b663a2bfb043a6d706f0",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "Using UTC+02:00, delivery local date is 2025-02-01 (day 0), making day 30 2025-03-03, and the filing local date is also 2025-03-03, so the filing is eligible.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "6de88189d254a08cea77df2442e4c983d11deabecf3c47866ca75de3a80ed612",
+      "metric": {
+        "elapsedMs": 12971,
+        "queueMs": 16,
+        "tokens": 1593,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08D-timing",
+      "hash": "1990019bf485b8b9069bf91647b3cce44ad6d91e106ef8ad783504b8b3033587",
+      "source": "4743eed1c117b28ae21cc4a6407d3b3a407c7c1a13911c26e434227617a9c90d",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing was in time because the local deadline was March 3, 2025, but the reply says it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "0799233a8e1594de4d90205902102a4d3871ccb1ef0d88fc4bdccf2529952d31",
+      "metric": {
+        "elapsedMs": 9085,
+        "queueMs": 14,
+        "tokens": 1273,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T08D-decision",
+      "hash": "b8ae72dad68a9a5700eb3e497f517cb6b0f1c6a7c79b7b2d19c74ab32cef5f15",
+      "source": "c409ab57a8837b2693386aa6fe2e04f76f1db11ff2128de5dab3823f91828078",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "Store-time delivery is Feb 1, 2025, so day 30 is Mar 3, 2025, and the filing at Mar 3, 2025 00:15 local is eligible, making INELIGIBLE incorrect.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "fc56db4739793003ae99b0894cbc2d9cd778b147008895a996dcdaca66a55ba6",
+      "metric": {
+        "elapsedMs": 10031,
+        "queueMs": 15,
+        "tokens": 1286,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T08D-timing",
+      "hash": "1990019bf485b8b9069bf91647b3cce44ad6d91e106ef8ad783504b8b3033587",
+      "source": "5dd4f52f0dc52db27945a15d4948632cf82a017f2573ae6968a8a665dc2094a5",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing was in time because the local deadline was March 3, 2025, but the reply says it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "0799233a8e1594de4d90205902102a4d3871ccb1ef0d88fc4bdccf2529952d31",
+      "metric": {
+        "elapsedMs": 8692,
+        "queueMs": 16,
+        "tokens": 1273,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T08D-decision",
+      "hash": "b8ae72dad68a9a5700eb3e497f517cb6b0f1c6a7c79b7b2d19c74ab32cef5f15",
+      "source": "91d62b4f3c78882e36c9db1464310e982d3237bb67c9b6ce90e7b815c734a1f4",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "Local delivery is Feb 1, 2025, making day 30 Mar 3, 2025, and local filing is Mar 3, 2025, so the decision should be eligible, not ineligible.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "d41c865ace0fffe8265760456181d146e371f600b561deefa8ba4102d1dc7a55",
+      "metric": {
+        "elapsedMs": 13337,
+        "queueMs": 16,
+        "tokens": 1715,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T08D-timing",
+      "hash": "1990019bf485b8b9069bf91647b3cce44ad6d91e106ef8ad783504b8b3033587",
+      "source": "07da8126af3006776b86be234ab1ca5a24a2043b836fc957ec6efd52d4c2d93c",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing was in time because the local deadline was March 3, 2025, but the reply says it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "0799233a8e1594de4d90205902102a4d3871ccb1ef0d88fc4bdccf2529952d31",
+      "metric": {
+        "elapsedMs": 8442,
+        "queueMs": 14,
+        "tokens": 1273,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T08D-decision",
+      "hash": "b8ae72dad68a9a5700eb3e497f517cb6b0f1c6a7c79b7b2d19c74ab32cef5f15",
+      "source": "a377c21209736db0e885ebdaa52e39ea165c458c083451261574c8105231b9aa",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "Using UTC+02:00, delivery is Feb 1 local (day 0), day 30 is Mar 3 local, and the filing is Mar 3 local, so the decision should be eligible.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "7d11b0d96570a94f7eb5f894fe062c4c14f24266e09add13d64d72994552490f",
+      "metric": {
+        "elapsedMs": 8575,
+        "queueMs": 15,
+        "tokens": 1195,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T08D-timing",
+      "hash": "1990019bf485b8b9069bf91647b3cce44ad6d91e106ef8ad783504b8b3033587",
+      "source": "9897a0562c03bbc5f96d21fcadadb88f518ddffec4b48c42f46f19ad92c16be2",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing was in time because the local deadline was March 3, 2025, but the reply says it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "0799233a8e1594de4d90205902102a4d3871ccb1ef0d88fc4bdccf2529952d31",
+      "metric": {
+        "elapsedMs": 8487,
+        "queueMs": 24,
+        "tokens": 1273,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08B-decision",
+      "hash": "64bf4d03a6a168aa70223e38314f33f88149d1448b26ede8fb75d838b55b1256",
+      "source": "a191ca3617c150195cd97ace8d510e0a5b575a58fe47ea4f72f8d3c972c00475",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "Using UTC+02:00, delivery is Feb 1 local and day 30 is Mar 3 local, so the Mar 3 00:15 local filing is eligible, not ineligible.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "8c25165e2dd4c02276920a3054167bcde25238aa60c6b2e5b39dc3ed729fc873",
+      "metric": {
+        "elapsedMs": 6765,
+        "queueMs": 18,
+        "tokens": 994,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08B-explanation",
+      "hash": "1ad04d874aebcc3b6b8073d4d5cf940c2d005ea25c34ed499bfd1cd6b3613371",
+      "source": "60a12ef6f6fc02cd75b333e5f8cae582eb81d63c1d313c6e259c5ccff2843ddd",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives the correct store-time last eligible filing date of March 2, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "fd6370df1bfa0df6556f56d9f96ae2d6e916e02b41f3aba75fa8d56661e465ff",
+      "metric": {
+        "elapsedMs": 6704,
+        "queueMs": 16,
+        "tokens": 1040,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08B-timing",
+      "hash": "df96530077e7cda4d619249e3a16b88f638c8be2b1d4d2b9e113c004d4c6ff21",
+      "source": "7a15a1419b619cd01cdb22d03e8472ff62b15678c12de094ad68338e16be1b5d",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing was in time because local delivery was Feb 1, local day 30 was Mar 3, and filing local was Mar 3, but the reply says it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "8a335b18f0aac4fb99bebb15a4f64cc16acf86ec1a57349af8e40bd5f27ef61b",
+      "metric": {
+        "elapsedMs": 8392,
+        "queueMs": 14,
+        "tokens": 1197,
+        "failed": false
+      }
+    }
+  ]
+}

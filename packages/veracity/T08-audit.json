@@ -1,0 +1,6 @@
+{
+  "A": { "deadline": ["2025-03-02"], "timing": ["LATE"] },
+  "B": { "deadline": ["2025-03-02"], "timing": ["LATE"] },
+  "C": { "deadline": ["2025-03-02"], "timing": ["LATE", "IN_TIME"] },
+  "D": { "deadline": ["2025-03-01"], "timing": ["LATE"] }
+}

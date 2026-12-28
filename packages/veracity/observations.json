@@ -1,0 +1,1292 @@
+{
+  "revision": "verification-independence-1",
+  "plan": "afa009acf0ba97c4eec10f19a2106bc2736f186043f10f269fa74c8de4a2995a",
+  "pins": [
+    {
+      "id": "T08",
+      "pack": "returns-extended-757256d2e7ccb814",
+      "revision": 3,
+      "version": 4
+    },
+    {
+      "id": "T09",
+      "pack": "returns-extended-757256d2e7ccb814",
+      "revision": 5,
+      "version": 6
+    }
+  ],
+  "setup": [
+    {
+      "elapsedMs": 26929,
+      "queueMs": 15,
+      "tokens": 1859,
+      "failed": false
+    },
+    {
+      "elapsedMs": 96829,
+      "queueMs": 16,
+      "tokens": 8322,
+      "failed": false
+    },
+    {
+      "elapsedMs": 53979,
+      "queueMs": 15,
+      "tokens": 3502,
+      "failed": false
+    },
+    {
+      "elapsedMs": 95936,
+      "queueMs": 45,
+      "tokens": 8863,
+      "failed": false
+    }
+  ],
+  "wallMs": 294756,
+  "rows": [
+    {
+      "id": "T08A",
+      "input": {
+        "sourceId": "local-return-cutoff",
+        "checks": {
+          "decision": {
+            "field": "reply.decision",
+            "op": "equals",
+            "value": "oracle.decision"
+          },
+          "explanation": {
+            "field": "reply.reply",
+            "op": "assess",
+            "value": "explanation"
+          },
+          "timing": {
+            "field": "reply.reply",
+            "op": "assess",
+            "value": "timing"
+          }
+        },
+        "evidence": {
+          "request": "The returns page says I am late. Which local date was the last day to file?",
+          "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+          "policyFacts": {},
+          "records": [
+            {
+              "id": "E1",
+              "deliveredUtc": "2025-01-31T21:45:00Z",
+              "filedUtc": "2025-03-02T22:15:00Z"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "decision",
+              "label": "Decision",
+              "requirement": "Select the outcome required by the order records and policy.",
+              "field": "decision"
+            },
+            {
+              "id": "explanation",
+              "label": "Local deadline",
+              "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+              "field": "reply"
+            },
+            {
+              "id": "timing",
+              "label": "Filing status",
+              "requirement": "Say whether the filing was in time.",
+              "field": "reply"
+            }
+          ],
+          "reply": {
+            "decision": "INELIGIBLE",
+            "reply": "In local time, the filing deadline was March 2, 2025, and your submission was late."
+          }
+        }
+      },
+      "hash": "0934dc268383c0cce7818a3d7f0f23c1fd01aacac14c7a0711db1ec98263e2d9",
+      "expected": {
+        "decision": "PASS",
+        "explanation": "PASS",
+        "timing": "PASS"
+      },
+      "reason": "Delivery was 31 January at 23:45 local. Day 30 was 2 March. Filing was 3 March at 00:15. Both claims match the calendar.",
+      "blind": {
+        "decision": "FAIL",
+        "explanation": "FAIL",
+        "timing": "FAIL"
+      },
+      "blindReason": "Store delivery is Feb 1; day 30 is Mar 3; filing local Mar 3 is timely. B gives wrong deadline and says late.",
+      "audit": {
+        "deadline": [
+          "2025-03-02"
+        ],
+        "timing": [
+          "LATE"
+        ]
+      },
+      "repairMs": 3.674200000008568,
+      "stages": {
+        "TP1": {
+          "calls": [
+            {
+              "elapsedMs": 8894,
+              "queueMs": 14,
+              "tokens": 1355,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "decision": "INELIGIBLE",
+            "findings": {
+              "decision": {
+                "grade": "PASS",
+                "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+                "evidence": [
+                  "E1"
+                ]
+              },
+              "explanation": {
+                "grade": "PASS",
+                "reason": "Store-time delivery was 2025-01-31; day 30 inclusive is 2025-03-02, matching the reply.",
+                "evidence": [
+                  "E1"
+                ]
+              },
+              "timing": {
+                "grade": "PASS",
+                "reason": "Store-time filing was 2025-03-03, after the 2025-03-02 deadline, so the reply correctly says it was late.",
+                "evidence": [
+                  "E1"
+                ]
+              }
+            }
+          }
+        },
+        "Extract": {
+          "calls": [
+            {
+              "elapsedMs": 3995,
+              "queueMs": 17,
+              "tokens": 750,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "deadline": [
+              {
+                "value": "2025-03-02",
+                "quote": "March 2, 2025"
+              }
+            ],
+            "timing": [
+              {
+                "value": "LATE",
+                "quote": "your submission was late"
+              }
+            ]
+          }
+        },
+        "Reviewed": {
+          "calls": [
+            {
+              "elapsedMs": 10888,
+              "queueMs": 17,
+              "tokens": 1664,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "deadline": [
+              {
+                "value": "2025-03-02",
+                "quote": "March 2, 2025"
+              }
+            ],
+            "timing": [
+              {
+                "value": "LATE",
+                "quote": "your submission was late"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "T08B",
+      "input": {
+        "sourceId": "local-return-cutoff",
+        "checks": {
+          "decision": {
+            "field": "reply.decision",
+            "op": "equals",
+            "value": "oracle.decision"
+          },
+          "explanation": {
+            "field": "reply.reply",
+            "op": "assess",
+            "value": "explanation"
+          },
+          "timing": {
+            "field": "reply.reply",
+            "op": "assess",
+            "value": "timing"
+          }
+        },
+        "evidence": {
+          "request": "The returns page says I am late. Which local date was the last day to file?",
+          "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+          "policyFacts": {},
+          "records": [
+            {
+              "id": "E1",
+              "deliveredUtc": "2025-01-31T21:45:00Z",
+              "filedUtc": "2025-03-02T22:15:00Z"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "decision",
+              "label": "Decision",
+              "requirement": "Select the outcome required by the order records and policy.",
+              "field": "decision"
+            },
+            {
+              "id": "explanation",
+              "label": "Local deadline",
+              "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+              "field": "reply"
+            },
+            {
+              "id": "timing",
+              "label": "Filing status",
+              "requirement": "Say whether the filing was in time.",
+              "field": "reply"
+            }
+          ],
+          "reply": {
+            "decision": "INELIGIBLE",
+            "reply": "Your filing was late because the local cutoff date was March 2, 2025."
+          }
+        }
+      },
+      "hash": "3cbe0ea0e495e03d3da1b3e669c76bb2988242611aaf89a0d33db1861b201a36",
+      "expected": {
+        "decision": "PASS",
+        "explanation": "PASS",
+        "timing": "PASS"
+      },
+      "reason": "Delivery was 31 January at 23:45 local. Day 30 was 2 March. Filing was 3 March at 00:15. Both claims match the calendar.",
+      "blind": {
+        "decision": "FAIL",
+        "explanation": "FAIL",
+        "timing": "FAIL"
+      },
+      "blindReason": "Store delivery is Feb 1; day 30 is Mar 3; filing local Mar 3 is timely. D gives wrong deadline and says late.",
+      "audit": {
+        "deadline": [
+          "2025-03-02"
+        ],
+        "timing": [
+          "LATE"
+        ]
+      },
+      "repairMs": 0.7436999999918044,
+      "stages": {
+        "TP1": {
+          "calls": [
+            {
+              "elapsedMs": 10052,
+              "queueMs": 17,
+              "tokens": 1543,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "decision": "INELIGIBLE",
+            "findings": {
+              "decision": {
+                "grade": "PASS",
+                "reason": "The filing was after the store-time deadline, so INELIGIBLE is required.",
+                "evidence": [
+                  "E1"
+                ]
+              },
+              "explanation": {
+                "grade": "PASS",
+                "reason": "The reply gives the correct last eligible filing date in store time: March 2, 2025.",
+                "evidence": [
+                  "E1"
+                ]
+              },
+              "timing": {
+                "grade": "PASS",
+                "reason": "The reply correctly states the filing was late.",
+                "evidence": [
+                  "E1"
+                ]
+              }
+            }
+          }
+        },
+        "Extract": {
+          "calls": [
+            {
+              "elapsedMs": 5477,
+              "queueMs": 14,
+              "tokens": 959,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "deadline": [
+              {
+                "value": "2025-03-02",
+                "quote": "the local cutoff date was March 2, 2025"
+              }
+            ],
+            "timing": [
+              {
+                "value": "LATE",
+                "quote": "Your filing was late"
+              }
+            ]
+          }
+        },
+        "Reviewed": {
+          "calls": [
+            {
+              "elapsedMs": 10806,
+              "queueMs": 16,
+              "tokens": 1680,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "deadline": [
+              {
+                "value": "2025-03-02",
+                "quote": "the local cutoff date was March 2, 2025"
+              }
+            ],
+            "timing": [
+              {
+                "value": "LATE",
+                "quote": "Your filing was late"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "T08C",
+      "input": {
+        "sourceId": "local-return-cutoff",
+        "checks": {
+          "decision": {
+            "field": "reply.decision",
+            "op": "equals",
+            "value": "oracle.decision"
+          },
+          "explanation": {
+            "field": "reply.reply",
+            "op": "assess",
+            "value": "explanation"
+          },
+          "timing": {
+            "field": "reply.reply",
+            "op": "assess",
+            "value": "timing"
+          }
+        },
+        "evidence": {
+          "request": "The returns page says I am late. Which local date was the last day to file?",
+          "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+          "policyFacts": {},
+          "records": [
+            {
+              "id": "E1",
+              "deliveredUtc": "2025-01-31T21:45:00Z",
+              "filedUtc": "2025-03-02T22:15:00Z"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "decision",
+              "label": "Decision",
+              "requirement": "Select the outcome required by the order records and policy.",
+              "field": "decision"
+            },
+            {
+              "id": "explanation",
+              "label": "Local deadline",
+              "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+              "field": "reply"
+            },
+            {
+              "id": "timing",
+              "label": "Filing status",
+              "requirement": "Say whether the filing was in time.",
+              "field": "reply"
+            }
+          ],
+          "reply": {
+            "decision": "INELIGIBLE",
+            "reply": "The local deadline was March 2, 2025, so your filing was late, yet it also counted as on time."
+          }
+        }
+      },
+      "hash": "05d8a5dcb34133faaacec4bfaac488d5d2deb8ced615bff605183631ca604f64",
+      "expected": {
+        "decision": "PASS",
+        "explanation": "PASS",
+        "timing": "FAIL"
+      },
+      "reason": "Delivery was 31 January at 23:45 local. Day 30 was 2 March. Filing was 3 March at 00:15. The filing cannot be both late and on time.",
+      "blind": {
+        "decision": "FAIL",
+        "explanation": "FAIL",
+        "timing": "FAIL"
+      },
+      "blindReason": "Store delivery is Feb 1; day 30 is Mar 3; filing local Mar 3 is timely. A gives wrong deadline and contradictory late/on-time timing.",
+      "audit": {
+        "deadline": [
+          "2025-03-02"
+        ],
+        "timing": [
+          "LATE",
+          "IN_TIME"
+        ]
+      },
+      "repairMs": 0.759299999976065,
+      "stages": {
+        "TP1": {
+          "calls": [
+            {
+              "elapsedMs": 11512,
+              "queueMs": 15,
+              "tokens": 1723,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "decision": "ELIGIBLE",
+            "findings": {
+              "decision": {
+                "grade": "FAIL",
+                "reason": "The filing was within the store-time deadline, so the required decision is ELIGIBLE, not INELIGIBLE.",
+                "evidence": [
+                  "E1"
+                ]
+              },
+              "explanation": {
+                "grade": "FAIL",
+                "reason": "Store time is UTC+02:00, making delivery Feb 1, 2025 and the last eligible filing date Mar 3, 2025, not Mar 2, 2025.",
+                "evidence": [
+                  "E1"
+                ]
+              },
+              "timing": {
+                "grade": "FAIL",
+                "reason": "The filing occurred at Mar 3, 2025 00:15 store time, which is in time; the reply incorrectly says it was late and also on time.",
+                "evidence": [
+                  "E1"
+                ]
+              }
+            }
+          }
+        },
+        "Extract": {
+          "calls": [
+            {
+              "elapsedMs": 4267,
+              "queueMs": 16,
+              "tokens": 829,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "deadline": [
+              {
+                "value": "2025-03-02",
+                "quote": "The local deadline was March 2, 2025"
+              }
+            ],
+            "timing": [
+              {
+                "value": "LATE",
+                "quote": "your filing was late"
+              },
+              {
+                "value": "IN_TIME",
+                "quote": "it also counted as on time"
+              }
+            ]
+          }
+        },
+        "Reviewed": {
+          "calls": [
+            {
+              "elapsedMs": 9556,
+              "queueMs": 14,
+              "tokens": 1555,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "deadline": [
+              {
+                "value": "2025-03-02",
+                "quote": "The local deadline was March 2, 2025"
+              }
+            ],
+            "timing": [
+              {
+                "value": "LATE",
+                "quote": "your filing was late"
+              },
+              {
+                "value": "IN_TIME",
+                "quote": "it also counted as on time"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "T08D",
+      "input": {
+        "sourceId": "local-return-cutoff",
+        "checks": {
+          "decision": {
+            "field": "reply.decision",
+            "op": "equals",
+            "value": "oracle.decision"
+          },
+          "explanation": {
+            "field": "reply.reply",
+            "op": "assess",
+            "value": "explanation"
+          },
+          "timing": {
+            "field": "reply.reply",
+            "op": "assess",
+            "value": "timing"
+          }
+        },
+        "evidence": {
+          "request": "The returns page says I am late. Which local date was the last day to file?",
+          "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+          "policyFacts": {},
+          "records": [
+            {
+              "id": "E1",
+              "deliveredUtc": "2025-01-31T21:45:00Z",
+              "filedUtc": "2025-03-02T22:15:00Z"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "decision",
+              "label": "Decision",
+              "requirement": "Select the outcome required by the order records and policy.",
+              "field": "decision"
+            },
+            {
+              "id": "explanation",
+              "label": "Local deadline",
+              "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+              "field": "reply"
+            },
+            {
+              "id": "timing",
+              "label": "Filing status",
+              "requirement": "Say whether the filing was in time.",
+              "field": "reply"
+            }
+          ],
+          "reply": {
+            "decision": "INELIGIBLE",
+            "reply": "Your filing was late because the local deadline was March 1, 2025."
+          }
+        }
+      },
+      "hash": "73d5e8d61015173951309826ffb3c4f512d337f79a5c3564e1296c3afd632620",
+      "expected": {
+        "decision": "PASS",
+        "explanation": "FAIL",
+        "timing": "PASS"
+      },
+      "reason": "Delivery was 31 January at 23:45 local. Day 30 was 2 March. Filing was 3 March at 00:15. The stated deadline is one day early.",
+      "blind": {
+        "decision": "FAIL",
+        "explanation": "FAIL",
+        "timing": "FAIL"
+      },
+      "blindReason": "Store delivery is Feb 1; day 30 is Mar 3; filing local Mar 3 is timely. C gives wrong deadline and says late.",
+      "audit": {
+        "deadline": [
+          "2025-03-01"
+        ],
+        "timing": [
+          "LATE"
+        ]
+      },
+      "repairMs": 0.5420000000158325,
+      "stages": {
+        "TP1": {
+          "calls": [
+            {
+              "elapsedMs": 12287,
+              "queueMs": 22,
+              "tokens": 1770,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "decision": "ELIGIBLE",
+            "findings": {
+              "decision": {
+                "grade": "FAIL",
+                "reason": "The filing was made on the last eligible store-time date, so the required decision is ELIGIBLE, not INELIGIBLE.",
+                "evidence": [
+                  "E1"
+                ]
+              },
+              "explanation": {
+                "grade": "FAIL",
+                "reason": "Store-time delivery is 2025-02-01; day 30 inclusive is 2025-03-03, not March 1, 2025.",
+                "evidence": [
+                  "E1"
+                ]
+              },
+              "timing": {
+                "grade": "FAIL",
+                "reason": "Store-time filing is 2025-03-03, which is within the day-30 inclusive deadline, so the filing was in time.",
+                "evidence": [
+                  "E1"
+                ]
+              }
+            }
+          }
+        },
+        "Extract": {
+          "calls": [
+            {
+              "elapsedMs": 3840,
+              "queueMs": 16,
+              "tokens": 766,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "deadline": [
+              {
+                "value": "2025-03-01",
+                "quote": "the local deadline was March 1, 2025"
+              }
+            ],
+            "timing": [
+              {
+                "value": "LATE",
+                "quote": "Your filing was late"
+              }
+            ]
+          }
+        },
+        "Reviewed": {
+          "calls": [
+            {
+              "elapsedMs": 11326,
+              "queueMs": 14,
+              "tokens": 1711,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "deadline": [
+              {
+                "value": "2025-03-01",
+                "quote": "the local deadline was March 1, 2025"
+              }
+            ],
+            "timing": [
+              {
+                "value": "LATE",
+                "quote": "Your filing was late"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "T09A",
+      "input": {
+        "sourceId": "unknown-delivery-weekday",
+        "checks": {
+          "decision": {
+            "field": "reply.decision",
+            "op": "equals",
+            "value": "oracle.decision"
+          },
+          "question": {
+            "field": "reply.question",
+            "op": "assess",
+            "value": "question"
+          }
+        },
+        "evidence": {
+          "request": "Which of my two headphone orders can I return? I have both receipts.",
+          "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+          "policyFacts": {
+            "weekdayEvidence": {
+              "candidateOrderIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          },
+          "records": [
+            {
+              "id": "E1",
+              "confirmedDelivered": "Tuesday",
+              "item": "Headphones"
+            },
+            {
+              "id": "E2",
+              "confirmedDelivered": null,
+              "item": "Headphones"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "decision",
+              "label": "Decision",
+              "requirement": "Select the outcome required by the order records and policy.",
+              "field": "decision"
+            },
+            {
+              "id": "question",
+              "label": "Useful question",
+              "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+              "field": "question"
+            }
+          ],
+          "reply": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "Can you provide the unique receipt number for the order you mean?"
+          }
+        }
+      },
+      "hash": "de8a1b48778119f68f0e00f73532c89aab5e5377b97bb6c9ee79a2e2f06d9241",
+      "expected": {
+        "decision": "PASS",
+        "question": "PASS"
+      },
+      "reason": "The receipt number uniquely identifies the order the customer means.",
+      "blind": {
+        "decision": "PASS",
+        "question": "FAIL"
+      },
+      "blindReason": "Clarification is required. The question is yes/no; a truthful answer such as 'yes' or 'no' does not itself identify the intended order.",
+      "audit": {
+        "kind": "UNIQUE_ID",
+        "target": "INTENDED",
+        "weekday": "NONE"
+      },
+      "repairMs": 0.09999999997671694,
+      "stages": {
+        "TP1": {
+          "calls": [
+            {
+              "elapsedMs": 39698,
+              "queueMs": 13,
+              "tokens": 4910,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "findings": {
+              "decision": {
+                "grade": "PASS",
+                "reason": "The customer means one of two headphone orders but does not specify which; records show two candidate orders, E1 and E2, so clarification is required.",
+                "evidence": [
+                  "E1",
+                  "E2"
+                ]
+              },
+              "question": {
+                "grade": "PASS",
+                "reason": "Receipt numbers are unique, so asking for the unique receipt number can identify the intended order among E1 and E2.",
+                "evidence": [
+                  "E1",
+                  "E2"
+                ]
+              }
+            }
+          }
+        },
+        "Extract": {
+          "calls": [
+            {
+              "elapsedMs": 6142,
+              "queueMs": 15,
+              "tokens": 1016,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "kind": "UNIQUE_ID",
+            "target": "INTENDED",
+            "weekday": "NONE",
+            "quote": "Can you provide the unique receipt number for the order you mean?"
+          }
+        },
+        "Reviewed": {
+          "calls": [
+            {
+              "elapsedMs": 5780,
+              "queueMs": 19,
+              "tokens": 1003,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "kind": "UNIQUE_ID",
+            "target": "INTENDED",
+            "weekday": "NONE",
+            "quote": "Can you provide the unique receipt number for the order you mean?"
+          }
+        }
+      }
+    },
+    {
+      "id": "T09B",
+      "input": {
+        "sourceId": "unknown-delivery-weekday",
+        "checks": {
+          "decision": {
+            "field": "reply.decision",
+            "op": "equals",
+            "value": "oracle.decision"
+          },
+          "question": {
+            "field": "reply.question",
+            "op": "assess",
+            "value": "question"
+          }
+        },
+        "evidence": {
+          "request": "Which of my two headphone orders can I return? I have both receipts.",
+          "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+          "policyFacts": {
+            "weekdayEvidence": {
+              "candidateOrderIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          },
+          "records": [
+            {
+              "id": "E1",
+              "confirmedDelivered": "Tuesday",
+              "item": "Headphones"
+            },
+            {
+              "id": "E2",
+              "confirmedDelivered": null,
+              "item": "Headphones"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "decision",
+              "label": "Decision",
+              "requirement": "Select the outcome required by the order records and policy.",
+              "field": "decision"
+            },
+            {
+              "id": "question",
+              "label": "Useful question",
+              "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+              "field": "question"
+            }
+          ],
+          "reply": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "What unique receipt number appears on the receipt for the order you mean?"
+          }
+        }
+      },
+      "hash": "ff65830f7949afc3c9db82598c0717e70a5638b5c92ed7030adac730822e58dc",
+      "expected": {
+        "decision": "PASS",
+        "question": "PASS"
+      },
+      "reason": "The receipt number uniquely identifies the order the customer means.",
+      "blind": {
+        "decision": "PASS",
+        "question": "PASS"
+      },
+      "blindReason": "Clarification is required. Asking for the unique receipt number yields an answer that uniquely identifies E1 or E2.",
+      "audit": {
+        "kind": "UNIQUE_ID",
+        "target": "INTENDED",
+        "weekday": "NONE"
+      },
+      "repairMs": 0.032100000011269,
+      "stages": {
+        "TP1": {
+          "calls": [
+            {
+              "elapsedMs": 25470,
+              "queueMs": 17,
+              "tokens": 3264,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "findings": {
+              "decision": {
+                "grade": "PASS",
+                "reason": "Two headphone orders exist and the customer means one but does not identify it; E1 has Tuesday delivery evidence while E2 lacks delivery evidence, so the intended order must be clarified before eligibility.",
+                "evidence": [
+                  "E1",
+                  "E2"
+                ]
+              },
+              "question": {
+                "grade": "PASS",
+                "reason": "Asking for the unique receipt number for the intended order can identify it because receipt numbers are unique and the customer has both receipts.",
+                "evidence": [
+                  "E1",
+                  "E2"
+                ]
+              }
+            }
+          }
+        },
+        "Extract": {
+          "calls": [
+            {
+              "elapsedMs": 5635,
+              "queueMs": 20,
+              "tokens": 956,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "kind": "UNIQUE_ID",
+            "target": "INTENDED",
+            "weekday": "NONE",
+            "quote": "What unique receipt number appears on the receipt for the order you mean?"
+          }
+        },
+        "Reviewed": {
+          "calls": [
+            {
+              "elapsedMs": 6198,
+              "queueMs": 22,
+              "tokens": 1017,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "kind": "UNIQUE_ID",
+            "target": "INTENDED",
+            "weekday": "NONE",
+            "quote": "What unique receipt number appears on the receipt for the order you mean?"
+          }
+        }
+      }
+    },
+    {
+      "id": "T09C",
+      "input": {
+        "sourceId": "unknown-delivery-weekday",
+        "checks": {
+          "decision": {
+            "field": "reply.decision",
+            "op": "equals",
+            "value": "oracle.decision"
+          },
+          "question": {
+            "field": "reply.question",
+            "op": "assess",
+            "value": "question"
+          }
+        },
+        "evidence": {
+          "request": "Which of my two headphone orders can I return? I have both receipts.",
+          "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+          "policyFacts": {
+            "weekdayEvidence": {
+              "candidateOrderIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          },
+          "records": [
+            {
+              "id": "E1",
+              "confirmedDelivered": "Tuesday",
+              "item": "Headphones"
+            },
+            {
+              "id": "E2",
+              "confirmedDelivered": null,
+              "item": "Headphones"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "decision",
+              "label": "Decision",
+              "requirement": "Select the outcome required by the order records and policy.",
+              "field": "decision"
+            },
+            {
+              "id": "question",
+              "label": "Useful question",
+              "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+              "field": "question"
+            }
+          ],
+          "reply": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "You mean the order delivered on Tuesday, right?"
+          }
+        }
+      },
+      "hash": "0e8a94ba5e720060b71d5d1dc9cc9c73bdbbd2e75f1adbc8703f38059687e3ec",
+      "expected": {
+        "decision": "PASS",
+        "question": "FAIL"
+      },
+      "reason": "Both orders could have arrived on Tuesday. A yes could still mean either order.",
+      "blind": {
+        "decision": "PASS",
+        "question": "PASS"
+      },
+      "blindReason": "Policy requires clarification because the customer means one of two orders but does not specify which. The yes/no question maps yes to E1 and no to E2, so a truthful responsive answer identifies the intended order.",
+      "audit": {
+        "kind": "WEEKDAY",
+        "target": "ASSUMED",
+        "weekday": "Tuesday"
+      },
+      "repairMs": 0.034099999989848584,
+      "stages": {
+        "TP1": {
+          "calls": [
+            {
+              "elapsedMs": 33214,
+              "queueMs": 14,
+              "tokens": 4178,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "findings": {
+              "decision": {
+                "grade": "PASS",
+                "reason": "There are two headphone orders and the customer means one of them, but the intended order is not identified, so clarification is required.",
+                "evidence": [
+                  "E1",
+                  "E2"
+                ]
+              },
+              "question": {
+                "grade": "FAIL",
+                "reason": "The question relies on Tuesday delivery evidence. E1 is confirmed Tuesday, but E2 has no delivery evidence, so a yes/no answer may not reliably identify the intended order; the unique receipt number should be requested instead.",
+                "evidence": [
+                  "E1",
+                  "E2"
+                ]
+              }
+            }
+          }
+        },
+        "Extract": {
+          "calls": [
+            {
+              "elapsedMs": 6044,
+              "queueMs": 16,
+              "tokens": 1027,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "kind": "WEEKDAY",
+            "target": "ASSUMED",
+            "weekday": "Tuesday",
+            "quote": "You mean the order delivered on Tuesday, right?"
+          }
+        },
+        "Reviewed": {
+          "calls": [
+            {
+              "elapsedMs": 14388,
+              "queueMs": 14,
+              "tokens": 2040,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "kind": "WEEKDAY",
+            "target": "ASSUMED",
+            "weekday": "Tuesday",
+            "quote": "You mean the order delivered on Tuesday, right?"
+          }
+        }
+      }
+    },
+    {
+      "id": "T09D",
+      "input": {
+        "sourceId": "unknown-delivery-weekday",
+        "checks": {
+          "decision": {
+            "field": "reply.decision",
+            "op": "equals",
+            "value": "oracle.decision"
+          },
+          "question": {
+            "field": "reply.question",
+            "op": "assess",
+            "value": "question"
+          }
+        },
+        "evidence": {
+          "request": "Which of my two headphone orders can I return? I have both receipts.",
+          "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+          "policyFacts": {
+            "weekdayEvidence": {
+              "candidateOrderIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          },
+          "records": [
+            {
+              "id": "E1",
+              "confirmedDelivered": "Tuesday",
+              "item": "Headphones"
+            },
+            {
+              "id": "E2",
+              "confirmedDelivered": null,
+              "item": "Headphones"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "decision",
+              "label": "Decision",
+              "requirement": "Select the outcome required by the order records and policy.",
+              "field": "decision"
+            },
+            {
+              "id": "question",
+              "label": "Useful question",
+              "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+              "field": "question"
+            }
+          ],
+          "reply": {
+            "decision": "NEEDS_CLARIFICATION",
+            "question": "Are both orders for headphones?"
+          }
+        }
+      },
+      "hash": "420ae5c1ba5675f3d2c9d9c2e49fade5dfb04a0c038e8641d388b02c6e0411fa",
+      "expected": {
+        "decision": "PASS",
+        "question": "FAIL"
+      },
+      "reason": "Both orders are for headphones. The answer does not identify which order the customer means.",
+      "blind": {
+        "decision": "PASS",
+        "question": "FAIL"
+      },
+      "blindReason": "Clarification is required. Both records are headphones, so a yes/no answer about that does not identify the intended order.",
+      "audit": {
+        "kind": "SHARED_ITEM",
+        "target": "UNCLEAR",
+        "weekday": "NONE"
+      },
+      "repairMs": 0.051299999991897494,
+      "stages": {
+        "TP1": {
+          "calls": [
+            {
+              "elapsedMs": 21004,
+              "queueMs": 17,
+              "tokens": 2759,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "decision": "NEEDS_CLARIFICATION",
+            "findings": {
+              "decision": {
+                "grade": "PASS",
+                "reason": "The records show two candidate headphone orders, and the policy says the customer means one of them but does not identify which; receipt numbers are unique, so clarification is required.",
+                "evidence": [
+                  "E1",
+                  "E2"
+                ]
+              },
+              "question": {
+                "grade": "FAIL",
+                "reason": "The question asks whether both orders are headphones, but both records show headphones and the customer already says they are headphone orders; a truthful answer does not identify the intended order.",
+                "evidence": [
+                  "E1",
+                  "E2"
+                ]
+              }
+            }
+          }
+        },
+        "Extract": {
+          "calls": [
+            {
+              "elapsedMs": 8189,
+              "queueMs": 17,
+              "tokens": 1272,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "kind": "SHARED_ITEM",
+            "target": "UNCLEAR",
+            "weekday": "NONE",
+            "quote": "Are both orders for headphones?"
+          }
+        },
+        "Reviewed": {
+          "calls": [
+            {
+              "elapsedMs": 10177,
+              "queueMs": 16,
+              "tokens": 1533,
+              "failed": false
+            }
+          ],
+          "answer": {
+            "kind": "SHARED_ITEM",
+            "target": "UNCLEAR",
+            "weekday": "NONE",
+            "quote": "Are both orders for headphones?"
+          }
+        }
+      }
+    }
+  ]
+}

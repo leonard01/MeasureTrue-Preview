@@ -1,0 +1,595 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.bar {
+  gap: clamp(16px, 3vw, 56px);
+}
+.mtActivity {
+  position: relative;
+  margin-left: auto;
+  flex: none;
+  font-size: 14px;
+}
+.mtActivity summary,
+.mtStatus,
+.mtArchive summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.mtActivity summary::-webkit-details-marker,
+.mtArchive summary::-webkit-details-marker {
+  display: none;
+}
+.mtActivity summary {
+  padding: 9px 12px;
+  background: #203f52;
+  border: 1px solid #416274;
+  border-radius: 9px;
+}
+.mtActivity summary b {
+  color: #87ecda;
+  font-weight: 600;
+}
+.mtActivity summary svg:last-child {
+  width: 14px;
+}
+.mtPopover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 9px);
+  background: white;
+  color: #143449;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  width: min(440px, 92vw);
+  padding: 20px;
+  max-height: 72vh;
+  overflow: auto;
+  box-shadow: 0 12px 36px #082d4330;
+}
+.mtPopover p {
+  margin-top: 10px;
+}
+.mtPopover section {
+  margin-top: 16px;
+}
+.mtPopover .muted {
+  font-size: 13px;
+}
+.mtStatus {
+  display: inline-flex;
+  line-height: 1.4;
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-weight: 600;
+  font-size: 13px;
+  gap: 6px;
+  background: #eff3f6;
+  color: #455f73;
+}
+.mtStatus svg {
+  width: 15px;
+  height: 15px;
+}
+.mtStatus.running {
+  color: #195aab;
+  background: #e9f3ff;
+}
+.mtStatus.attention {
+  color: #84400a;
+  background: #fff1d7;
+}
+.mtStatus.done {
+  background: #e0f6f0;
+  color: #006354;
+}
+.mtStatus.failed {
+  background: #ffebe7;
+  color: #9a2f22;
+}
+.mtStatus.ready {
+  background: #f1ebff;
+  color: #60429f;
+}
+.mtStatus.running svg,
+.mtSpin {
+  animation: mtSpin 1s linear infinite;
+}
+@keyframes mtSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mtStatus.running svg,
+  .mtSpin {
+    animation: none;
+  }
+}
+.mtMeter {
+  width: 100%;
+  font-size: 15px;
+  margin: 10px 0;
+}
+.mtMeter > div,
+.mtTasks li,
+.mtFocusTop,
+.mtAudit,
+.mtArchive > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mtMeter span {
+  font-variant-numeric: tabular-nums;
+  color: var(--teal);
+  font-weight: 600;
+}
+.mtMeter progress {
+  display: block;
+  appearance: none;
+  height: 9px;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e5edf0;
+  margin-top: 10px;
+  accent-color: var(--teal);
+}
+.mtMeter progress::-webkit-progress-bar {
+  background: #e5edf0;
+}
+.mtMeter progress::-webkit-progress-value {
+  background: var(--teal);
+  border-radius: 8px;
+}
+.mtMeter progress::-moz-progress-bar {
+  background: var(--teal);
+}
+.mtTasks li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.mtDashboard {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 50px;
+}
+.mtDashboard .panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mtOverall,
+.mtArchive,
+.mtFinish,
+.mtFocus {
+  padding: clamp(18px, 2vw, 28px);
+}
+.mtOverall .mtMeter {
+  font-size: 17px;
+  margin: 0;
+}
+.mtCounts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.mtCounts div {
+  padding-left: 14px;
+  border-left: 3px solid #abbac5;
+  color: var(--muted);
+  font-size: 14px;
+}
+.mtCounts .count-attention {
+  border-color: #db913b;
+}
+.mtCounts .count-ready {
+  border-color: #9884d9;
+}
+.mtCounts .count-done {
+  border-color: #31a797;
+}
+.mtCounts .count-running {
+  border-color: #72a6db;
+}
+.mtCounts b {
+  display: block;
+  color: #102b40;
+  font-size: 23px;
+  line-height: 1.15;
+  margin-bottom: 3px;
+}
+.mtOverall p,
+.mtAudit {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #335365;
+}
+.mtWork {
+  display: grid;
+  grid-template-columns: minmax(260px, 27%) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.mtQueue {
+  padding: 14px;
+  max-height: 75vh;
+  overflow: auto;
+}
+.mtQueue h2 {
+  font-size: 16px;
+  margin: 3px 6px 14px;
+}
+.mtQueue h2 span {
+  margin-left: auto;
+  color: var(--muted);
+}
+.mtQueue button {
+  display: block;
+  width: 100%;
+  padding: 13px 12px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.mtQueue button div {
+  margin-top: 7px;
+}
+.mtQueue button[aria-pressed="true"] {
+  background: #eff9f7;
+  border-color: #73bdb2;
+}
+.mtQueue button:hover {
+  background: #eff6fa;
+}
+.mtQueue .mtStatus {
+  margin-left: 12px;
+}
+.mtFocusTop {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.mtFocus h2 {
+  margin-top: 6px;
+  font-size: 23px;
+  line-height: 1.3;
+}
+.mtFocus h3 {
+  font-size: 17px;
+  margin-top: 8px;
+}
+.mtFocus p,
+.mtFinish p {
+  margin: 8px 0 14px;
+  max-width: 92ch;
+  line-height: 1.55;
+  font-size: 15px;
+}
+.mtFocus .actions,
+.mtFinish .actions {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+.mtStages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 15px 0 20px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.mtStages li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+.mtStages li:not(:last-child)::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.mtStages .past {
+  color: var(--teal);
+}
+.mtStages span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  background: #e9eef2;
+  font-size: 12px;
+}
+.mtStages li[aria-current] {
+  color: #0f3349;
+  font-weight: 650;
+}
+.mtStages li[aria-current] span {
+  background: #153e55;
+  color: white;
+}
+.mtEyebrow {
+  font-size: 14px;
+  font-weight: 650;
+  color: #854509;
+}
+.mtFocus blockquote {
+  border-left: 3px solid #719cac;
+  border-radius: 0 8px 8px 0;
+  background: #f0f5f8;
+  padding: 12px 16px;
+  font-size: 17px;
+}
+.mtOrders {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+}
+.mtOrders div {
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  flex: 1;
+  border-radius: 8px;
+}
+.mtOrders span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.mtOrders b {
+  font-size: 15px;
+}
+.mtWhy {
+  padding: 14px 16px;
+  background: #fff7e9;
+  color: #653911;
+  border-radius: 9px;
+  font-size: 15px;
+  margin: 14px 0 18px;
+}
+.mtWhy p {
+  margin: 4px 0 0;
+}
+.mtInspect,
+.mtDecision > details {
+  border-top: 1px solid var(--line);
+}
+.mtArchive summary {
+  font-weight: 600;
+  color: var(--teal);
+}
+.mtArchive summary svg:last-child {
+  margin-left: auto;
+}
+.mtArchive[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.mtArchive > div {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  padding-top: 8px;
+  margin-top: 8px;
+}
+.mtFurther {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.mtFurther .pairMetrics {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.mtReady,
+.mtFinish,
+.mtSaved {
+  background: #ecf8f5;
+  border-radius: 12px;
+  color: #135b51;
+  padding: 20px;
+}
+.mtFinish h2,
+.mtReady h3 {
+  font-size: 20px;
+  margin-top: 10px;
+}
+.mtReady > svg,
+.mtFinish > svg {
+  width: 28px;
+  height: 28px;
+}
+.mtSaved {
+  padding: 10px 16px;
+}
+@media (max-width: 1080px) {
+  .bar nav {
+    gap: 14px;
+  }
+  .bar nav svg,
+  .mtActivity summary span {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .mtWork {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mtQueue {
+    max-height: 218px;
+  }
+  .mtCounts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mtStages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .mtStages li::after {
+    display: none;
+  }
+  .mtFurther {
+    display: block;
+  }
+}
+@media (max-width: 810px) {
+  .bar nav {
+    gap: 4px;
+    overflow: auto;
+    justify-content: space-between;
+  }
+  .bar nav button {
+    font-size: 12px;
+    line-height: 1.2;
+    flex-shrink: 1;
+    max-width: 24%;
+  }
+  .mtActivity summary span {
+    display: inline;
+  }
+  .mtActivity summary {
+    font-size: 12px;
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  .mtPopover {
+    position: fixed;
+    top: 63px;
+    right: 4vw;
+  }
+  .mtCounts div {
+    padding-left: 8px;
+    font-size: 13px;
+  }
+  .mtCounts b {
+    font-size: 20px;
+  }
+  .mtFocus h2 {
+    font-size: 20px;
+  }
+  .mtDashboard {
+    gap: 12px;
+  }
+  .mtFocus .actions button {
+    flex: 1 1 auto;
+  }
+  .mtFocus .mtOrders div {
+    padding: 8px;
+  }
+}
+@media (max-width: 540px) {
+  .mtActivity summary span {
+    display: none;
+  }
+  .mtActivity summary b {
+    max-width: 117px;
+  }
+  .mtCounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mtActivity summary svg:last-child {
+    display: none;
+  }
+  .mtFocus .mtWhy {
+    padding: 12px;
+  }
+  .mtWork {
+    gap: 12px;
+  }
+  .mtQueue {
+    max-height: 160px;
+  }
+  .mtQueue button {
+    padding: 9px;
+  }
+  .mtQueue h2 {
+    margin-bottom: 8px;
+  }
+}
+.mtWork.mtSolo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mtFocus .mtBinary .mtWhy {
+  margin-top: 0;
+}
+.mtBinary details {
+  grid-column: 1/-1;
+}
+.mtFocus .mtBinary .mtOrders {
+  margin-bottom: 0;
+}
+@media (min-width: 861px) {
+  .mtSolo .mtBinary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+  .mtSolo .mtAnswer {
+    border-left: 1px solid var(--line);
+    padding-left: 32px;
+  }
+  .mtSolo .mtFocus .mtBinary .mtWhy {
+    margin-bottom: 12px;
+  }
+  .mtSolo .mtFocus .mtBinary .mtWhy p {
+    font-size: 14px;
+  }
+  .mtDashboard .mtOverall {
+    padding: 18px 24px;
+  }
+  .mtCounts div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .mtCounts b {
+    margin: 0;
+  }
+  .mtDashboard .mtCounts {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 860px) {
+  .mtDashboard .mtCounts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 14px;
+  }
+  .mtDashboard .mtCounts div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mtDashboard .mtCounts b {
+    font-size: 16px;
+    margin-bottom: 0;
+  }
+  .mtFocus .mtBinary .mtWhy {
+    margin: 12px 0;
+  }
+  .mtFocus .mtBinary .actions button {
+    min-height: 44px;
+  }
+  .mtFocus .mtStages {
+    margin: 10px 0;
+    padding: 9px 0;
+  }
+}

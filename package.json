@@ -1,0 +1,51 @@
+{
+  "name": "measuretrue",
+  "private": true,
+  "type": "module",
+  "version": "0.2.0",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "build": "vite build apps/web",
+    "start": "node apps/api/server.ts",
+    "check": "tsc --noEmit",
+    "test": "vitest run --dir tests/unit --maxWorkers=2",
+    "test:e2e": "playwright test oracle.spec.ts && playwright test assisted.spec.ts",
+    "format": "prettier --write apps packages tests playwright.config.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^8",
+    "@fastify/swagger": "^9",
+    "@libsql/client": "^0.17",
+    "@tanstack/react-query": "^5",
+    "@sinclair/typebox": "^0.34",
+    "ajv": "^8",
+    "drizzle-orm": "^0.45",
+    "fastify": "^5",
+    "lucide-react": "^0.560",
+    "react": "^19",
+    "react-dom": "^19",
+    "class-variance-authority": "^0.7",
+    "clsx": "^2",
+    "tailwind-merge": "^3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56",
+    "@tailwindcss/vite": "^4",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "prettier": "^3",
+    "tailwindcss": "^4",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "vitest": "^4"
+  }
+}

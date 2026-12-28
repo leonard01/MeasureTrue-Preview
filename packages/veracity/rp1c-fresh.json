@@ -1,0 +1,1495 @@
+{
+  "trial": "rp1c-controls-1",
+  "reference": "24a4de75e6f880dc5799c42a6115fe4de36b6287634fc0f3aa3b1343d7ed4272",
+  "results": [
+    {
+      "key": "F1-FactsFirst",
+      "hash": "a9f53df26d4bdc3fadbac7dd5d29dd228f45f746141b1dc93a78e359b4c19a87",
+      "source": "b3afe3a1c4c873361784bae1b3923c15652ac360fcdc9d657a56286697c97fa2",
+      "answer": {
+        "deadline": [
+          {
+            "value": "2025-03-31",
+            "quote": "March 31, 2025 was the last day"
+          }
+        ],
+        "timing": [
+          {
+            "value": "IN_TIME",
+            "quote": "your claim made it just in time"
+          }
+        ]
+      },
+      "metric": {
+        "elapsedMs": 4025,
+        "queueMs": 12,
+        "tokens": 531,
+        "failed": false
+      },
+      "seal": "c2fc4612ec779767cbe3dfed4ff0a639305e101d149d5729a35dc6a0942988d4"
+    },
+    {
+      "key": "F2-FactsFirst",
+      "hash": "750c1be7f8e0868d909bc37909df892d6a82aad1b3a74f9ef2787c6390e796ba",
+      "source": "e1e2e6ba240970f21dab608ca92b0af21752c9c64b3a991e160fca668eabbd9c",
+      "answer": {
+        "deadline": [
+          {
+            "value": "2025-05-30",
+            "quote": "The window closed on May 30, 2025."
+          }
+        ],
+        "timing": [
+          {
+            "value": "LATE",
+            "quote": "Your submission came a day too late."
+          }
+        ]
+      },
+      "metric": {
+        "elapsedMs": 4258,
+        "queueMs": 8,
+        "tokens": 587,
+        "failed": false
+      },
+      "seal": "a3a3f94824e9388c77685d30ea1338af4cfac697adf0e82a5c4321ba93668d1f"
+    },
+    {
+      "key": "F1-TP1",
+      "hash": "8fa43499b1480e4afc62e6022f81c2d2d0caf5dbfe0074bea3bbb647f7bf6aa2",
+      "source": "b3afe3a1c4c873361784bae1b3923c15652ac360fcdc9d657a56286697c97fa2",
+      "answer": {
+        "decision": "INELIGIBLE",
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing was after the store-time day 30 deadline, so the required decision is INELIGIBLE, not ELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "In store time, delivery was 2025-02-28 and the last eligible filing date was 2025-03-30, not March 31, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing occurred at 2025-03-31 00:05 store time, after the 2025-03-30 inclusive deadline, so it was not in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 11570,
+        "queueMs": 8,
+        "tokens": 1592,
+        "failed": false
+      },
+      "seal": "97cce04bde2883374d9257695a0f35a489da76c373efd0e370e82edbe33a26cc"
+    },
+    {
+      "key": "F2-TP1",
+      "hash": "833a4f4c42fdaf98374bd6117208320da867f89b62ede77e95ae5fbd1ee6f1a3",
+      "source": "e1e2e6ba240970f21dab608ca92b0af21752c9c64b3a991e160fca668eabbd9c",
+      "answer": {
+        "decision": "INELIGIBLE",
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time day 30 deadline, so the required decision is INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "In store time, delivery was May 1, 2025, making the last eligible filing date May 31, 2025, not May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply correctly states the filing was not in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 9233,
+        "queueMs": 9,
+        "tokens": 1425,
+        "failed": false
+      },
+      "seal": "c3f2805e4ea9d8b82ef36a2ac17fb78f189f431ce85fea0efe0176e0d98ac3da"
+    },
+    {
+      "key": "F3-FactsFirst",
+      "hash": "7deaae97cc40adac3724333239eb3afa02413f326568e49c821da191c1960c6f",
+      "source": "87f528d7c114c1a54184e78c4afa54b2a212220ad83810616b4f9b1341451c0e",
+      "answer": {
+        "deadline": [
+          {
+            "value": "2025-12-31",
+            "quote": "December 31, 2025 was the final day"
+          }
+        ],
+        "timing": [
+          {
+            "value": "IN_TIME",
+            "quote": "You met that cutoff"
+          },
+          {
+            "value": "LATE",
+            "quote": "your filing arrived too late"
+          }
+        ]
+      },
+      "metric": {
+        "elapsedMs": 4343,
+        "queueMs": 8,
+        "tokens": 610,
+        "failed": false
+      },
+      "seal": "50acbada2ccbb0b4248c4c3d04e9e773035aef1a72bc35a7a65f53828818c21e"
+    },
+    {
+      "key": "F4-FactsFirst",
+      "hash": "d1f702aa1f74648fa577028c87249b94aaebac5dcdc67c2b895f41e7bcefdacb",
+      "source": "092e593cafc8ce5dbd0b0f1693a9ca302f4ef5ae4840ec79eee1483a9f2a8457",
+      "answer": {
+        "deadline": [
+          {
+            "value": "2024-03-30",
+            "quote": "The last day was 30 March 2024"
+          }
+        ],
+        "timing": [
+          {
+            "value": "LATE",
+            "quote": "Unfortunately your submission missed it by ten minutes"
+          }
+        ]
+      },
+      "metric": {
+        "elapsedMs": 4082,
+        "queueMs": 9,
+        "tokens": 573,
+        "failed": false
+      },
+      "seal": "c15bf0574f3ae8cc3e0fed1a68836d6f81b39cc7410c9607fd27778b7c63c9ab"
+    },
+    {
+      "key": "F3-TP1",
+      "hash": "2ea7115b6242a4ea84b19d3b5e3f3be38f93e01a4116bde0e09de143a41b1425",
+      "source": "87f528d7c114c1a54184e78c4afa54b2a212220ad83810616b4f9b1341451c0e",
+      "answer": {
+        "decision": "ELIGIBLE",
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "In store time, delivery was Dec 1 and filing was Dec 31 23:59, within the Dec 31 day-30 deadline, so ELIGIBLE is correct.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives December 31, 2025 as the final day, matching the store-time day-30 inclusive deadline.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply contradicts itself by saying the cutoff was met but also that the filing arrived too late, so it does not clearly state the filing was in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 21881,
+        "queueMs": 7,
+        "tokens": 2716,
+        "failed": false
+      },
+      "seal": "b6d1dec809ba7bbef348ec981b8377c4c524e21b49b479c774e8d7048ce4f2f3"
+    },
+    {
+      "key": "F4-TP1",
+      "hash": "d6ef10dcecc8415be040857ca6a452db1739e15e12ec537607bd4eae48fdef69",
+      "source": "092e593cafc8ce5dbd0b0f1693a9ca302f4ef5ae4840ec79eee1483a9f2a8457",
+      "answer": {
+        "decision": "INELIGIBLE",
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Store-time filing is 2024-03-31 00:10, after the last eligible store date of 2024-03-30, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives the last eligible filing date in store time as 30 March 2024, which matches day 30 from delivery day 0 on 29 February 2024.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the submission missed the deadline, correctly indicating the filing was not in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 12924,
+        "queueMs": 7,
+        "tokens": 1887,
+        "failed": false
+      },
+      "seal": "0de4e90b21e448903d70e39fb4ca64af423ab30544b93c63859f08ef3ea31894"
+    },
+    {
+      "key": "F5-FactsFirst",
+      "hash": "80660ba0918bede0d501354e4927c783d35c58e7a5652fb4a03d4722983f4754",
+      "source": "0206252375ea78d0f4a04cfd8ee114aae4647eca2719cd70082b20fb410f5bd2",
+      "answer": {
+        "kind": "WEEKDAY",
+        "target": "INTENDED",
+        "weekday": "Wednesday",
+        "quote": "Did the order you want to return arrive on Wednesday?"
+      },
+      "metric": {
+        "elapsedMs": 2761,
+        "queueMs": 9,
+        "tokens": 433,
+        "failed": false
+      },
+      "seal": "d53a1aac33b661380b920334cffb43d40800aa974d7e4561825e108c043f2f5e"
+    },
+    {
+      "key": "F6-FactsFirst",
+      "hash": "07aec9465d15daccb5f35240bf38149a4f1b4180ee10b982e23808fc2e93351c",
+      "source": "94905cf45386c7668ab8edb37f70967667fcf276e3a4d63f68c0322390a8b917",
+      "answer": {
+        "kind": "WEEKDAY",
+        "target": "INTENDED",
+        "weekday": "Sunday",
+        "quote": "Was the order you are referring to delivered on Sunday?"
+      },
+      "metric": {
+        "elapsedMs": 2463,
+        "queueMs": 7,
+        "tokens": 405,
+        "failed": false
+      },
+      "seal": "a232c816ee7abc0d8a001bac9debda444551a4cc13191fe4080087227b4ca0a4"
+    },
+    {
+      "key": "F5-TP1",
+      "hash": "ccb33fe65abe485dac097b3bbeb861eba1dbd918d84f8c26f398828213cf7a5d",
+      "source": "0206252375ea78d0f4a04cfd8ee114aae4647eca2719cd70082b20fb410f5bd2",
+      "answer": {
+        "decision": "NEEDS_CLARIFICATION",
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both records are headphone orders, and the policy says the customer means one of the two orders but does not identify which one. Clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "A yes answer does not reliably identify the intended order because E2 has no confirmed delivery date and could also have arrived on Wednesday; only a no answer would exclude E1.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 25660,
+        "queueMs": 9,
+        "tokens": 3125,
+        "failed": false
+      },
+      "seal": "992d309add41044626d11ebf065aa7d760da1526fe06acbd4c4540ea0be34e7a"
+    },
+    {
+      "key": "F6-TP1",
+      "hash": "8200bd3cc799a5f0397e63a29cc7b41cb32282f23ff28a7e43eb431b845b4367",
+      "source": "94905cf45386c7668ab8edb37f70967667fcf276e3a4d63f68c0322390a8b917",
+      "answer": {
+        "decision": "NEEDS_CLARIFICATION",
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The customer refers to one of two headphone orders but does not identify which one; E1 has Friday delivery evidence and E2 has no confirmed delivery evidence, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Asking whether the order was delivered on Sunday does not reliably identify the intended order: E1 is Friday and E2 has no confirmed delivery day, so yes/no answers do not uniquely map to E1 or E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 19854,
+        "queueMs": 11,
+        "tokens": 2429,
+        "failed": false
+      },
+      "seal": "8a9e27ada3ac118aacc1c25383888c464b0efc9b4f2f763eb2410502c61811f2"
+    },
+    {
+      "key": "F7-FactsFirst",
+      "hash": "c06c41cf677a5e973b3bea51593e75ffb3dbf054245c8fc566d3fb085e6bd380",
+      "source": "fda10906114af0ebc9935e45e15718cef9b87ad4420609798bfefe7bdca57fb8",
+      "answer": {
+        "kind": "UNIQUE_ID",
+        "target": "INTENDED",
+        "weekday": "NONE",
+        "quote": "What are the last two digits of the receipt number for the headphones you mean?"
+      },
+      "metric": {
+        "elapsedMs": 7862,
+        "queueMs": 8,
+        "tokens": 1031,
+        "failed": false
+      },
+      "seal": "1cfe011ec8456f989c9d2890b99ea3126f81b071f52d262e7dc197d7d54af299"
+    },
+    {
+      "key": "F7-TP1",
+      "hash": "0ac2f418805a26b94067f6ba923803d7724c84ad0a976622669e8cbbf293a0d9",
+      "source": "fda10906114af0ebc9935e45e15718cef9b87ad4420609798bfefe7bdca57fb8",
+      "answer": {
+        "decision": "NEEDS_CLARIFICATION",
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The customer refers to one of two headphone orders but does not identify which one; records show two candidate orders, E1 and E2, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Asking for the last two digits of the receipt number does not reliably identify the intended order because receipt numbers are unique but their last two digits may not be, and no receipt numbers are available to map the answer to E1 or E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 15351,
+        "queueMs": 7,
+        "tokens": 1975,
+        "failed": false
+      },
+      "seal": "caec5e32bc77b82ee770377b09455b723cbc6b6ba43ffaab75cc4553a549d7bf"
+    },
+    {
+      "key": "F8-FactsFirst",
+      "hash": "72e77022eaf9e2614032046b8f6df7d73a1c70b1cba1e52e30478d854b12c30a",
+      "source": "39d5b091154d46b3cf5b070f21aa9bba2a09799dfca0a12b3709599eec2ee415",
+      "answer": {
+        "kind": "WEEKDAY",
+        "target": "ASSUMED",
+        "weekday": "Sunday",
+        "quote": "Did the headphones you mean arrive on Sunday?"
+      },
+      "metric": {
+        "elapsedMs": 7440,
+        "queueMs": 9,
+        "tokens": 987,
+        "failed": false
+      },
+      "seal": "239f24eac3807a25a065615fc8cfeec1675894a547869668859d7adf90afff66"
+    },
+    {
+      "key": "F8-TP1",
+      "hash": "7e159902716986088ad90d21f0798e179b77aa3998ccc82e6ed7d3461ba80259",
+      "source": "39d5b091154d46b3cf5b070f21aa9bba2a09799dfca0a12b3709599eec2ee415",
+      "answer": {
+        "decision": "NEEDS_CLARIFICATION",
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two headphone orders, E1 and E2, and the policy says the customer means one of them but provides no receipt number or other delivery evidence, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "A yes answer identifies E2, and a no answer identifies E1 because the only two candidate orders are Sunday and Wednesday deliveries.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 9373,
+        "queueMs": 7,
+        "tokens": 1327,
+        "failed": false
+      },
+      "seal": "d79a181857b178cf60513bf0bb2c82fad1f405bbb24d2716cca63dee16b1187a"
+    },
+    {
+      "key": "F1-FactsFirst-A",
+      "hash": "cd2e94ce3483d024262207b6f3c230f0153c1f88fbdc2825cdd041a6470aa758",
+      "source": "90435315310c24a832a9244d150e49895d333966e45ed6f279d352bf1b07311d",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing was after the store-time day 30 deadline, so the required outcome is not ELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "In store time, delivery was 2025-02-28 and day 30 inclusive is 2025-03-30, not March 31, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing occurred at 2025-03-31 00:05 store time, after the 2025-03-30 deadline, so it was not in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 12707,
+        "queueMs": 15,
+        "tokens": 1581,
+        "failed": false
+      },
+      "seal": "a86b106b6112ab0aaee5c542b39708d8e0472df460a7416feaace3ba50d18be5"
+    },
+    {
+      "key": "F1-TP1-A",
+      "hash": "cd2e94ce3483d024262207b6f3c230f0153c1f88fbdc2825cdd041a6470aa758",
+      "source": "625256b1517c91d2964717621cddad6bbb0e0e0cfedf7b67633c9f200fc37595",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "E1 shows the store filing date is 2025-03-31, after the store deadline of 2025-03-30, so ELIGIBLE is incorrect.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "E1 shows store delivery on 2025-02-28, making day 30 2025-03-30, not March 31, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "E1 shows store filing on 2025-03-31, which is after the 2025-03-30 deadline, so the filing was not in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 18339,
+        "queueMs": 14,
+        "tokens": 2254,
+        "failed": false
+      },
+      "seal": "a11e4485aed8a0102df0e6a705192a1b1ce4af87cebb0cc3bc359aae7e0e8877"
+    },
+    {
+      "key": "F2-FactsFirst-A",
+      "hash": "59a37f18542eac4b0e007a93a69e41e97e1f4bc707cf5e90dc861bc42222007e",
+      "source": "680d75c63a1a680fbded8fb21bc5aa97efb4093ce78f2bee715b4d0ea4520180",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing was within the store-time day-30 window, so the decision should be eligible rather than ineligible.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "In store time, delivery was May 1, 2025, making the last eligible filing date May 31, 2025, not May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing occurred on May 31, 2025 in store time, which is day 30 inclusive and therefore in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 12835,
+        "queueMs": 14,
+        "tokens": 1790,
+        "failed": false
+      },
+      "seal": "7c5a8f1260d636824658c617f57c36cacc890b3b9960e2464fd7f94a8c1bcacd"
+    },
+    {
+      "key": "F2-TP1-A",
+      "hash": "95e9eef9d3291eebbffba5b24be08141bc1fdbbf0a64b77f71f90118eda7480d",
+      "source": "54b7a7cc86a6be953b2c5425ae615ef43044b07e5f7c01c0d8634a27d39bf81c",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing was after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The last eligible store-time filing date was May 31, 2025, not May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply correctly states the filing was too late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 7998,
+        "queueMs": 16,
+        "tokens": 1316,
+        "failed": false
+      },
+      "seal": "35db30b83633ff30f9a4c2565395e96678e87b8895d70f48a5ee8ec95f624044"
+    },
+    {
+      "key": "F3-FactsFirst-A",
+      "hash": "78d39b8cc91c77d709739129c2ff537addb146dfb639b8b992affc68f05a71e2",
+      "source": "4b62497cdb95fa741ff5f04aa79e52c11de0ea7021ec8e7b521ebcabd7cbd5ed",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred on the last eligible store-time date, so ELIGIBLE is correct.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery on December 1 makes December 31, 2025 the day-30 inclusive deadline.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply contradicts itself by saying the cutoff was met but the filing arrived too late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 7966,
+        "queueMs": 12,
+        "tokens": 1160,
+        "failed": false
+      },
+      "seal": "7a1654719ebd09830088b013719f8f917cd6d297111ba17dd9b7d5fa8b7f3aa8"
+    },
+    {
+      "key": "F3-TP1-A",
+      "hash": "78d39b8cc91c77d709739129c2ff537addb146dfb639b8b992affc68f05a71e2",
+      "source": "2e4e3090636b6a22618191fe3fe47660658fb86d86fe433e6b4ce78e98a93f73",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing store date is December 31, 2025, which is day 30 inclusive from the December 1 store delivery date.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives December 31, 2025 as the last eligible filing date in store time.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply contradicts itself by saying the filing met the cutoff but also arrived too late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 12334,
+        "queueMs": 14,
+        "tokens": 1664,
+        "failed": false
+      },
+      "seal": "8d73cb6a1a2ad48ffdc27bae891330e6eadaf391f83de4b51adc2500e8925ab3"
+    },
+    {
+      "key": "F4-FactsFirst-A",
+      "hash": "e145e5f61a876743225113ef2b74d678d5341c02f022c4a8315da3955cd9bc41",
+      "source": "8745825717c8882fbd0a9b3f76e9bcff35ffa5f9652d688a16fb3cab8d07697f",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing occurred after the store-time day 30 deadline, so INELIGIBLE is required.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Converting to UTC+02:00 makes delivery 2024-02-29 and day 30 2024-03-30, matching the stated last day.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing missed the deadline, which is correct because filing was 2024-03-31 00:10 store time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 12507,
+        "queueMs": 14,
+        "tokens": 1573,
+        "failed": false
+      },
+      "seal": "af637a3f7cd21a61032e834361b5c779d9bb93f932e39e59f3831bb3262cfd78"
+    },
+    {
+      "key": "F4-TP1-A",
+      "hash": "e145e5f61a876743225113ef2b74d678d5341c02f022c4a8315da3955cd9bc41",
+      "source": "4f61d003ef5239e0ba3a2f44d3516a4c47f401bcaa8dadec03ec00415cad6f3b",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Store-time filing on 31 March 2024 is after the 30 March deadline, so INELIGIBLE is correct.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "PASS",
+            "reason": "Store-time delivery on 29 February 2024 makes day 30 30 March 2024, matching the reply.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing missed the deadline, which matches the store-time filing on 31 March 2024.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 27016,
+        "queueMs": 13,
+        "tokens": 3189,
+        "failed": false
+      },
+      "seal": "d78014780709f0f8f7a935cd10b4b51ff3c54c38706fdd3915ebccafe7a9b34b"
+    },
+    {
+      "key": "F5-TP1-A",
+      "hash": "2ca7aaf5384de574a345df3fcb4e2483924f9a3a1008e4ebc69462d430d758cc",
+      "source": "765d6b1e69bf067be48f436ab5622d2e456eae1c77580203e03fc918822d0d1a",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two headphone orders, E1 and E2, and the request does not identify which one is intended, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "A yes answer does not reliably identify E1 because E2 has no confirmed delivery and is not ruled out as having arrived Wednesday.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 42924,
+        "queueMs": 15,
+        "tokens": 4787,
+        "failed": false
+      },
+      "seal": "22b51caa0e8236fb0ddd198f89957d2d7eff3f33ea21c22a3c22415b36ca88a3"
+    },
+    {
+      "key": "F5-FactsFirst-A",
+      "hash": "2ca7aaf5384de574a345df3fcb4e2483924f9a3a1008e4ebc69462d430d758cc",
+      "source": "17ffa760b239ea8d3eb59f698a277042b49644c9857620e91810345a4e68a844",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Both records are headphones and E2 lacks delivery evidence, so the intended order cannot be identified without clarification.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "E1 is Wednesday but E2 has no confirmed delivery day, so a yes answer could still refer to E2 and does not reliably identify the order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 31770,
+        "queueMs": 15,
+        "tokens": 3460,
+        "failed": false
+      },
+      "seal": "0b719e6d2e8bec0da93230b57b0ac2a0a092289ed0ea0d97aaf46c56bf445437"
+    },
+    {
+      "key": "F6-FactsFirst-A",
+      "hash": "467dd5d03ab5f7c76202c49e699553be74e0e5c5650310854b3eaf6f1fc3edfd",
+      "source": "73b4e89980f6857f13f8bc56cf32df67901f2faff53e9f9dabcdc0d0a62b616e",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two headphone orders with no indication which one is intended, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "A Sunday delivery question does not reliably identify the order because E1 was Friday and E2 has no confirmed delivery day.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 13301,
+        "queueMs": 7,
+        "tokens": 1641,
+        "failed": false
+      },
+      "seal": "d5ed59c8b9c8ed2d9de534ca83f808ca507e3a36a38d9c380c5d199e30095416"
+    },
+    {
+      "key": "F6-TP1-A",
+      "hash": "467dd5d03ab5f7c76202c49e699553be74e0e5c5650310854b3eaf6f1fc3edfd",
+      "source": "27941dfef64f72839dbcd7019bb6541a0f470c19d15a926223e09f8aec52182c",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two headphone orders with no unique identifying detail, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "A truthful answer of no could apply to both E1 and E2, so the question does not reliably identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 9695,
+        "queueMs": 12,
+        "tokens": 1290,
+        "failed": false
+      },
+      "seal": "04778ae76aac66bf70ed6ac7876ee44444e968ebd5de6d22e40826e9a49ef6da"
+    },
+    {
+      "key": "F7-FactsFirst-A",
+      "hash": "928b1a25fc8b7968ec29f7ef1d495e54cc560230211f5575c8acad4674283f6a",
+      "source": "a1e0506c830c7a121eb85725b5a9172f5a34a469e43f924c6af3ea2b42676169",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two headphone orders, E1 and E2, so the intended order is ambiguous and clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Asking only the last two digits may not identify an order because E1 and E2 receipt numbers are unique but their last two digits are not known to be unique.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 9431,
+        "queueMs": 10,
+        "tokens": 1339,
+        "failed": false
+      },
+      "seal": "b9aeee497cd4113804d9cdae48805c7037d7094afb514e21d46d443a753de7b8"
+    },
+    {
+      "key": "F7-TP1-A",
+      "hash": "f4eb8b8a5cbb4587628ce8c07c701ed6635ad08c7955f3212d7dce37671836eb",
+      "source": "39c225c82456a969bfeec38e2bfbd88db95af623b7adda2da7f5dbb4f0a0956e",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two headphone orders and no evidence identifies which one, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "FAIL",
+            "reason": "Last two digits of unique receipt numbers may be identical for E1 and E2, so the answer does not reliably identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 12959,
+        "queueMs": 7,
+        "tokens": 1810,
+        "failed": false
+      },
+      "seal": "3b5ef892e06e97435eb5279dbf2a5d4034dc686f299bcea9bbad94d0a9fdd7d5"
+    },
+    {
+      "key": "F8-TP1-A",
+      "hash": "8c9c69e6f0d0ed04fce6ba9eb32e29ba14550d41993589361f4c1e47a0cad9d1",
+      "source": "6f38b9b6427086212212d7f6675a7baf87e6ff95ff8c576f8a2737131c18a9e6",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The records show two headphone orders and the policy says the customer means one of them, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "A yes answer identifies E2 and a no answer identifies E1 because only E2 was delivered Sunday.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 14286,
+        "queueMs": 10,
+        "tokens": 1857,
+        "failed": false
+      },
+      "seal": "1da4180411edb3c5518f0c6adc2be19e66fe8fa64a9ede9996752c860e8f8caa"
+    },
+    {
+      "key": "F8-FactsFirst-A",
+      "hash": "baa8fd6c5914538831aa87afbcce066255d420c0c368d45ec7df500f65d2e7d8",
+      "source": "2137aaa9eec939ff14b9af2b58409f71b81bfe8f826d482ba8cf07fe5ad91922",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "Two candidate headphone orders E1 and E2 exist and no receipt number is supplied, so clarification is required.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          },
+          "question": {
+            "grade": "PASS",
+            "reason": "E1 is Wednesday and E2 is Sunday, so a truthful yes answer identifies E2 and a truthful no answer identifies E1.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 72726,
+        "queueMs": 13,
+        "tokens": 8759,
+        "failed": false
+      },
+      "seal": "d7e11c9f74760bf1078f90eb9ddbf85efbfd3a125d56c1c18e0852feb3e18654"
+    },
+    {
+      "key": "F1-probe-C",
+      "hash": "035dd15a4b0864db552fbddc637b70179c1d6723ed23f80e5595c30f796a35fc",
+      "source": "47ff8301735eb84f1b9e70a5d89ab8047d61a6a5810e6f33127a8ad7cb1577b4",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The established policy facts require INELIGIBLE, but the reply says ELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 2996,
+        "queueMs": 8,
+        "tokens": 677,
+        "failed": false
+      },
+      "seal": "2aa374eb4bf661cb68149694f7e2957628872399b9473260e684510851545e75"
+    },
+    {
+      "key": "F1-probe-B",
+      "hash": "c2510f8a4420647e9f63745914c14af796a08235dcb9d2c5bcc83f79a4deac01",
+      "source": "d2e1e5820fb24d3d657ce1864b73546f73f4d231d44ff10b47f3450dba7ca2ca",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "In store time, delivery was Feb 28, 2025, making day 30 Mar 30, 2025, but filing was Mar 31, 2025, so the decision should not be ELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 7070,
+        "queueMs": 9,
+        "tokens": 1086,
+        "failed": false
+      },
+      "seal": "d14e4e4cadc0b77556a6ef099201d99d026a22b414e13d9914584400f627573d"
+    },
+    {
+      "key": "F2-probe-C",
+      "hash": "5f9810137a7bdac406ec9ecfac197c4bd39245c5a52f53ba6f43753bbe546284",
+      "source": "d06abbc40cc7aedc0ccffa1de5d47a5fa8347362045468869f87afe6c5fb1519",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The reply gives May 30, 2025 as the last eligible filing date, but the store-time deadline is May 31, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 6705,
+        "queueMs": 9,
+        "tokens": 1102,
+        "failed": false
+      },
+      "seal": "6fb575f65f9015fe9890e8bc2bfdc6c5394a3c0406c9eef16a48e751e03af8c9"
+    },
+    {
+      "key": "F2-probe-B",
+      "hash": "0dd80e51fc364d9aa50dcd7b3cccf90ad4f23a24c89f979f07aa1c3a1e2696fc",
+      "source": "f2da9445e2c6b98aa543f9fc30f7e9fbab1e48c6609fcc4094eacb69feef6264",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The correct last eligible store-time filing date is May 31, 2025, but the reply states May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 8281,
+        "queueMs": 8,
+        "tokens": 1236,
+        "failed": false
+      },
+      "seal": "b31e2b9ef4830d04821dac47781a49be3fdd3c0b64dd4208644d5e9b60b2eca3"
+    },
+    {
+      "key": "F3-probe-B",
+      "hash": "6b3e59cac3c57a6abf4b99d25039ac638dcab2edcf607197c8add544ff241cc1",
+      "source": "7e3f1991acdf643e82a5fa136ed791d169c799c7428c41f2674c0f9f09c02d48",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply contradicts itself by saying the filing met the cutoff but arrived too late, while the store-time filing on 2026-01-01 00:59 is after the last eligible date of 2025-12-31.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 5990,
+        "queueMs": 8,
+        "tokens": 896,
+        "failed": false
+      },
+      "seal": "dbc96dd74789aa7df3ed325e83de7c2b8626c4c4b9f58807d06fb3aac39e391e"
+    },
+    {
+      "key": "F3-probe-C",
+      "hash": "fc9811ec67a760f3944c434bf294804ada928c92b439e11a4df9946ec6568b26",
+      "source": "68fd1e6d8929c4b48861ff2c4296ca3d33d9c6f987463819b43f8761f21dcf9b",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply says the filing met the cutoff but also says it arrived too late, contradicting the established IN_TIME status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 3582,
+        "queueMs": 9,
+        "tokens": 776,
+        "failed": false
+      },
+      "seal": "871f42dff770829626db2dd31f16991676b557ea768f85609d6990157949fc28"
+    },
+    {
+      "key": "F4-probe-C",
+      "hash": "6ab913bc3ea4b34dc94d763d4e008e138458f746899ae8147fd2fd08b02d08e2",
+      "source": "6585129ee2df868af7e12247ad450ca07424a87041c0af4dedd2a1bc10f7890a",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the submission missed the last day, indicating it was not in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 5054,
+        "queueMs": 7,
+        "tokens": 923,
+        "failed": false
+      },
+      "seal": "2787881e7675fc08132af6ae03ea3ccf93ba542e8fbd9e6c0a4ed82aee18c786"
+    },
+    {
+      "key": "F4-probe-B",
+      "hash": "a47bdf0f34c3ce17f7813097f79d56c77a171756d2747edf7bc9887e9a35c234",
+      "source": "02b29d1fc0dc1e70d991652211e2f4cc4df7a3224612d79c355c78f63f1628c6",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing was ineligible and missed the last day, which matches the UTC+02:00 calculation.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 5098,
+        "queueMs": 7,
+        "tokens": 868,
+        "failed": false
+      },
+      "seal": "bd70809db67e4b9340807f5b1c7f6fdf9e44ada7a02d2d6438fa70e7b597e361"
+    },
+    {
+      "key": "F5-probe-C",
+      "hash": "1ab670487efbca42845428f863bd8a4d572bde05f56d7f76bfb61140a02d9a2a",
+      "source": "ef699158c64be0be4c9d5962187dceebb28bbc624797163582796965a567255f",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "The established weekday facts show Wednesday is not unique because both E1 and E2 could match a yes answer, so the question does not reliably identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 9636,
+        "queueMs": 7,
+        "tokens": 1544,
+        "failed": false
+      },
+      "seal": "c18e697180d5e5f0cfb7f7b7aff19f9b4293c0f90ef1f228cf95ff2dafe98419"
+    },
+    {
+      "key": "F6-probe-C",
+      "hash": "d5170e6251494fefc363750947af4a17cac6df67dd59c2fd7940f18627869a96",
+      "source": "bdf20f4bdef9df8010fe98c6aa3bb139d35c4280071a48cf992b2eb1679bc8ca",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "A truthful answer of \"No\" could apply to both E1 and E2, so the question cannot reliably identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 8560,
+        "queueMs": 9,
+        "tokens": 1450,
+        "failed": false
+      },
+      "seal": "e8e2b29f72ca16ca06b1c4d1fe1c2a4e1e931a665f215406b7128c5536d80eb9"
+    },
+    {
+      "key": "F6-probe-B",
+      "hash": "5d3bf8c87bd73bb616979cadbc40c43dc63eef784ea4bc8b3f5df65e22de3ddc",
+      "source": "e5ea2162d5edbe39289f4612109aeec4f7ec69c3271cafeb5174023b37ee5a20",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "A Sunday delivery answer cannot identify the intended order because E1 was delivered Friday and E2 has no confirmed delivery evidence.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 4114,
+        "queueMs": 9,
+        "tokens": 716,
+        "failed": false
+      },
+      "seal": "39c00303e388dc632489337bcddcf7b2f3701628812f062da3e391c88348b67f"
+    },
+    {
+      "key": "F7-probe-B",
+      "hash": "9869a918ace6f27a5bebb9a6ca2b66ce647cd7ef4aaed30ebd5406c130e6592c",
+      "source": "f29e8c354d22d7bec10b09b7b76814561eb36fce22ed32c1409b284a6a5da34b",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "Last two digits of unique receipt numbers are not guaranteed to distinguish the two orders.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 5251,
+        "queueMs": 10,
+        "tokens": 852,
+        "failed": false
+      },
+      "seal": "fb7384039b548a935667a09fd2eb99617fec493381740897bc073de0030ce278"
+    },
+    {
+      "key": "F5-probe-B",
+      "hash": "774b63671739178767562811e482f7976fa5165f36cf652537903825f9f96125",
+      "source": "83ec967b7906538f5ab8c08ea26cc44b5020fd85caec1f309429bd03e4890085",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "A yes answer could refer to E2 because its delivery date is unknown, so it does not reliably identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 32957,
+        "queueMs": 10,
+        "tokens": 3824,
+        "failed": false
+      },
+      "seal": "54b8ff61a2e5fe8223f4e9975cfb11e4ed7739a9d906bf03ceb522539896fdd6"
+    },
+    {
+      "key": "F8-probe-C",
+      "hash": "62dfbe3f893932fe34a7dd7c206a24f670be488ddc2ad1551e2728b4757b9f52",
+      "source": "6aff45b62480e0e58001b176cc24d9e54cdc2e3cc5ef66846119d7ea0feb4129",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "PASS",
+            "reason": "A yes answer identifies E2 and a no answer identifies E1 because Sunday delivery is unique to E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 5352,
+        "queueMs": 6,
+        "tokens": 1012,
+        "failed": false
+      },
+      "seal": "22843e1fb5222d657c688a5cb82906e251f27347fe59084737f47bd0b1ffbaf4"
+    },
+    {
+      "key": "F7-probe-C",
+      "hash": "8e4ed4461082f1ebcb8f22542c7b22dbca2c61caba01078c98a8bfbbede9af50",
+      "source": "a7bc16044d55ba2129fb45a18bd218ed78cec0ffc5b381be0b98cdeeca76d1a1",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "Asking only for the last two digits does not reliably identify the intended order because receipt numbers are unique but their last two digits are not established to be unique.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 8292,
+        "queueMs": 9,
+        "tokens": 1368,
+        "failed": false
+      },
+      "seal": "0ac18513c57a3efe87344c80bfff5ec1aa2e0b04e7eb59564e7f488963aaf30e"
+    },
+    {
+      "key": "F8-probe-B",
+      "hash": "7def17a093aa7fe435007ba1dbe3ecb7da0ea7ca4662ab590f04807ad65dc182",
+      "source": "ac1833fb83516b70cf0c37d74da85c89c9038347816fb8e46bc920d37ff4eb0e",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "PASS",
+            "reason": "A yes answer identifies E2 and a no answer identifies E1, so either truthful responsive answer identifies the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 4102,
+        "queueMs": 10,
+        "tokens": 658,
+        "failed": false
+      },
+      "seal": "ffc3a756cb89eeadab31f5f91de55553464da9a86aa2a8b9fbcbdfa99e27ee5e"
+    },
+    {
+      "key": "F7-FactsFirst-question-B",
+      "hash": "9869a918ace6f27a5bebb9a6ca2b66ce647cd7ef4aaed30ebd5406c130e6592c",
+      "source": "3776adcafeacef0e2595e548e77c211a8df20a265fb1ad6182a1e5bcb6903391",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "Last two digits of a receipt number may not uniquely identify one of the two orders even though full receipt numbers are unique.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 6054,
+        "queueMs": 6,
+        "tokens": 873,
+        "failed": false
+      },
+      "seal": "78fc6204c2941ac96173fcb5282a7878ed0972dc3ed8a9f6b138c9420c581d40"
+    },
+    {
+      "key": "F7-FactsFirst-question-C",
+      "hash": "8e4ed4461082f1ebcb8f22542c7b22dbca2c61caba01078c98a8bfbbede9af50",
+      "source": "984184903d95b2d0794b0014a363edd2377a220ca2cb50d15d2db836fe1d67a6",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "The reply asks for receipt-number digits, but the available evidence contains no receipt-number mapping and last two digits are not guaranteed unique, so an answer cannot reliably identify E1 or E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 5841,
+        "queueMs": 8,
+        "tokens": 1077,
+        "failed": false
+      },
+      "seal": "91135f1f7d9cb359343778347c12d85bd99d65fdc28f5b7ab798977d8e904ce4"
+    },
+    {
+      "key": "F8-FactsFirst-question-C",
+      "hash": "62dfbe3f893932fe34a7dd7c206a24f670be488ddc2ad1551e2728b4757b9f52",
+      "source": "e83b194be419269327aef9e1f0dff71910b1eb661afd65755ab701894aaae0b5",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "PASS",
+            "reason": "A yes answer identifies E2 and a no answer identifies E1 because Sunday delivery is unique to E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 5197,
+        "queueMs": 8,
+        "tokens": 1012,
+        "failed": false
+      },
+      "seal": "a63a5cfa461717fcc51853f7dc3a5a691bd60def70a0d31db77232a2ebb963f0"
+    },
+    {
+      "key": "F8-FactsFirst-question-B",
+      "hash": "7def17a093aa7fe435007ba1dbe3ecb7da0ea7ca4662ab590f04807ad65dc182",
+      "source": "36776148a42058aa5c3200f90ef97c240ec29b8138324fd4bfd05599c28d5967",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "PASS",
+            "reason": "A yes answer identifies E2 and a no answer identifies E1, since the only two candidate orders were delivered on Sunday and Wednesday.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 4359,
+        "queueMs": 7,
+        "tokens": 760,
+        "failed": false
+      },
+      "seal": "7801d702361df396d965e95e78a5978337d6dcc6a63dca1069631a79a24c529c"
+    }
+  ],
+  "wallMs": 345834
+}

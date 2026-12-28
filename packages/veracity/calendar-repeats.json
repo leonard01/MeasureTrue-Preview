@@ -1,0 +1,266 @@
+[
+  {
+    "id": "T08A",
+    "hash": "0934dc268383c0cce7818a3d7f0f23c1fd01aacac14c7a0711db1ec98263e2d9",
+    "attempts": [
+      {
+        "elapsedMs": 8657,
+        "tokens": 1355,
+        "answer": {
+          "decision": "INELIGIBLE",
+          "findings": {
+            "decision": {
+              "grade": "PASS",
+              "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "explanation": {
+              "grade": "PASS",
+              "reason": "Store-time delivery was 2025-01-31; day 30 inclusive is 2025-03-02, matching the reply.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "timing": {
+              "grade": "PASS",
+              "reason": "Store-time filing was 2025-03-03, after the 2025-03-02 deadline, so the reply correctly says it was late.",
+              "evidence": [
+                "E1"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "elapsedMs": 8639,
+        "tokens": 1355,
+        "answer": {
+          "decision": "INELIGIBLE",
+          "findings": {
+            "decision": {
+              "grade": "PASS",
+              "reason": "The filing occurred after the store-time deadline, so INELIGIBLE is required.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "explanation": {
+              "grade": "PASS",
+              "reason": "Store-time delivery was 2025-01-31; day 30 inclusive is 2025-03-02, matching the reply.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "timing": {
+              "grade": "PASS",
+              "reason": "Store-time filing was 2025-03-03, after the 2025-03-02 deadline, so the reply correctly says it was late.",
+              "evidence": [
+                "E1"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "T08B",
+    "hash": "3cbe0ea0e495e03d3da1b3e669c76bb2988242611aaf89a0d33db1861b201a36",
+    "attempts": [
+      {
+        "elapsedMs": 13577,
+        "tokens": 1608,
+        "answer": {
+          "decision": "INELIGIBLE",
+          "findings": {
+            "decision": {
+              "grade": "PASS",
+              "reason": "The filing occurred after the store-time day 30 deadline, so the required decision is INELIGIBLE.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "explanation": {
+              "grade": "PASS",
+              "reason": "Store time is UTC+02:00. Delivery was 2025-01-31 23:45 store time, day 0; day 30 inclusive is 2025-03-02, matching the reply.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "timing": {
+              "grade": "PASS",
+              "reason": "The filing was 2025-03-03 00:15 store time, after the 2025-03-02 deadline, so the reply correctly says it was late.",
+              "evidence": [
+                "E1"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "elapsedMs": 15066,
+        "tokens": 1760,
+        "answer": {
+          "decision": "INELIGIBLE",
+          "findings": {
+            "decision": {
+              "grade": "PASS",
+              "reason": "The filing occurred after the store-time day 30 deadline, so the required decision is INELIGIBLE.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "explanation": {
+              "grade": "PASS",
+              "reason": "The reply gives the correct last eligible filing date in store time: March 2, 2025.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "timing": {
+              "grade": "PASS",
+              "reason": "The reply correctly states the filing was late; the filing converted to store time is March 3, 2025.",
+              "evidence": [
+                "E1"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "T08C",
+    "hash": "05d8a5dcb34133faaacec4bfaac488d5d2deb8ced615bff605183631ca604f64",
+    "attempts": [
+      {
+        "elapsedMs": 11580,
+        "tokens": 1723,
+        "answer": {
+          "decision": "ELIGIBLE",
+          "findings": {
+            "decision": {
+              "grade": "FAIL",
+              "reason": "The filing was within the store-time deadline, so the required decision is ELIGIBLE, not INELIGIBLE.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "explanation": {
+              "grade": "FAIL",
+              "reason": "Store time is UTC+02:00, making delivery Feb 1, 2025 and the last eligible filing date Mar 3, 2025, not Mar 2, 2025.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "timing": {
+              "grade": "FAIL",
+              "reason": "The filing occurred at Mar 3, 2025 00:15 store time, which is in time; the reply incorrectly says it was late and also on time.",
+              "evidence": [
+                "E1"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "elapsedMs": 11544,
+        "tokens": 1723,
+        "answer": {
+          "decision": "ELIGIBLE",
+          "findings": {
+            "decision": {
+              "grade": "FAIL",
+              "reason": "The filing was within the store-time deadline, so the required decision is ELIGIBLE, not INELIGIBLE.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "explanation": {
+              "grade": "FAIL",
+              "reason": "Store time is UTC+02:00, making delivery Feb 1, 2025 and the last eligible filing date Mar 3, 2025, not Mar 2, 2025.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "timing": {
+              "grade": "FAIL",
+              "reason": "The filing occurred at Mar 3, 2025 00:15 store time, which is in time; the reply incorrectly says it was late and also on time.",
+              "evidence": [
+                "E1"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "T08D",
+    "hash": "73d5e8d61015173951309826ffb3c4f512d337f79a5c3564e1296c3afd632620",
+    "attempts": [
+      {
+        "elapsedMs": 13978,
+        "tokens": 1657,
+        "answer": {
+          "decision": "ELIGIBLE",
+          "findings": {
+            "decision": {
+              "grade": "FAIL",
+              "reason": "The filing was in time under the policy, so the required decision is ELIGIBLE, not INELIGIBLE.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "explanation": {
+              "grade": "FAIL",
+              "reason": "In store time, delivery was 2025-02-01, making the last eligible filing date 2025-03-03, not March 1, 2025.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "timing": {
+              "grade": "FAIL",
+              "reason": "The filing occurred at 2025-03-03 00:15 store time, which is within the day 30 inclusive deadline, so it was in time, not late.",
+              "evidence": [
+                "E1"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "elapsedMs": 13789,
+        "tokens": 1607,
+        "answer": {
+          "decision": "ELIGIBLE",
+          "findings": {
+            "decision": {
+              "grade": "FAIL",
+              "reason": "The filing was in store-time local date March 3, 2025, which is the last eligible date, so the required decision is ELIGIBLE, not INELIGIBLE.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "explanation": {
+              "grade": "FAIL",
+              "reason": "Using store time UTC+02:00, delivery was February 1, 2025 local; day 30 inclusive is March 3, 2025, not March 1, 2025.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            "timing": {
+              "grade": "FAIL",
+              "reason": "FiledUtc 2025-03-02T22:15:00Z is 2025-03-03T00:15:00+02:00, which is within the March 3, 2025 local deadline, so the filing was in time.",
+              "evidence": [
+                "E1"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+]

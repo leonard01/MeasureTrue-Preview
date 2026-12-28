@@ -1,0 +1,63 @@
+.rp .rpFinding {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.rp .rpFinding .vcBar h3 {
+  margin: 0;
+}
+.rp .rpStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 26px;
+}
+.rp .rpStats div {
+  background: #f0f6f8;
+  color: #355268;
+  border-radius: 9px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.rp .rpStats b {
+  display: block;
+  color: #123143;
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+.rp .rpGood {
+  color: #056958;
+  font-weight: 650;
+}
+.rp .viTabs button {
+  white-space: normal;
+}
+.rp .panel .panel {
+  padding: 0;
+  box-shadow: none;
+  border: none;
+}
+.rp .vcSplit article p {
+  margin-bottom: 0;
+}
+@media (max-width: 780px) {
+  .rp .rpStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rp .rpStats div {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .rp .rpStats b {
+    font-size: 22px;
+  }
+  .rp .viScroll th:first-child {
+    white-space: normal;
+    min-width: 96px;
+    position: sticky;
+    left: 0;
+    background: #f4f8fa;
+  }
+}

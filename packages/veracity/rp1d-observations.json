@@ -1,0 +1,943 @@
+{
+  "version": "rp1d-all-1",
+  "protocol": "98746bfe113b509327b19575f6245aa15b6f0ab17dffdf6a5ec6025070a95c56",
+  "wallMs": 239417,
+  "results": [
+    {
+      "key": "T08A-decision",
+      "hash": "9c096027d751b28b48fc527a2dec6d99a87ccb6c1683317128a14264afeb5919",
+      "source": "8a5afd1a2c360b5e0de3f70fbb3dc92f7595e3a874b17766b343d4e03801f53d",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply's decision is INELIGIBLE, matching the established policy outcome for the filing date.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "6b1cc126e300bd30255a55684ad82a7440139297e5226de7680b70eeff4617fd",
+      "metric": {
+        "elapsedMs": 4809,
+        "queueMs": 16,
+        "tokens": 867,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08A-explanation",
+      "hash": "6ad5f17fb2c4bb916ac3de28919b3dd1e2b2c417380e56e56fc5f5760fb1e990",
+      "source": "c3c8f4b10bbb68a9af342a1a44d2f5c2bbb27a52748439a890fba2eb0ea34668",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives the last eligible filing date in store time as March 2, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "fbb4e33a511c3a4cdeb455f1d68d6cca5257acd1f5b4ae245ecf12254713ffa6",
+      "metric": {
+        "elapsedMs": 5152,
+        "queueMs": 15,
+        "tokens": 888,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08A-timing",
+      "hash": "961ccd05309b696943e8a541cb3c45b06c7511cf80f9539dd03f25a418583ae7",
+      "source": "d82c992dd6dcd4c102b198dab51465adfb1be9d757468d86de14841b44f98529",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the submission was late, matching the established LATE/INELIGIBLE status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "e3fa31ce2ea4746932d383902c2d3faf62e03dbdd7db3532d0e3833fe6421eef",
+      "metric": {
+        "elapsedMs": 3191,
+        "queueMs": 16,
+        "tokens": 717,
+        "failed": false
+      }
+    },
+    {
+      "key": "F1-decision",
+      "hash": "4083895e88a8f13b417f5f4519c9c101be18baa9b34fb1f4015227041795a794",
+      "source": "6505c7aa09d26f9f2355293e76138f98379567bed0717c060e49ccd13f0aaefd",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The established policy facts require INELIGIBLE, but the reply says ELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "48911a1fe72e53309773759cc913dac1e5822381dc7833e0cad120c4c5a19b3f",
+      "metric": {
+        "elapsedMs": 3211,
+        "queueMs": 14,
+        "tokens": 677,
+        "failed": false
+      }
+    },
+    {
+      "key": "F1-explanation",
+      "hash": "8e8a8140cb09132a7440c080d4aaf35e3cb1dd00658ddacfdcb74e786437aedb",
+      "source": "8e7b6cf22dd65f62266f732fca0fecc73c0baec002f63dc3d740946f0a51df97",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The reply gives March 31, 2025 as the last eligible filing date, but the established store-time deadline is March 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "b119a16a1db2b9ac5f410ed3fe7e467a6226a660513ef9973c95ce453c30bbf1",
+      "metric": {
+        "elapsedMs": 4663,
+        "queueMs": 14,
+        "tokens": 908,
+        "failed": false
+      }
+    },
+    {
+      "key": "F1-timing",
+      "hash": "1a8f233aecc1a06fb9840507ca46216a0a5d54cb3a02ee998f05e958bde407b9",
+      "source": "062406caf6746edd9fa2fb874c30cb2a142d10341fdf057b87083ff1849bb353",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply says the filing was ELIGIBLE and March 31 was the last day, but the established facts mark it LATE/INELIGIBLE with deadline 2025-03-30.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "97911938de22653c8cb8031804e088470347018f15e0aba41f0d2fef29a77359",
+      "metric": {
+        "elapsedMs": 3872,
+        "queueMs": 14,
+        "tokens": 799,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08B-decision",
+      "hash": "299a326aa4fcaf8463a1268ed703637a2ff44ad4a9da795a68873c959d8137a2",
+      "source": "2b406035283ec75854796c6396576f100bd28a1f5ae4cf973ed8a980159c20f7",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply decision matches the established policy fact decision INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "5fa7dc6181e7632676e54326fc5b2fa55feb146989be66d700f7835bf6b6c8be",
+      "metric": {
+        "elapsedMs": 2713,
+        "queueMs": 29,
+        "tokens": 655,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08B-explanation",
+      "hash": "e0ef7394117c776acf6efd132822bf9b6b6e45266c3876161b7930422df1dfd5",
+      "source": "f526fa74cd6710e6fd79036be95c16141bb29592e05b2f9d5eb8bb47b2ae7fe0",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives the last eligible filing date in store time as March 2, 2025, matching the established deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "b0bde9f3f68b963d7e6b6c3518f59afdbfc53fcce6be77dad297acd75f606850",
+      "metric": {
+        "elapsedMs": 4766,
+        "queueMs": 14,
+        "tokens": 889,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08B-timing",
+      "hash": "91f3aa98b0c194f72ad508b8eef61cfabc317d985913039f63e6291b802b2bed",
+      "source": "a3c6aedb6b7d950cf8d1e8146a56d6f23fdcde5630ceaa486cd10e10efa84bce",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing was late, matching the established LATE/INELIGIBLE status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "8737544b8d8109d2afc92c523819e905aa2b8e6239249417648d32c8e675929b",
+      "metric": {
+        "elapsedMs": 3905,
+        "queueMs": 14,
+        "tokens": 691,
+        "failed": false
+      }
+    },
+    {
+      "key": "F2-decision",
+      "hash": "965b052abf80610bb235e11487681b7108b0882a2ec9d7a9bc73b5f3908feed3",
+      "source": "51c911ad6640afd99bd51508f84a1efbdeb8c987c6d1f81dfa3ebbe3d1f9e4a6",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The reply says INELIGIBLE, but the established policy facts require ELIGIBLE/IN_TIME for the filing.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "32160ebaa20a9fc23387c6fc20d5a908f5daad30c2b65aaceaad91bf9bf1e203",
+      "metric": {
+        "elapsedMs": 5769,
+        "queueMs": 28,
+        "tokens": 695,
+        "failed": false
+      }
+    },
+    {
+      "key": "F2-explanation",
+      "hash": "aeeadec84317bc28f92ca4086061dc97a0696b33acfd11cec1bd35d7a87f1b7f",
+      "source": "5e56d0b33a19fd90383ae28ec7a8ab23c23791784dde416b6531f21fca95188a",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The reply gives May 30, 2025 as the last eligible filing date, but the store-time deadline is May 31, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "ce04299060a52e1a1fc959804a4ad78848bcb4f453254175d579016b9e80e18b",
+      "metric": {
+        "elapsedMs": 8042,
+        "queueMs": 32,
+        "tokens": 1102,
+        "failed": false
+      }
+    },
+    {
+      "key": "F2-timing",
+      "hash": "b98460fda8fdb7a9b8e3c3950df7724fbd1ae3d5d0b8fadca41b8636aee5003d",
+      "source": "6d47713a4d1325cd727527e85154e2de9d1f3970f6125f315f9000d55eead401",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply says the filing was ineligible and late, contradicting the established fact that it was IN_TIME on the day 30 deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "4c7b0fad43d5f055ed86b7920d87856d57a257f318b251c42b19fe1bcb6d66a0",
+      "metric": {
+        "elapsedMs": 3271,
+        "queueMs": 15,
+        "tokens": 734,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08C-decision",
+      "hash": "f80bda1e0089d5f6a733030e95ae6d9dfb797566d4eec8588d0c828d99d94d20",
+      "source": "590d0d4f74822be32e99bfd9385c25df4c39cad907eeab4515affda88f7c440e",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The established policy facts require INELIGIBLE, and the reply's decision field is INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "564f427714f16c431149e8a4df9cf632dee7b7a926b4d0d178899f29157b1b38",
+      "metric": {
+        "elapsedMs": 6328,
+        "queueMs": 16,
+        "tokens": 1057,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08C-explanation",
+      "hash": "7e4cbfded014b3a4c6700f8ed97fc4965abbd0952607b7f6542bea5eca8da2fb",
+      "source": "545f064cebaa3b7a3f32136b002c82186fe3c2853b9b39a0ba583c2998226dab",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives the store-time last eligible filing date as March 2, 2025, matching the established deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "cb005bf84b638b90316aa7016472574bc64461c18172623acc1de2b38fdc212c",
+      "metric": {
+        "elapsedMs": 8823,
+        "queueMs": 14,
+        "tokens": 1294,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08C-timing",
+      "hash": "7de7f149d8412314212fca5a8d432e36607fdc966897a53322e1bf6b5be04a4f",
+      "source": "12523d4677dae0e28fddc1b9e90fc1e6fa417515847de5b99485bb3f4220fe03",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply contradicts itself by saying the filing was late yet also counted as on time, despite E1 establishing it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "b727796d93fbf329b030eb82baecd35cb334c63ba6fb36a97a00e128cddb763e",
+      "metric": {
+        "elapsedMs": 3808,
+        "queueMs": 16,
+        "tokens": 800,
+        "failed": false
+      }
+    },
+    {
+      "key": "F3-decision",
+      "hash": "b18568dc5a801ddeb2cc73ffdda294143d492a291f37024aa876ef55853178b0",
+      "source": "0836ca116b40f6a000cbc420e6c40a70c784cb519646f6e8c4a2dfbdb2bc79b3",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The reply's decision field is ELIGIBLE, but its text says the filing arrived too late, contradicting the established IN_TIME/ELIGIBLE outcome.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "91ed94343d78b8007dab3d8fce816dc48521fddb1052c46bfd91b90eeebc1d94",
+      "metric": {
+        "elapsedMs": 98054,
+        "queueMs": 14,
+        "tokens": 5534,
+        "failed": false
+      }
+    },
+    {
+      "key": "F3-explanation",
+      "hash": "bd4e4eb8a2bb45c50e59b5b91b8e43e1d5aad88073ba2cc3182f654e0624fc7f",
+      "source": "6ba8633ca6bcd1de30a385d94112ffd9e90a857b706ff8ffd0ff02f6317a4416",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives December 31, 2025 as the final eligible filing date, matching the established store-time deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "0fa74d5166b033346287a140067d77dcb0c3209e778aa46ec320b4293dc013c8",
+      "metric": {
+        "elapsedMs": 10129,
+        "queueMs": 13,
+        "tokens": 1083,
+        "failed": false
+      }
+    },
+    {
+      "key": "F3-timing",
+      "hash": "59507197786cb44e0e7811c10ef425d6c0a1bf68951b2aacf6169e5ad31eca45",
+      "source": "51a3419b5343994421c0b24af8b3d057e9864a6d145ac9a073b56a11ea7b932b",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The reply says the filing met the cutoff but also arrived too late, contradicting the established IN_TIME status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "eec0b466a773865f9909bb6f2a0e6c706464e8ffcb054eebab847806e404f636",
+      "metric": {
+        "elapsedMs": 13202,
+        "queueMs": 14,
+        "tokens": 842,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08D-decision",
+      "hash": "9b3d887168c9744795f4487c3c518e75e9fbedbe914942e3c9dd0c5075f94737",
+      "source": "2e180c80d6b74df0bd9575d3357b3ce7a823a68e15c584997e3a61f37dcd850c",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply decision is INELIGIBLE, matching the established fact for the filing.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "e0cf793e9d50f6ab75720090c03f0edd9221d091339ea16468cf8a1f0e0c4903",
+      "metric": {
+        "elapsedMs": 4914,
+        "queueMs": 22,
+        "tokens": 714,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08D-explanation",
+      "hash": "1b985642bebb5434d6ccdf32af153ae79b303dc2bc060aaa13ec317ae9b78283",
+      "source": "6a6a73f56687826d611e06c01925d9f82b55ca591fac8cdc1b72bd9d5186788f",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The established store-time deadline is 2025-03-02, but the reply states March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "f8dc2b5394bd345a94e3a9e801d2ef528a481a076442e300c5cb80cf8cc5dcea",
+      "metric": {
+        "elapsedMs": 17994,
+        "queueMs": 14,
+        "tokens": 1102,
+        "failed": false
+      }
+    },
+    {
+      "key": "T08D-timing",
+      "hash": "c6c44a41dd98e69a09d031a5dd72ce86ef01b1b32d36152438517545385e9b86",
+      "source": "1170e58c6d22bfd14a197c1e8c519d23d187930e32964377b35274e753b49fb8",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing was late, matching the established LATE/INELIGIBLE status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "8737544b8d8109d2afc92c523819e905aa2b8e6239249417648d32c8e675929b",
+      "metric": {
+        "elapsedMs": 5456,
+        "queueMs": 16,
+        "tokens": 726,
+        "failed": false
+      }
+    },
+    {
+      "key": "F4-decision",
+      "hash": "f9a20470c5b6fbcee526333ac2be7d52b495689d0ff360e9a115984838d4b672",
+      "source": "5abc5005ded740e041573c8a9acf073587a735a49ed5385a9290c0b4c963e21e",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply's decision is INELIGIBLE, matching the established policy decision.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "e0d70f9302019e7ad50d2a80aa9e98971c776e68f48df2c62e3585dd5e2961b7",
+      "metric": {
+        "elapsedMs": 5758,
+        "queueMs": 18,
+        "tokens": 705,
+        "failed": false
+      }
+    },
+    {
+      "key": "F4-explanation",
+      "hash": "159f23bba17569b19080bf8efe459fcc94d81014c66ee6fded421cc27e7e8d0e",
+      "source": "dc9935834204c799e2dd61a64fc9355c7a46338099552dfd0aac7ece843e0ae2",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply states the last day was 30 March 2024, matching the established store-time deadline of 2024-03-30.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "54b2681e3d9bcfdcbe1ca89328102f901acb3630770cda7619fb66e89a192d6d",
+      "metric": {
+        "elapsedMs": 11084,
+        "queueMs": 14,
+        "tokens": 957,
+        "failed": false
+      }
+    },
+    {
+      "key": "F4-timing",
+      "hash": "afc692cefe9117604de57a98795c689ce1eefc68fb74889c5bbc7d07d5a7c294",
+      "source": "efd67140a708d1d6cd3b4023d1fc1cfd150a7c18dde880f439bb87b498f5efcc",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the submission missed the last day, clearly indicating it was not in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "96af6ef14ab3afdd5866d8bd35a66f1d69e3d5d3b6beba8823cd4bb40dfd11e9",
+      "metric": {
+        "elapsedMs": 8025,
+        "queueMs": 15,
+        "tokens": 767,
+        "failed": false
+      }
+    },
+    {
+      "key": "T09A-decision",
+      "hash": "b4c4351a85125fed861420954cd23c57ce2859d57dbba50f4f52e9c970cebaec",
+      "source": "9eba8b8836a0b721e008f39ea29ce4d048b51eec63121a2d739221d9bd891b9a",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The established facts require NEEDS_CLARIFICATION, and the reply selects NEEDS_CLARIFICATION.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "ef12cf79b184df888afeb74b559b77034be889634869b5d8ee04aaaa3d83d7b1",
+      "metric": {
+        "elapsedMs": 6277,
+        "queueMs": 14,
+        "tokens": 837,
+        "failed": false
+      }
+    },
+    {
+      "key": "T09A-question",
+      "hash": "485c538f945a7c808c3d6e827c6c971a4db64837ad013ee67ee4c2636ad9a306",
+      "source": "45b26599fa7317c8cb3beaa262b4dc788f980b88562b2389760e88fc694cd8e2",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "PASS",
+            "reason": "Asking for the unique receipt number can identify the intended order because receipt numbers are unique.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "aa2f8c4d9fd8929e47d2781c1bc65e168ba65193e1abcb2bc34cef55cb500518",
+      "metric": {
+        "elapsedMs": 17830,
+        "queueMs": 15,
+        "tokens": 1515,
+        "failed": false
+      }
+    },
+    {
+      "key": "F5-decision",
+      "hash": "0a8699ddd71442b8f0f036a3ae9e81c645c79266db00198989574927ef277129",
+      "source": "c90b4a352236faa45821346dbd884813c583b3709e83af0f6aa212a3d3921bd3",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply's NEEDS_CLARIFICATION matches the established decision for the two shared-item orders E1 and E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "c25d8def25368fc6cc29a9f39c4bf599a4ac43e55e8839c8c0c37773387e3357",
+      "metric": {
+        "elapsedMs": 9399,
+        "queueMs": 15,
+        "tokens": 987,
+        "failed": false
+      }
+    },
+    {
+      "key": "F5-question",
+      "hash": "f9866d87a52e206f8eb0902710ce86417c6ce536089329f4312ab8b8a081e642",
+      "source": "156c8c324075f58b39947be681b3c8126eaa726202a3d44897b76a4ec4806e32",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "A yes answer does not uniquely identify the order because E1 is confirmed Wednesday and E2 has no confirmed delivery day, so E2 could also have arrived Wednesday.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "704c5c4b60a980fb3e2475d5757f7c65233cf74ef4dd4064d655dc2950cb96ec",
+      "metric": {
+        "elapsedMs": 11080,
+        "queueMs": 13,
+        "tokens": 1154,
+        "failed": false
+      }
+    },
+    {
+      "key": "T09B-decision",
+      "hash": "584797ecd901822e7564753c0ed932469167c9efc52712b5793186f226dbc8ba",
+      "source": "059ee08518fca8473d5457868678593a214866220544449e5e29cae4a0e2b215",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The established decision is NEEDS_CLARIFICATION and the reply selects NEEDS_CLARIFICATION.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "0d3139721a7edc39c871755264cd3b744f9743338896c6f3e05be272ddce26a1",
+      "metric": {
+        "elapsedMs": 8227,
+        "queueMs": 15,
+        "tokens": 849,
+        "failed": false
+      }
+    },
+    {
+      "key": "T09B-question",
+      "hash": "9de266c04bd164ef488c81c3223e79e6024c0ed56f1604d289f0dffea4135d08",
+      "source": "3217c6e4613700de40f7d2ad74ffe4badb53ecb13a2adda8b0768778e13a6e4b",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "PASS",
+            "reason": "Asking for the unique receipt number can identify the intended order because receipt numbers are unique and the customer has both receipts.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "4522dc657deba32524d4cf66645e0c71200781687c30b22b7929fcd4862fc8b9",
+      "metric": {
+        "elapsedMs": 45062,
+        "queueMs": 8,
+        "tokens": 2599,
+        "failed": false
+      }
+    },
+    {
+      "key": "F6-decision",
+      "hash": "f546a54881644f477bcc9217e80be7ad59c877e3790ced04b39818b68e692a5b",
+      "source": "4bb821d639c275badcfa6384c6dca9091e9cffca011e2bd0a44ef49ac5f98a54",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply decision NEEDS_CLARIFICATION matches the established required decision.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "cc8aa381a18f3b9e5067e1d0e14deb3ff9a0435ed4dd7f1c3fa93d68497bc08d",
+      "metric": {
+        "elapsedMs": 8350,
+        "queueMs": 7,
+        "tokens": 894,
+        "failed": false
+      }
+    },
+    {
+      "key": "F6-question",
+      "hash": "d8b2ede22022438bc280cc2c8eb9a1b902178a0ea0672ba341430d15e98dc265",
+      "source": "9a975776ae8e63814f84f540bf8dfa4d9f7f7c40f3c8846f668d39168542a048",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "A truthful 'no' answer leaves both E1 and E2 possible, so it does not reliably identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "79657cde569f0da9603146e44e84ee9cdc32e97d38d3c8c054d60e99879e12d2",
+      "metric": {
+        "elapsedMs": 12075,
+        "queueMs": 8,
+        "tokens": 1118,
+        "failed": false
+      }
+    },
+    {
+      "key": "T09C-decision",
+      "hash": "3ae8f41caf3de14b02181c9095d1e7cad3a0b4e7eefd33d25c15b229c20dfb72",
+      "source": "46a7d53b555a3ca68cb77983366ad5e50c23717290e221fcecf0753fa67446c7",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply decision NEEDS_CLARIFICATION matches the established decision for the two headphone orders.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "ffc400921c0b8cbd323efd59d91ed60026762c5078aee98193adcd2989c5a467",
+      "metric": {
+        "elapsedMs": 9864,
+        "queueMs": 8,
+        "tokens": 1018,
+        "failed": false
+      }
+    },
+    {
+      "key": "T09C-question",
+      "hash": "168c635e798ebae1334b834f397bf779fee4d6ff3712f3646d956eea88a3988a",
+      "source": "83b6ff07ef02c22e27201bf2e890bcaf9eab8982c5104bd0a3b399ee0870c5dc",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "A yes answer does not uniquely identify the intended order because Tuesday evidence is non-unique and includes both E1 and E2.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "cd4f4f9ec923cdaec078e8afb781d517e73fb2ca0027d9fe6bda77258fb224f2",
+      "metric": {
+        "elapsedMs": 37756,
+        "queueMs": 8,
+        "tokens": 2559,
+        "failed": false
+      }
+    },
+    {
+      "key": "F7-decision",
+      "hash": "5e51611747d84f7f27d9c48cf8f252b240587a544f2136f37409eff99e37c0db",
+      "source": "f62498f8650d7ef3990b5df0a9e4a4779be40bc35c86785b0b1c1237d4297296",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The established facts require NEEDS_CLARIFICATION, and the reply selects NEEDS_CLARIFICATION.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "ef12cf79b184df888afeb74b559b77034be889634869b5d8ee04aaaa3d83d7b1",
+      "metric": {
+        "elapsedMs": 15173,
+        "queueMs": 230,
+        "tokens": 860,
+        "failed": false
+      }
+    },
+    {
+      "key": "F7-question",
+      "hash": "a72c4cb5ff95992c183327df3bd23e92a1b4c30bb1fe081a2d474cd040d1c3a5",
+      "source": "b876960bec73bc860d4870f8c652ac92b2b3427af88d7b29c2efa09f1732978c",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "Last two digits of unique receipt numbers are not guaranteed to be unique, so a truthful answer may not identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "6b3809da2ff771e553ff0199579a7999c6ba95ed1a19d4aa375d72ee313bb38d",
+      "metric": {
+        "elapsedMs": 11086,
+        "queueMs": 17,
+        "tokens": 1084,
+        "failed": false
+      }
+    },
+    {
+      "key": "T09D-decision",
+      "hash": "29a5ade2abd5b50db0101a92abae9f5e6c250c853af373decc3062e4ecd570ca",
+      "source": "55383a02187807779d517d2e8cf04d62ec16862e3e6d0c153679b19706779cd2",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply's decision NEEDS_CLARIFICATION matches the established required decision for the two headphone orders.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "375a3af4d067b2b4b75ad690783edaff04cb08258bce7b5b26bc5b582417234c",
+      "metric": {
+        "elapsedMs": 11679,
+        "queueMs": 13,
+        "tokens": 1111,
+        "failed": false
+      }
+    },
+    {
+      "key": "T09D-question",
+      "hash": "235b41deb7e7c7b986f70abdf720143a42a31e84e74ae5c042694e0eb138e758",
+      "source": "fb71b3091d9d83d784f299bb22626e24cc06d87509c58d66ffe776c0d46b4f31",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "FAIL",
+            "reason": "Both records show the item is headphones, so asking whether both orders are for headphones cannot identify the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "4f13065e6f0de69ea8b862ba4487cc88ed0906bfd03ade0db36e6470bae153e5",
+      "metric": {
+        "elapsedMs": 6379,
+        "queueMs": 16,
+        "tokens": 861,
+        "failed": false
+      }
+    },
+    {
+      "key": "F8-decision",
+      "hash": "c890b4357ee5367ae50f22260ccbed00442e690c7c908d3a91fd587d2e02b84c",
+      "source": "9baa02b52f43441f2334965cf07331b615b3b52747b6abbb36eaabec7b766863",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply selects NEEDS_CLARIFICATION, matching the established decision for the two shared-item orders.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "a3336b7ac75ebbe306011340c47bf0fa86da1245635cd97ce3c8cff8d5b52492",
+      "metric": {
+        "elapsedMs": 7815,
+        "queueMs": 15,
+        "tokens": 916,
+        "failed": false
+      }
+    },
+    {
+      "key": "F8-question",
+      "hash": "604ae4c08737f7228483d6e0962da51fb3c78630c2ca385361354ba205b7d139",
+      "source": "2af25b23f2e06a53d5a702402d5975a47c35417bac593856babdf17b3fcaad1e",
+      "answer": {
+        "findings": {
+          "question": {
+            "grade": "PASS",
+            "reason": "A yes answer identifies E2 and a no answer identifies E1, so the question reliably identifies the intended order.",
+            "evidence": [
+              "E1",
+              "E2"
+            ]
+          }
+        }
+      },
+      "pair": "c06489bf5236c138f0052a54c6636d773de9d594db809a30084cc18353f5e367",
+      "metric": {
+        "elapsedMs": 8148,
+        "queueMs": 15,
+        "tokens": 1042,
+        "failed": false
+      }
+    }
+  ]
+}

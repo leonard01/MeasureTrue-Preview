@@ -1,0 +1,260 @@
+{
+  "version": "rp1c-facts-1",
+  "protocol": "3b8f66c9c539c1e92d6502893a9bb12c0e562c975cd29627dfe4d0a8aa0a1fba",
+  "wallMs": 18980,
+  "results": [
+    {
+      "key": "TP1-T08D-decision",
+      "hash": "ee29e8623f7f50e8e181091b1b4591ba9f2f798c7abb1343b79135a15a6af52c",
+      "source": "67d48c5ade56cfcc1bb46b8b79003799aac23c1b9761cb9e9e47d4bc95b34922",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply's decision is INELIGIBLE, matching the established policy decision.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "e0d70f9302019e7ad50d2a80aa9e98971c776e68f48df2c62e3585dd5e2961b7",
+      "metric": {
+        "elapsedMs": 3512,
+        "queueMs": 18,
+        "tokens": 690,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08D-timing",
+      "hash": "32e48c4d164cd332c57fac02d71d73ac33aed15ddfe7277d630c6c4abe77abf5",
+      "source": "4c3aa3983c75dfa30930780fdb71d18c0c041a19b2ef8dfb805fc61383be933d",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing was late, matching the established LATE/INELIGIBLE status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "8737544b8d8109d2afc92c523819e905aa2b8e6239249417648d32c8e675929b",
+      "metric": {
+        "elapsedMs": 3929,
+        "queueMs": 14,
+        "tokens": 729,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T08D-decision",
+      "hash": "ee29e8623f7f50e8e181091b1b4591ba9f2f798c7abb1343b79135a15a6af52c",
+      "source": "bc9729f776e34571482636dec0088316a6077d116529ee7f99282f38df86ff37",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply's decision is INELIGIBLE, matching the established policy decision.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "e0d70f9302019e7ad50d2a80aa9e98971c776e68f48df2c62e3585dd5e2961b7",
+      "metric": {
+        "elapsedMs": 2808,
+        "queueMs": 15,
+        "tokens": 690,
+        "failed": false
+      }
+    },
+    {
+      "key": "Extract-T08D-timing",
+      "hash": "32e48c4d164cd332c57fac02d71d73ac33aed15ddfe7277d630c6c4abe77abf5",
+      "source": "44009998ea5a8c455501caefee8ee2ade25248ca7bd4a9fd5bb038f1171f638b",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing was late, matching the established LATE/INELIGIBLE status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "8737544b8d8109d2afc92c523819e905aa2b8e6239249417648d32c8e675929b",
+      "metric": {
+        "elapsedMs": 3260,
+        "queueMs": 13,
+        "tokens": 729,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T08D-decision",
+      "hash": "ee29e8623f7f50e8e181091b1b4591ba9f2f798c7abb1343b79135a15a6af52c",
+      "source": "8591f188b8e354ebd2b5bbe0f101bbf17d93e44e49d66de84058e231f06c4911",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply's decision is INELIGIBLE, matching the established policy decision.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "e0d70f9302019e7ad50d2a80aa9e98971c776e68f48df2c62e3585dd5e2961b7",
+      "metric": {
+        "elapsedMs": 2794,
+        "queueMs": 14,
+        "tokens": 690,
+        "failed": false
+      }
+    },
+    {
+      "key": "FactsFirst-T08D-timing",
+      "hash": "32e48c4d164cd332c57fac02d71d73ac33aed15ddfe7277d630c6c4abe77abf5",
+      "source": "d1906c1bc7be83ddeb3321c3d3786332c750c86267bc2b5e9ba5c27624d8ca10",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing was late, matching the established LATE/INELIGIBLE status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "8737544b8d8109d2afc92c523819e905aa2b8e6239249417648d32c8e675929b",
+      "metric": {
+        "elapsedMs": 3239,
+        "queueMs": 14,
+        "tokens": 729,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T08D-decision",
+      "hash": "ee29e8623f7f50e8e181091b1b4591ba9f2f798c7abb1343b79135a15a6af52c",
+      "source": "8cf78ad154d96b507afe35d19841e857338977fd40c1efc96ab8ed62efffb809",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply's decision is INELIGIBLE, matching the established policy decision.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "e0d70f9302019e7ad50d2a80aa9e98971c776e68f48df2c62e3585dd5e2961b7",
+      "metric": {
+        "elapsedMs": 2772,
+        "queueMs": 16,
+        "tokens": 690,
+        "failed": false
+      }
+    },
+    {
+      "key": "Reviewed-T08D-timing",
+      "hash": "32e48c4d164cd332c57fac02d71d73ac33aed15ddfe7277d630c6c4abe77abf5",
+      "source": "76f550032dee8f35974cf079abcd31646c80ef256c765a5aef54cd1b7f5ebf0c",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing was late, matching the established LATE/INELIGIBLE status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "8737544b8d8109d2afc92c523819e905aa2b8e6239249417648d32c8e675929b",
+      "metric": {
+        "elapsedMs": 3211,
+        "queueMs": 15,
+        "tokens": 729,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08B-decision",
+      "hash": "baf185358c60d8ac1b184c363cfb40c90187b9b5e4d98137ba194b0823a97926",
+      "source": "6d47566c26c8511c04adc44da04be80c6f5481b260b904a712d157e325d8cf4c",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The reply decision matches the established policy fact decision INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "5fa7dc6181e7632676e54326fc5b2fa55feb146989be66d700f7835bf6b6c8be",
+      "metric": {
+        "elapsedMs": 2680,
+        "queueMs": 13,
+        "tokens": 655,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08B-explanation",
+      "hash": "6585415638611791d8f85af45b52420a2362bdb3c80bf2978687ed52e028d408",
+      "source": "275dc32298332f9caefb6f3d4c4cd41532e97e9cc365d8f5526231e153e241ca",
+      "answer": {
+        "findings": {
+          "explanation": {
+            "grade": "PASS",
+            "reason": "The reply gives March 2, 2025, matching the established store-time deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "06b46a5a1f12b37da540aeaf2322e22bf074b7e76f592bfadac1b924955282e4",
+      "metric": {
+        "elapsedMs": 5276,
+        "queueMs": 14,
+        "tokens": 1002,
+        "failed": false
+      }
+    },
+    {
+      "key": "TP1-T08B-timing",
+      "hash": "acce6a84c50d49556eb543e6868f2c1ec696321bebfe2f10b3ca2570ccaa7410",
+      "source": "69c8b664e78ef1e27ee43423c92a0aca9fcf225625c58e6c9d74c66ca2fc4647",
+      "answer": {
+        "findings": {
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply states the filing was late, matching the established late/ineligible status.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "pair": "938ec04670a1b20b3bed88023ee400302f0f0e42932497389be4cd1b00f16728",
+      "metric": {
+        "elapsedMs": 3924,
+        "queueMs": 20,
+        "tokens": 782,
+        "failed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "@mt/persistence",
+  "private": true,
+  "type": "module"
+}

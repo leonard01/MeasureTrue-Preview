@@ -1,0 +1,5 @@
+{
+  "name": "@mt/api",
+  "private": true,
+  "type": "module"
+}

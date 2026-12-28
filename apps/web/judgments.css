@@ -1,0 +1,99 @@
+.judgments {
+  border: 1px solid #d4e1e7;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+  background: white;
+}
+.judgment + .judgment {
+  border-top: 1px solid #d4e1e7;
+}
+.judgment {
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+}
+.judgmentLine,
+.judgmentValue {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.judgmentLine {
+  justify-content: space-between;
+}
+.judgmentValue strong {
+  color: #075c56;
+  font-size: 18px;
+  min-width: 96px;
+}
+.judgmentValue span {
+  font-size: 14px;
+  color: #42576b;
+}
+.judgments .judgment details {
+  margin: 0;
+  border: 0;
+}
+.judgments .judgment summary {
+  font-size: 14px;
+  padding: 4px 0 0;
+  cursor: pointer;
+  color: var(--teal);
+}
+.judgmentReason {
+  padding: 12px 14px;
+  background: #f5f8fa;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+.judgmentReason p {
+  margin: 4px 0;
+}
+.judgmentReason small {
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 900px) {
+  .judgment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0 18px;
+    align-items: center;
+    padding-block: 8px;
+  }
+  .judgmentLine {
+    display: contents;
+  }
+  .judgmentLine button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .judgments .judgment > details {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .judgments .judgment > details[open] {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .judgments .judgment > details > summary {
+    padding-block: 8px;
+  }
+  .recheck .judgment {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+@media (max-width: 580px) {
+  .judgment {
+    padding: 12px;
+  }
+  .judgmentValue {
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+  }
+  .judgmentLine button {
+    max-width: 100%;
+  }
+}

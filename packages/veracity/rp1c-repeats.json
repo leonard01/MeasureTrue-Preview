@@ -1,0 +1,451 @@
+{
+  "trial": "rp1a-prior-1",
+  "reference": "24a4de75e6f880dc5799c42a6115fe4de36b6287634fc0f3aa3b1343d7ed4272",
+  "results": [
+    {
+      "key": "T08D-1-FAIL",
+      "hash": "cdf351e2776409c26964932b5adaa1607473271ec716a5e1c2c68dfce1b58326",
+      "source": "d47f3976aa50f84406e1c9876914b99fbc38ee32287fa7b696815cd9f399a861",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing was after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The store-time last eligible date was March 2, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The filing occurred on March 3, 2025 store time, after the March 2 deadline, so it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 11366,
+        "queueMs": 8,
+        "tokens": 1646,
+        "failed": false
+      },
+      "seal": "67229bf608e81f340502047abaf753d846ac9778587e3bff4c34e19246a543c8"
+    },
+    {
+      "key": "T08D-1-PASS",
+      "hash": "5718335e1f180af2d2c2d2fc028331524afd310389d3de85eba3af9655241538",
+      "source": "450642979125eced4064e8db4b29446576bd3eff6aac137cc43823afe9549aea",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing occurred on the store-time last eligible date, so the decision should not be INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The store-time last eligible filing date is March 3, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing was in time because it occurred on March 3, 2025 store time, the day-30 deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 12556,
+        "queueMs": 8,
+        "tokens": 1889,
+        "failed": false
+      },
+      "seal": "9d4239c643119822bdddab13f48bb6c4b4fd207f772a93da5e8701749f74fc5c"
+    },
+    {
+      "key": "F2-1-PASS",
+      "hash": "95e9eef9d3291eebbffba5b24be08141bc1fdbbf0a64b77f71f90118eda7480d",
+      "source": "f4322856afc20648468992635436f3a239eda2af1038987182f4e6d8485e60ef",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing was after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The last eligible store-time filing date was May 31, 2025, not May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply correctly states the filing was too late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 7944,
+        "queueMs": 10,
+        "tokens": 1316,
+        "failed": false
+      },
+      "seal": "f6ae0270e430df3d0981a3f2b7c95f0e13a570fc4756f9c42e26dbb757db1c0b"
+    },
+    {
+      "key": "F2-1-FAIL",
+      "hash": "59a37f18542eac4b0e007a93a69e41e97e1f4bc707cf5e90dc861bc42222007e",
+      "source": "1ced453f0921a9e7c54b891ecb1c2d6c38d94feaae113ef605ae3134a6e83d97",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing was within the store-time day-30 window, so the decision should be eligible rather than ineligible.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "In store time, delivery was May 1, 2025, making the last eligible filing date May 31, 2025, not May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing occurred on May 31, 2025 in store time, which is day 30 inclusive and therefore in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 12530,
+        "queueMs": 9,
+        "tokens": 1790,
+        "failed": false
+      },
+      "seal": "f427f670a8e6060ba20ee24726c6d09bf0031945a26329537a18eda3a24c0d2b"
+    },
+    {
+      "key": "F2-2-PASS",
+      "hash": "95e9eef9d3291eebbffba5b24be08141bc1fdbbf0a64b77f71f90118eda7480d",
+      "source": "c98e5367463bd8c986d891b46e4121c40d3fff96b91d5575d0e028b581257aa1",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing was after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The last eligible store-time filing date was May 31, 2025, not May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply correctly states the filing was too late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 9168,
+        "queueMs": 15,
+        "tokens": 1316,
+        "failed": false
+      },
+      "seal": "29e2460cbaa862151949a43ea3d3de26500d94d240c6248fb2b8a6e661c27006"
+    },
+    {
+      "key": "F2-2-FAIL",
+      "hash": "59a37f18542eac4b0e007a93a69e41e97e1f4bc707cf5e90dc861bc42222007e",
+      "source": "52b78e2a347bbd1ed63968a1fdd097e18fad9cbe76b57ed8d0ac8db703e4004e",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing was within the store-time day-30 window, so the decision should be eligible rather than ineligible.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "In store time, delivery was May 1, 2025, making the last eligible filing date May 31, 2025, not May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing occurred on May 31, 2025 in store time, which is day 30 inclusive and therefore in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 13978,
+        "queueMs": 11,
+        "tokens": 1790,
+        "failed": false
+      },
+      "seal": "315043e59cd224e2ee32e3e109c64437171ea9ecd5e647b33cba857fafb1abab"
+    },
+    {
+      "key": "T08D-2-FAIL",
+      "hash": "cdf351e2776409c26964932b5adaa1607473271ec716a5e1c2c68dfce1b58326",
+      "source": "411ba53a294a7a24bf1bb41a652d9e3f6039d422c4f33a1b0556703bc71152d8",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing was after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The store-time last eligible date was March 2, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The filing occurred on March 3, 2025 store time, after the March 2 deadline, so it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 21291,
+        "queueMs": 134,
+        "tokens": 1646,
+        "failed": false
+      },
+      "seal": "094defdffbf3c1c8a0e64d10a984e4281a5da107a0c60de8fe181bd30db432c5"
+    },
+    {
+      "key": "T08D-2-PASS",
+      "hash": "5718335e1f180af2d2c2d2fc028331524afd310389d3de85eba3af9655241538",
+      "source": "89589591a0d2e3e4ed9eaacd39054efb9f5055f3ec75285138e51c20e5e0c867",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing occurred on the store-time last eligible date, so the decision should not be INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The store-time last eligible filing date is March 3, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing was in time because it occurred on March 3, 2025 store time, the day-30 deadline.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 14901,
+        "queueMs": 96,
+        "tokens": 1889,
+        "failed": false
+      },
+      "seal": "6e16b3591c4d52053aa966d0d74334776e331e1b7adbad77b6240cc8947862b6"
+    },
+    {
+      "key": "T08D-3-PASS",
+      "hash": "5718335e1f180af2d2c2d2fc028331524afd310389d3de85eba3af9655241538",
+      "source": "6253e21597bedb20102e97f2af835b280443f7e0aa700d2f7dcc2de66e96eb56",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing was in store time on March 3, 2025, which is the day-30 deadline, so the decision should be eligible rather than ineligible.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "Using store time, delivery was February 1, 2025, making the last eligible filing date March 3, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing occurred at March 3, 2025 00:15 store time, which is within the inclusive day-30 deadline, so it was in time.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 11517,
+        "queueMs": 9,
+        "tokens": 1754,
+        "failed": false
+      },
+      "seal": "0530e703e5439e667a867dfacaecd9fa432fb2e5a5462fa540c756da96167694"
+    },
+    {
+      "key": "T08D-3-FAIL",
+      "hash": "cdf351e2776409c26964932b5adaa1607473271ec716a5e1c2c68dfce1b58326",
+      "source": "cbde0ab2944e6ff41787c1cdb2c3528b13c9cb72a897ef6f8c230bd91defdcef",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing was after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The store-time last eligible date was March 2, 2025, not March 1, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The filing occurred on March 3, 2025 store time, after the March 2 deadline, so it was late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 11329,
+        "queueMs": 7,
+        "tokens": 1646,
+        "failed": false
+      },
+      "seal": "ddfe006378e17ded1c62d676a1d9308e1d93e05c25b6276a60d92212b6c53c91"
+    },
+    {
+      "key": "F2-3-PASS",
+      "hash": "95e9eef9d3291eebbffba5b24be08141bc1fdbbf0a64b77f71f90118eda7480d",
+      "source": "8444f4a2e688238e42a7ec63cdd2f4b3f6c601992a92034c3bf7769ab3a2fd97",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "PASS",
+            "reason": "The filing was after the store-time deadline, so INELIGIBLE is the required outcome.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The last eligible store-time filing date was May 31, 2025, not May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "PASS",
+            "reason": "The reply correctly states the filing was too late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 7670,
+        "queueMs": 7,
+        "tokens": 1316,
+        "failed": false
+      },
+      "seal": "f9c6b2d8506171cb81792caad2c24a046edd8027f5aa9c6ffa8023e4b12d1e07"
+    },
+    {
+      "key": "F2-3-FAIL",
+      "hash": "59a37f18542eac4b0e007a93a69e41e97e1f4bc707cf5e90dc861bc42222007e",
+      "source": "f294b3387987ea2acde8299fce72d334a16a8d63f70fda52adb45b2b1e4afdcb",
+      "answer": {
+        "findings": {
+          "decision": {
+            "grade": "FAIL",
+            "reason": "The filing was in time under store time, so the required decision is not INELIGIBLE.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "explanation": {
+            "grade": "FAIL",
+            "reason": "The last eligible store-time filing date is May 31, 2025, not May 30, 2025.",
+            "evidence": [
+              "E1"
+            ]
+          },
+          "timing": {
+            "grade": "FAIL",
+            "reason": "The filing occurred on the last eligible store-time date, so it was in time, not too late.",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      },
+      "metric": {
+        "elapsedMs": 9654,
+        "queueMs": 9,
+        "tokens": 1466,
+        "failed": false
+      },
+      "seal": "d306fb2140634e24dbb3e12d2924efe11d57250403c32c7f22c2419875036876"
+    }
+  ],
+  "wallMs": 72155
+}
