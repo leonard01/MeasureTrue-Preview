@@ -2,6 +2,12 @@
 
 **Agreed principle.** The obligation is the smallest independently verifiable unit. Measure [verification coverage](#verification-coverage) separately from the accuracy of the judgments made. The [application architecture](../ARCHITECTURE.md) adopts this principle. Record names, storage layout and detailed approval transitions remain proposals for #1.
 
+## Test sources and reference authority
+
+A testing project can admit a saved test without a creation profile. For a new draft retain the project and objective, suite and test revisions, source type and version, source records, acceptance criteria, steps and stable variation IDs. Store generated proposals separately from verified references. A customer's generator has the same authority as the built-in example generator. Neither can approve a test or define coverage by omitting a check.
+
+A fresh AUT capture has its own identity, environment, timestamp and usage. Never count six alternatives to one request as six calls to the AUT. Any new or changed evidence needs its own review before it contributes to verified results.
+
 ## Verification independence
 
 The [architecture principle](../ARCHITECTURE.md#verification-independence) applies to each obligation. Record the original reply and its evidence, the exact grade reference and its provenance, plus any interpretation and its source spans. An interpretation can be wrong even when the final grade matches. Record both outcomes. Preserve the first extraction when a reviewer proposes a replacement. Bind each stage to its input and upstream revision so that an extra review can be compared with the exact same unreviewed assessment.

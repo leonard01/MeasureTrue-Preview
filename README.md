@@ -1,13 +1,16 @@
 # MeasureTrue
 
-**An agent-agnostic testing service · v0.2 research preview**
+**Agent-agnostic evaluation of testing processes · v0.2 research preview**
 
 A refund agent marks an order eligible, then tells the customer their return is denied. The test accepts the decision label. What would catch the mistake, and how would you know the revised test works?
 
-MeasureTrue investigates two questions in order.
+MeasureTrue helps teams find out how much they can trust their own agent testing process. Start with a test you already have. The source of a test does not establish its correctness.
 
-1. **Verification** — Does the testing process catch defects and accept valid answers against a human-approved reference? Which obligations did it leave unchecked?
-2. **Performance** — For configurations that verified the same evidence correctly, what did they consume in time, calls and tokens?
+1. **Can we trust the test?** A human uses the Oracle to check expectations against requirements and evidence, identify omissions and approve a specific revision.
+2. **Can we trust the verdict?** Compare testing and review profiles on identical evidence. Look for false passes, false fails and obligations nobody checked.
+3. **What did reliable verification cost?** Compare elapsed time, calls and tokens only among configurations that verified the same scope. If none qualify, investigate the gaps.
+
+**Test generation is optional.** The v0.2 example uses predefined tests. A small deterministic creation profile (CP1) is planned for the v0.3 demonstration. Later entry points include imported suites, human-authored tests, customer generators and configurable creation profiles. Their output depends on the supplied requirements, data and creation process. Every source faces the same independent review.
 
 ### What you can inspect
 

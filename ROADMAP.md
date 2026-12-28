@@ -2,7 +2,13 @@
 
 **Inspection preview target · Monday, 4 January 2027.** The [public concept](https://github.com/leonard01/agentic-testing-research/tree/main/docs/measuretrue) illustrates the proposed service. The preview will let interested parties examine an agent-agnostic design and trace one complete synthetic Customer Returns journey from intent through verification and performance. Workshop Scheduling is optional. Customer access, installation support and operating a service for others are outside this release.
 
-This is a build plan. Numbers refer to development tickets. The date is a target. Visibility stays private until the owner approves publication after the readiness review.
+This is a build plan. Numbers refer to development tickets. The date is a target. The v0.2 snapshot is public for inspection. Development history and service access remain private.
+
+## What drives the roadmap
+
+The priority is to evaluate the testing process. Establish test validity with the Oracle, evaluate verdicts against approved evidence and compare performance among qualifying configurations. Progress is measured by the verification failures we can expose and explain. Generating more tests is useful only when it helps answer those questions.
+
+Keep two entry points for v0.3. A saved test can go directly to Oracle review without a generator or live connection. A bounded demonstration can start with one deterministic CP1 draft. Reuse the same revision, review, replay and reporting contracts. General-purpose generation, configurable creation networks, customer imports and knowledge management are later extensions.
 
 ## Current position
 
@@ -135,14 +141,14 @@ The [independent review pilot](Design/RP1-comparison.md) compares **No review**,
 
 Bind versioned network roles through provider-independent adapters. Use React Flow to display the exact configuration used for execution. Retain a credential-free route through the sample.
 
-**Required outcome** · A first-time visitor completes the Customer Returns journey, from generating a test to saving a human-approved configuration for that test. Use the [1:52 concept video](Design/MeasureTrue-Walkthrough.mp4) and [transcript](Design/MeasureTrue-Walkthrough.md) as design references. The [public preview](https://github.com/leonard01/agentic-testing-research/tree/main/docs/measuretrue) is already available in the research project.
+**Required outcome** · A first-time visitor completes the Customer Returns journey, from selecting a saved test or creating a draft to saving a human-approved configuration for that test. Use the [1:52 concept video](Design/MeasureTrue-Walkthrough.mp4) and [transcript](Design/MeasureTrue-Walkthrough.md) as design references. The [public preview](https://github.com/leonard01/agentic-testing-research/tree/main/docs/measuretrue) is already available in the research project.
 
 ### Build the journey
 
 | Work | Acceptance evidence |
 | --- | --- |
 | #11 · Connect | Start a resettable, synthetic Customer Returns agent under test (AUT) and select the last-day refund objective. Capture a fresh sample response through the adapter. Distinguish it from prepared examples. |
-| #12 · Generate | A single creation profile generates one versioned test, a decision check and six example replies from the approved order and policy. Retain sources, acceptance criteria and variation IDs. Keep the saved-test route for offline development. |
+| #12 · Generate | Optional CP1 creates one versioned teaching example, a decision check and six example replies from the approved order and policy. Retain sources, acceptance criteria and variation IDs. Make saved tests a first-class route through the same Oracle. |
 | #4 · #7 · #8 · Verify | Judge 2 January delivery against a 1 February request and an inclusive 30-day window. Reveal the proposed answer only after the reviewer decides. Keep the label check and add a customer-message requirement. Replay from step 1. The human approves the test and five judgments. Keep one unresolved. |
 | #18 · #19 · Configure | Provide TP1, TP2, TP3, RP1 and RP2, each with a one-line role description. Support subsets and show the pair count. Allow inspection of the selected testing network and the network recorded for each result. |
 | #13 · Execute | Run three testing profiles × two review profiles against identical frozen evidence. Track progress, limits, incomplete work and shared history. Six pairs × six replies means 36 pair/reply evaluations. Record actual API calls separately. |
@@ -173,7 +179,7 @@ The [transcript](Design/MeasureTrue-Walkthrough.md) supplies a scripted acceptan
 ### Release decision
 
 - #14 requires the complete journey, a clean-checkout rehearsal without paid credentials, an accessible guide, reproducible comparisons and documented limitations. Record the result, remaining blockers and the owner's decision.
-- Confirm product name, licence, distribution rights and public code boundaries. Check Git history, issues, logs, artifacts, private links and credentials. Keep the implementation private until explicitly released.
+- Confirm product name, licence, distribution rights and public code boundaries. Check Git history, issues, logs, artifacts, private links and credentials. Review each new inspection snapshot separately.
 - #17 checks the release candidate against the existing [concept walkthrough](Design/Announcement.md). Any later footage of measured runs must identify its source and scope. The public video alone cannot satisfy the release criteria.
 
 ## After the preview

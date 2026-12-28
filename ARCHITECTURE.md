@@ -1,5 +1,15 @@
 # MeasureTrue application architecture
 
+## Testing process and trust boundaries
+
+MeasureTrue evaluates a testing process independently of which agent, model or generator produced its inputs. The core owns revision identity, evidence, review, comparison and eligibility. A project identifies the objective, the agent under test (AUT), its capabilities and approved evidence sources. A connection describes observable behaviour and limits. A successful probe cannot establish correctness.
+
+- **Test sources** supply a versioned definition, criterion bindings, example identities and provenance. A saved test bypasses creation. A creation profile may propose checks and judgments. Only the Oracle and a human can establish the approved reference. Keep the source criteria independent of generated checks so omitted obligations remain visible.
+- **Domain definitions** own policy interpretation, fields and sample data. A transport adapter handles connectivity and capture. The AUT connection is independent of the providers used by the Oracle, testing profiles and review profiles. Unknown capabilities and unavailable evidence must remain visible.
+- **Execution and evaluation** distinguish fresh AUT responses, generated examples and recorded evidence. Freeze each selected scope before comparing configurations. Keep verification errors visible even when a profile is fast. Only compare resource use for eligible configurations on equivalent evidence.
+
+The v0.3 goal is a reusable boundary with a single Customer Returns demonstration. CP1 is optional and deterministic. Future human, imported and customer-generated suites enter through the same boundary. The current domain-specific rules limit claims about portability. A second domain should exercise these contracts before making broader claims.
+
 ## v0.2 target · Replay and measure
 
 ![Local workbench, Oracle approval, shared replay engine, isolated assessments and scoring](Design/Architecture-v0.2.svg)
