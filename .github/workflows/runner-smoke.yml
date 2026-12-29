@@ -1,0 +1,17 @@
+name: Hosted runner smoke test
+on: workflow_dispatch
+permissions: {}
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify the runner without repository access or secrets
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          const pairs = [1, 2, 3].flatMap(tp => [1, 2].map(rp => [tp, rp]));
+          assert.equal(pairs.length * 5, 30);
+          console.log("Runner ready. Six profile combinations across five rounds.");
+          NODE
