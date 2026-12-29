@@ -1,0 +1,64 @@
+name: Day 30 verification
+run-name: Day 30 · ${{ inputs.live && 'five live rounds' || 'offline check' }}
+on:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Request approval for five live rounds across six configurations (up to 360 calls)
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: shared-evaluation-slots
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'leonard01/MeasureTrue-Preview' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/day30/campaign.mjs check
+  compare:
+    needs: check
+    if: inputs.live && github.run_attempt == 1 && github.actor == 'leonard01'
+    environment: day30-verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify and provision the pinned driver without API access
+        env:
+          MT_DRIVER: ${{ secrets.MT_DRIVER }}
+        run: node scripts/day30/install.mjs
+      - name: Evaluate five fresh rounds with two shared slots
+        env:
+          MT_TESTER_KEY: ${{ secrets.MT_TESTER_KEY }}
+        run: |
+          set -o pipefail
+          node scripts/day30/campaign.mjs live 2>/dev/null | grep --line-buffered -E '^Round [1-5] of 5 · [0-9]+ reviews · [0-9]+ calls$'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: day30-verification-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            local-runs/day30/report.md
+            local-runs/day30/results.json

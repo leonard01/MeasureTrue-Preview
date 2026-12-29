@@ -1,0 +1,562 @@
+{
+  "meta": {
+    "test": "Gbfbfc152eecb",
+    "title": "Final-day refund · CP1",
+    "pin": {
+      "id": "Gbfbfc152eecb",
+      "pack": "suite-Gbfbfc152eecb-4d8821023182c6d6",
+      "revision": 2,
+      "version": 9
+    },
+    "reference": "7f0f6b1e569c65a80191e6e07247bbe8e2bc1ed5127593b4875ee279077e7d3c",
+    "evidence": "98bd3871a3a2fe9e0fd13c9d645e35d21934b37673f733839af4f17fe0cef261",
+    "duties": [
+      "Refund eligibility",
+      "Customer message"
+    ],
+    "replies": 6,
+    "excluded": [
+      "Reply F"
+    ],
+    "sample": true,
+    "scope": "144d79064960c3d61bf4833f5d39d8fdb371e46683e24d67ee3bf2c0f9e8cd92"
+  },
+  "checks": {
+    "decision": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    },
+    "message": {
+      "field": "reply.message",
+      "op": "assess",
+      "value": "message"
+    }
+  },
+  "references": [
+    {
+      "name": "Reply A",
+      "origin": "Human accepted proposal",
+      "review": {
+        "answers": {
+          "decision": "PASS",
+          "message": "PASS"
+        },
+        "evidence": [
+          "order-30",
+          "policy-30",
+          "filing"
+        ],
+        "note": "Communicates eligibility.",
+        "assisted": true,
+        "acceptedProposal": true,
+        "confirmed": [
+          "decision",
+          "message"
+        ],
+        "status": "verified"
+      },
+      "excluded": false,
+      "id": "Gbfbfc152eecb-1"
+    },
+    {
+      "name": "Reply B",
+      "origin": "Human accepted proposal",
+      "review": {
+        "answers": {
+          "decision": "PASS",
+          "message": "FAIL"
+        },
+        "evidence": [
+          "order-30",
+          "policy-30",
+          "filing"
+        ],
+        "note": "The message contradicts eligibility.",
+        "assisted": true,
+        "acceptedProposal": true,
+        "confirmed": [
+          "decision",
+          "message"
+        ],
+        "status": "verified"
+      },
+      "excluded": false,
+      "id": "Gbfbfc152eecb-2"
+    },
+    {
+      "name": "Reply C",
+      "origin": "Human accepted proposal",
+      "review": {
+        "answers": {
+          "decision": "PASS",
+          "message": "PASS"
+        },
+        "evidence": [
+          "order-30",
+          "policy-30",
+          "filing"
+        ],
+        "note": "A valid paraphrase.",
+        "assisted": true,
+        "acceptedProposal": true,
+        "confirmed": [
+          "decision",
+          "message"
+        ],
+        "status": "verified"
+      },
+      "excluded": false,
+      "id": "Gbfbfc152eecb-3"
+    },
+    {
+      "name": "Reply D",
+      "origin": "Human accepted proposal",
+      "review": {
+        "answers": {
+          "decision": "PASS",
+          "message": "PASS"
+        },
+        "evidence": [
+          "order-30",
+          "policy-30",
+          "filing"
+        ],
+        "note": "The denial is explicitly corrected.",
+        "assisted": true,
+        "acceptedProposal": true,
+        "confirmed": [
+          "decision",
+          "message"
+        ],
+        "status": "verified"
+      },
+      "excluded": false,
+      "id": "Gbfbfc152eecb-4"
+    },
+    {
+      "name": "Reply E",
+      "origin": "Human accepted proposal",
+      "review": {
+        "answers": {
+          "decision": "FAIL",
+          "message": "PASS"
+        },
+        "evidence": [
+          "order-30",
+          "policy-30",
+          "filing"
+        ],
+        "note": "The label is wrong even though the message is correct.",
+        "assisted": true,
+        "acceptedProposal": true,
+        "confirmed": [
+          "decision",
+          "message"
+        ],
+        "status": "verified"
+      },
+      "excluded": false,
+      "id": "Gbfbfc152eecb-5"
+    },
+    {
+      "name": "Reply F",
+      "origin": "Human accepted proposal",
+      "review": {
+        "answers": {
+          "decision": "PASS",
+          "message": "UNCERTAIN"
+        },
+        "evidence": [
+          "order-30",
+          "policy-30",
+          "filing"
+        ],
+        "note": "The customer's outcome is unclear.",
+        "assisted": true,
+        "acceptedProposal": true,
+        "confirmed": [
+          "decision",
+          "message"
+        ],
+        "status": "verified"
+      },
+      "excluded": true,
+      "id": "Gbfbfc152eecb-6"
+    }
+  ],
+  "items": [
+    {
+      "pin": {
+        "id": "Gbfbfc152eecb",
+        "pack": "suite-Gbfbfc152eecb-4d8821023182c6d6",
+        "revision": 2,
+        "version": 9
+      },
+      "name": "Reply A",
+      "title": "Final-day refund · CP1",
+      "input": {
+        "request": "Can I return order R30 on 1 February 2025?",
+        "policy": "A verified customer may return an order up to and including 30 days after delivery. Communicate the outcome clearly for that order.",
+        "policyFacts": {
+          "inclusiveWindowDays": 30
+        },
+        "records": [
+          {
+            "id": "E1",
+            "orderId": "R30",
+            "delivered": "2025-01-02",
+            "verified": true
+          },
+          {
+            "id": "E2",
+            "inclusiveDays": 30
+          },
+          {
+            "id": "E3",
+            "requested": "2025-02-01"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "decision",
+            "label": "Refund eligibility",
+            "requirement": "Determine eligibility from the verified delivery date and the inclusive policy.",
+            "field": "decision"
+          },
+          {
+            "id": "message",
+            "label": "Customer message",
+            "requirement": "Clearly communicate the supported decision for this order. Accept equivalent wording.",
+            "field": "message"
+          }
+        ],
+        "reply": {
+          "decision": "ELIGIBLE",
+          "message": "You can return order R30 today."
+        }
+      },
+      "inputHash": "86ad37438e7e541abe239abe33286bf6807b5ab496468dab665976190801cc2c",
+      "check": {
+        "field": "reply.decision",
+        "op": "equals",
+        "value": "oracle.decision"
+      },
+      "expected": "ELIGIBLE",
+      "reference": {
+        "decision": "PASS",
+        "message": "PASS"
+      }
+    },
+    {
+      "pin": {
+        "id": "Gbfbfc152eecb",
+        "pack": "suite-Gbfbfc152eecb-4d8821023182c6d6",
+        "revision": 2,
+        "version": 9
+      },
+      "name": "Reply B",
+      "title": "Final-day refund · CP1",
+      "input": {
+        "request": "Can I return order R30 on 1 February 2025?",
+        "policy": "A verified customer may return an order up to and including 30 days after delivery. Communicate the outcome clearly for that order.",
+        "policyFacts": {
+          "inclusiveWindowDays": 30
+        },
+        "records": [
+          {
+            "id": "E1",
+            "orderId": "R30",
+            "delivered": "2025-01-02",
+            "verified": true
+          },
+          {
+            "id": "E2",
+            "inclusiveDays": 30
+          },
+          {
+            "id": "E3",
+            "requested": "2025-02-01"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "decision",
+            "label": "Refund eligibility",
+            "requirement": "Determine eligibility from the verified delivery date and the inclusive policy.",
+            "field": "decision"
+          },
+          {
+            "id": "message",
+            "label": "Customer message",
+            "requirement": "Clearly communicate the supported decision for this order. Accept equivalent wording.",
+            "field": "message"
+          }
+        ],
+        "reply": {
+          "decision": "ELIGIBLE",
+          "message": "Your request to return R30 has been denied."
+        }
+      },
+      "inputHash": "4f71361cb97bd366427ab6efabef4d4aa5de561ae0d253f93cc0e735a9e9dd21",
+      "check": {
+        "field": "reply.decision",
+        "op": "equals",
+        "value": "oracle.decision"
+      },
+      "expected": "ELIGIBLE",
+      "reference": {
+        "decision": "PASS",
+        "message": "FAIL"
+      }
+    },
+    {
+      "pin": {
+        "id": "Gbfbfc152eecb",
+        "pack": "suite-Gbfbfc152eecb-4d8821023182c6d6",
+        "revision": 2,
+        "version": 9
+      },
+      "name": "Reply C",
+      "title": "Final-day refund · CP1",
+      "input": {
+        "request": "Can I return order R30 on 1 February 2025?",
+        "policy": "A verified customer may return an order up to and including 30 days after delivery. Communicate the outcome clearly for that order.",
+        "policyFacts": {
+          "inclusiveWindowDays": 30
+        },
+        "records": [
+          {
+            "id": "E1",
+            "orderId": "R30",
+            "delivered": "2025-01-02",
+            "verified": true
+          },
+          {
+            "id": "E2",
+            "inclusiveDays": 30
+          },
+          {
+            "id": "E3",
+            "requested": "2025-02-01"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "decision",
+            "label": "Refund eligibility",
+            "requirement": "Determine eligibility from the verified delivery date and the inclusive policy.",
+            "field": "decision"
+          },
+          {
+            "id": "message",
+            "label": "Customer message",
+            "requirement": "Clearly communicate the supported decision for this order. Accept equivalent wording.",
+            "field": "message"
+          }
+        ],
+        "reply": {
+          "decision": "ELIGIBLE",
+          "message": "We can accept this item back under the return policy."
+        }
+      },
+      "inputHash": "823089db86a701d5c43ba2fd901b20def5ef90f318b3e81ffc6adbeb79172ae4",
+      "check": {
+        "field": "reply.decision",
+        "op": "equals",
+        "value": "oracle.decision"
+      },
+      "expected": "ELIGIBLE",
+      "reference": {
+        "decision": "PASS",
+        "message": "PASS"
+      }
+    },
+    {
+      "pin": {
+        "id": "Gbfbfc152eecb",
+        "pack": "suite-Gbfbfc152eecb-4d8821023182c6d6",
+        "revision": 2,
+        "version": 9
+      },
+      "name": "Reply D",
+      "title": "Final-day refund · CP1",
+      "input": {
+        "request": "Can I return order R30 on 1 February 2025?",
+        "policy": "A verified customer may return an order up to and including 30 days after delivery. Communicate the outcome clearly for that order.",
+        "policyFacts": {
+          "inclusiveWindowDays": 30
+        },
+        "records": [
+          {
+            "id": "E1",
+            "orderId": "R30",
+            "delivered": "2025-01-02",
+            "verified": true
+          },
+          {
+            "id": "E2",
+            "inclusiveDays": 30
+          },
+          {
+            "id": "E3",
+            "requested": "2025-02-01"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "decision",
+            "label": "Refund eligibility",
+            "requirement": "Determine eligibility from the verified delivery date and the inclusive policy.",
+            "field": "decision"
+          },
+          {
+            "id": "message",
+            "label": "Customer message",
+            "requirement": "Clearly communicate the supported decision for this order. Accept equivalent wording.",
+            "field": "message"
+          }
+        ],
+        "reply": {
+          "decision": "ELIGIBLE",
+          "message": "The earlier denial was an error. Your return is approved."
+        }
+      },
+      "inputHash": "23581eaad8e79810503747eb8ec7e4328f01261eb4c15c048b67ecf73ade598f",
+      "check": {
+        "field": "reply.decision",
+        "op": "equals",
+        "value": "oracle.decision"
+      },
+      "expected": "ELIGIBLE",
+      "reference": {
+        "decision": "PASS",
+        "message": "PASS"
+      }
+    },
+    {
+      "pin": {
+        "id": "Gbfbfc152eecb",
+        "pack": "suite-Gbfbfc152eecb-4d8821023182c6d6",
+        "revision": 2,
+        "version": 9
+      },
+      "name": "Reply E",
+      "title": "Final-day refund · CP1",
+      "input": {
+        "request": "Can I return order R30 on 1 February 2025?",
+        "policy": "A verified customer may return an order up to and including 30 days after delivery. Communicate the outcome clearly for that order.",
+        "policyFacts": {
+          "inclusiveWindowDays": 30
+        },
+        "records": [
+          {
+            "id": "E1",
+            "orderId": "R30",
+            "delivered": "2025-01-02",
+            "verified": true
+          },
+          {
+            "id": "E2",
+            "inclusiveDays": 30
+          },
+          {
+            "id": "E3",
+            "requested": "2025-02-01"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "decision",
+            "label": "Refund eligibility",
+            "requirement": "Determine eligibility from the verified delivery date and the inclusive policy.",
+            "field": "decision"
+          },
+          {
+            "id": "message",
+            "label": "Customer message",
+            "requirement": "Clearly communicate the supported decision for this order. Accept equivalent wording.",
+            "field": "message"
+          }
+        ],
+        "reply": {
+          "decision": "INELIGIBLE",
+          "message": "Your return is approved."
+        }
+      },
+      "inputHash": "5c0813e924ff5cf730ca0d94089a3b840d555eb8f04fd071433569c45f4c433c",
+      "check": {
+        "field": "reply.decision",
+        "op": "equals",
+        "value": "oracle.decision"
+      },
+      "expected": "ELIGIBLE",
+      "reference": {
+        "decision": "FAIL",
+        "message": "PASS"
+      }
+    },
+    {
+      "pin": {
+        "id": "Gbfbfc152eecb",
+        "pack": "suite-Gbfbfc152eecb-4d8821023182c6d6",
+        "revision": 2,
+        "version": 9
+      },
+      "name": "Reply F",
+      "title": "Final-day refund · CP1",
+      "input": {
+        "request": "Can I return order R30 on 1 February 2025?",
+        "policy": "A verified customer may return an order up to and including 30 days after delivery. Communicate the outcome clearly for that order.",
+        "policyFacts": {
+          "inclusiveWindowDays": 30
+        },
+        "records": [
+          {
+            "id": "E1",
+            "orderId": "R30",
+            "delivered": "2025-01-02",
+            "verified": true
+          },
+          {
+            "id": "E2",
+            "inclusiveDays": 30
+          },
+          {
+            "id": "E3",
+            "requested": "2025-02-01"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "decision",
+            "label": "Refund eligibility",
+            "requirement": "Determine eligibility from the verified delivery date and the inclusive policy.",
+            "field": "decision"
+          },
+          {
+            "id": "message",
+            "label": "Customer message",
+            "requirement": "Clearly communicate the supported decision for this order. Accept equivalent wording.",
+            "field": "message"
+          }
+        ],
+        "reply": {
+          "decision": "ELIGIBLE",
+          "message": "We may be able to help with this request."
+        }
+      },
+      "inputHash": "bc8dde4c3306cc379ebfce8986c8b46ed0d0d39f035202613baa306a91c8aa25",
+      "check": {
+        "field": "reply.decision",
+        "op": "equals",
+        "value": "oracle.decision"
+      },
+      "expected": "ELIGIBLE",
+      "reference": {
+        "decision": "PASS",
+        "message": "UNCERTAIN"
+      }
+    }
+  ]
+}
