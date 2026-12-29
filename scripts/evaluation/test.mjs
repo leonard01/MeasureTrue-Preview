@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { predecessor } from "./predecessor.mjs";
 import { digest } from "../../packages/core/digest.ts";
 import {
   initial,
@@ -12,6 +13,16 @@ import {
 import { restore, report } from "./campaign.mjs";
 import { networks } from "../day30/network.mjs";
 assert.equal(order.length, 22);
+const schedule = [
+  { id: 12, event: "schedule", run_number: 2, conclusion: "cancelled" },
+  { id: 11, event: "schedule", run_number: 1, conclusion: "success" },
+];
+assert.equal(predecessor(schedule, 3, () => ({ total_count: 0 })).id, 11);
+assert.equal(predecessor(schedule, 3, () => ({ total_count: 2 })).id, 12);
+assert.equal(
+  predecessor(schedule, 1, () => ({ total_count: 0 })),
+  undefined,
+);
 assert.equal(baseline.length, 50);
 assert.equal(classify("FAIL", "PASS"), "falsePass");
 assert.equal(classify("PASS", "FAIL"), "falseFail");

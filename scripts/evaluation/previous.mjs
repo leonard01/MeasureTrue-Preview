@@ -2,6 +2,7 @@
 import { appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
+import { predecessor } from "./predecessor.mjs";
 const {
   GITHUB_REPOSITORY: repo,
   GITHUB_RUN_NUMBER: number,
@@ -29,11 +30,7 @@ if (recover === "new-campaign") {
     const { workflow_runs: runs } = get(
       "workflows/" + workflow + "/runs?branch=main&per_page=40",
     );
-    run = runs
-      .filter(
-        (x) => x.run_number < Number(number) && x.event !== "pull_request",
-      )
-      .sort((a, b) => b.run_number - a.run_number)[0];
+    run = predecessor(runs, Number(number), (n) => get("runs/" + n + "/jobs"));
   }
   assert.ok(
     run &&
