@@ -13,6 +13,8 @@ import {
   next,
   run,
   order,
+  controls,
+  settings,
   groups,
   signature,
 } from "./queue.mjs";
@@ -29,10 +31,10 @@ export function report(state) {
     "# Continuous evaluation · Customer Returns",
     "Candidate labels are provisional. Only approved regression controls have a frozen Oracle reference. No automatic complexity assignment.",
     "",
-    "Group | Target | First screen | Confirmations | Lower wrong and higher clean | Higher clean | RP1 fixed / introduced | RP2 fixed / introduced",
-    "---|---|---|---|---|---|---|---",
+    "Group | Test | Target | First screen | Confirmations | Lower wrong and higher clean | Higher clean | RP1 fixed / introduced | RP2 fixed / introduced",
+    "---|---|---|---|---|---|---|---|---",
   ];
-  for (const id of [...order, "T05", "T08", "T09"]) {
+  for (const id of [...order, ...controls]) {
     const records = state.records.filter(
       (r) => r.id === id && r.fingerprint === signature(id),
     );
@@ -60,11 +62,12 @@ export function report(state) {
                 ? "Gap"
                 : "Clean"
           : records.length
-            ? "Regression"
+            ? "Regression × " + records.length
             : "Pending";
     lines.push(
       [
         id,
+        groups[id][0].risk.replace(/[^\p{L}\p{N} ,.?!-]/gu, " "),
         groups[id][0].target,
         screen,
         confirmed.length,
@@ -78,11 +81,18 @@ export function report(state) {
   const task = next(state);
   lines.push(
     "",
-    state.paused
-      ? "Paused for inspection."
-      : task
-        ? "Next · " + task.id + " " + task.lane + " " + task.round
-        : "Queue exhausted. No further calls for these inputs.",
+    !settings.enabled
+      ? "Queue paused by configuration."
+      : state.paused
+        ? "Paused for inspection."
+        : task
+          ? "Next · " + task.id + " " + task.lane + " " + task.round
+          : "No work due. Waiting for a queue change or the next regression interval.",
+    "",
+    "Use [queue.json](https://github.com/leonard01/MeasureTrue-Preview/blob/main/scripts/evaluation/queue.json) to change the next batch. Confirmation target per candidate · " +
+      settings.confirmationRounds +
+      " · Regression interval in hours · " +
+      (settings.regressionHours || "once per revision"),
     "",
     "Total unique calls across batches · " +
       state.records.reduce((a, r) => a + r.calls, 0),
@@ -117,10 +127,13 @@ export async function main(mode) {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n");
   if (mode === "check") {
     appendFileSync(process.env.GITHUB_OUTPUT, "work=" + Boolean(task) + "\n");
+    summary(report(state));
     summary(
-      task
-        ? "Next group · " + task.id + " · " + task.target + " · " + task.lane
-        : "Queue exhausted. No live work requested.",
+      !settings.enabled
+        ? "Queue paused by configuration."
+        : task
+          ? "Next group · " + task.id + " · " + task.target + " · " + task.lane
+          : "No work due. No live work requested.",
     );
     if (!task) persist(state);
     return;

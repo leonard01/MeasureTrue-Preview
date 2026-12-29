@@ -1,63 +1,18 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { digest } from "../../packages/core/digest.ts";
-import { testerInput, deterministic } from "../../packages/execution/index.ts";
+import { deterministic } from "../../packages/execution/index.ts";
 import { executeMatrix, history } from "../day30/engine.mjs";
 import { limits } from "../day30/profiles.mjs";
 import { networks } from "../day30/network.mjs";
 import { liveNetwork } from "../day30/plan.mjs";
-import rows from "./returns.json" with { type: "json" };
-
-export const order = [
-  "N01",
-  "N03",
-  "N07",
-  "N08",
-  "N15",
-  "N17",
-  "N16",
-  "N18",
-  "N02",
-  "N10",
-  "N14",
-  "N21",
-  "N22",
-  "N05",
-  "N06",
-  "N11",
-  "N12",
-  "N19",
-  "N20",
-  "N04",
-  "N09",
-  "N13",
-];
-const controls = ["T05", "T08", "T09"];
-const targets = {
-  TC1: [],
-  TC2: ["TP1"],
-  TC3: ["TP1", "TP2"],
-  TC4: ["TP2", "TP3"],
-  "TC5+": ["TP3"],
-  baseline: ["TP1", "TP2", "TP3"],
-};
-export const groups = Object.groupBy(rows, (r) => r.group);
-assert.deepEqual(Object.keys(groups).sort(), [...order, ...controls].sort());
-for (const [id, items] of Object.entries(groups)) {
-  assert.equal(items.length, 2);
-  assert.equal(items[0].target, items[1].target);
-  for (const row of items) {
-    testerInput(row);
-    assert.equal(Boolean(row.approved), controls.includes(id));
-    assert.deepEqual(
-      Object.keys(row.reference).sort(),
-      row.input.criteria.map((c) => c.id).sort(),
-    );
-    assert.ok(
-      Object.values(row.reference).every((v) => ["PASS", "FAIL"].includes(v)),
-    );
-  }
-}
+import { queue, targets } from "./config.mjs";
+export const { groups, rows, settings } = queue;
+export const {
+  screen: order,
+  regression: controls,
+  weights: priority,
+} = settings;
 const certain = (g) => g === "PASS" || g === "FAIL";
 export function classify(reference, grade, invalid = false) {
   return invalid
@@ -83,14 +38,15 @@ export const baseline = rows.map((c) => {
   };
 });
 const profiles = (id) => targets[groups[id][0].target];
-export const priority = { screen: 6, confirm: 3, regression: 1 };
+
 export const initial = () => ({
   network: liveNetwork,
   records: [],
   paused: false,
 });
 export function signature(id) {
-  return digest([liveNetwork, groups[id]]);
+  const revision = settings.repeatVersion[id];
+  return digest([liveNetwork, groups[id], ...(revision ? [revision] : [])]);
 }
 function task(id, lane, round) {
   const tps = lane === "screen" ? profiles(id).slice(0, 1) : profiles(id);
@@ -103,11 +59,11 @@ function task(id, lane, round) {
     target: groups[id][0].target,
   };
 }
-export function next(state) {
+export function next(state, now = Date.now()) {
   assert.equal(state.network, liveNetwork);
-  if (state.paused) return;
+  if (state.paused || !settings.enabled) return;
   const records = state.records.filter(
-    (r) => groups[r.id] && r.fingerprint === signature(r.id),
+    (r) => queue.ids.includes(r.id) && r.fingerprint === signature(r.id),
   );
   const pending = { screen: [], confirm: [], regression: [] };
   for (const id of order) {
@@ -117,12 +73,20 @@ export function next(state) {
     if (!first) pending.screen.push(task(id, "screen", 1));
     else if (first.signal && profiles(id).length === 2) {
       const n = prior.filter((r) => r.lane === "confirm").length;
-      if (n < 5) pending.confirm.push(task(id, "confirm", n + 1));
+      if (n < settings.confirmationRounds)
+        pending.confirm.push(task(id, "confirm", n + 1));
     }
   }
-  for (const id of controls)
-    if (!records.some((r) => r.id === id))
-      pending.regression.push(task(id, "regression", 1));
+  for (const id of controls) {
+    const prior = records.filter((r) => r.id === id && r.lane === "regression");
+    if (
+      !prior.length ||
+      (settings.regressionHours &&
+        now - Date.parse(prior.at(-1).started) >=
+          settings.regressionHours * 3600000)
+    )
+      pending.regression.push(task(id, "regression", prior.length + 1));
+  }
   // Confirm one round per candidate in turn. Never replace an observed failure.
   pending.confirm.sort((a, b) => a.round - b.round);
   const spent = (lane) =>

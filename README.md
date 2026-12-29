@@ -32,7 +32,7 @@ The current implementation examines **12 tests and 27 saved replies** across sev
 
 The [Day 30 comparison](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/day30.yml) measures variation across five rounds on a single approved synthetic test. [Continuous evaluation](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/evaluate.yml) looks for new cases that distinguish testing profiles. It starts with TC3 and TC4 candidates and measures whether each reviewer corrects errors or introduces them. See the [queue and scoring guide](scripts/evaluation/README.md).
 
-These are protected maintainer experiments. The v0.4 plan covers GitHub connection, workflow deployment and verified results import for customer projects. The inspection workbench remains local.
+The [editable queue](scripts/evaluation/queue.json) runs unattended on main, checks for work hourly and repeats the approved controls daily. Day 30 retains separate approval. The v0.4 plan covers GitHub connection, workflow deployment and verified results import for customer projects. The inspection workbench remains local.
 
 ## How we evaluate the Oracle
 

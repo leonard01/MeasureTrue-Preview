@@ -4,6 +4,9 @@ import { digest } from "../../packages/core/digest.ts";
 import {
   initial,
   order,
+  controls,
+  settings,
+  signature,
   groups,
   next,
   summarize,
@@ -12,7 +15,33 @@ import {
 } from "./queue.mjs";
 import { restore, report } from "./campaign.mjs";
 import { networks } from "../day30/network.mjs";
-assert.equal(order.length, 22);
+import { compile, queue, targets } from "./config.mjs";
+import additions from "./candidates.json" with { type: "json" };
+const base = {
+  ...settings,
+  enabled: true,
+  screen: ["N01"],
+  regression: [],
+  repeatVersion: {},
+};
+const pair = groups.N01.map((r, i) => ({
+  ...r,
+  key: "N99999" + (i ? "B" : "A"),
+  group: "N99999",
+  inputHash: undefined,
+}));
+assert.deepEqual(compile({ ...base, screen: ["N99999", "N01"] }, pair).ids, [
+  "N99999",
+  "N01",
+]);
+assert.throws(() => compile({ ...base, screen: ["N01", "N01"] }, []));
+assert.throws(() => compile({ ...base, screen: ["N01", "N99999"] }, []));
+assert.throws(() => compile(base, pair.slice(1)));
+assert.throws(() => compile({ ...base, screen: ["T05"] }, []));
+assert.deepEqual(
+  compile({ ...settings, screen: order.toReversed() }, additions).ids,
+  [...order.toReversed(), ...controls],
+);
 const schedule = [
   { id: 12, event: "schedule", run_number: 2, conclusion: "cancelled" },
   { id: 11, event: "schedule", run_number: 1, conclusion: "success" },
@@ -23,7 +52,7 @@ assert.equal(
   predecessor(schedule, 1, () => ({ total_count: 0 })),
   undefined,
 );
-assert.equal(baseline.length, 50);
+assert.equal(baseline.length, queue.ids.length * 2);
 assert.equal(classify("FAIL", "PASS"), "falsePass");
 assert.equal(classify("PASS", "FAIL"), "falseFail");
 assert.equal(classify("PASS", undefined), "unassessed");
@@ -38,25 +67,44 @@ while (next(state)) {
     ...t,
     status: "complete",
     signal: true,
+    started: new Date().toISOString(),
     calls: 10,
     results: [],
   });
-  assert.ok(trace.length < 100);
+  assert.ok(
+    trace.length <= queue.ids.length * (1 + settings.confirmationRounds),
+  );
 }
+const active = settings.enabled
+  ? order.filter((id) => targets[groups[id][0].target].length)
+  : [];
 assert.deepEqual(
-  trace
-    .filter((t) => t.lane === "screen")
-    .slice(0, 10)
-    .map((t) => t.target),
-  Array.from({ length: 10 }, (_, i) => (i % 2 ? "TC4" : "TC3")),
+  trace.filter((t) => t.lane === "screen").map((t) => t.id),
+  active,
 );
-assert.equal(trace.filter((t) => t.lane === "confirm").length, 50);
-assert.equal(trace.filter((t) => t.lane === "regression").length, 3);
+assert.equal(
+  trace.filter((t) => t.lane === "confirm").length,
+  active.filter((id) => targets[groups[id][0].target].length === 2).length *
+    settings.confirmationRounds,
+);
+assert.equal(
+  trace.filter((t) => t.lane === "regression").length,
+  settings.enabled ? controls.length : 0,
+);
+if (settings.enabled && settings.regressionHours && controls.length)
+  assert.equal(
+    next(state, Date.now() + settings.regressionHours * 3600000 + 1).round,
+    2,
+  );
 assert.equal(
   next(restore(JSON.stringify({ state, seal: digest(state) }))),
   undefined,
 );
-assert.ok(report(state).includes("exhausted"));
+assert.ok(
+  report(state).includes(
+    settings.enabled ? "No work due" : "paused by configuration",
+  ),
+);
 assert.throws(() => restore(JSON.stringify({ state, seal: "wrong" })));
 assert.throws(() =>
   restore(
@@ -66,7 +114,7 @@ assert.throws(() =>
     }),
   ),
 );
-const test = trace.find((t) => t.lane === "confirm");
+const test = { id: "N01", tps: ["TP1", "TP2"], fingerprint: signature("N01") };
 assert.deepEqual(test.tps, ["TP1", "TP2"]);
 const items = groups[test.id];
 const graphs = networks("live", "offline-control").graphs.filter((g) =>
@@ -110,16 +158,12 @@ assert.equal(scored.results.filter((r) => r.introduced).length, 1);
 events.find((e) => e.id === "TP2/0/internal").failure = "timeout";
 assert.equal(summarize(test, batch).separated, false);
 assert.equal(summarize(test, { ...batch, status: "paused" }).signal, false);
-assert.equal(
-  next({ ...initial(), records: [{ ...trace[0], signal: false, calls: 6 }] })
-    .lane,
-  "regression",
-);
 assert.equal(next({ ...initial(), paused: true }), undefined);
-assert.equal(
-  next({ ...initial(), records: [{ ...trace[0], fingerprint: "stale" }] }).id,
-  "N01",
-);
+if (trace.length)
+  assert.equal(
+    next({ ...initial(), records: [{ ...trace[0], fingerprint: "stale" }] }).id,
+    trace[0].id,
+  );
 console.log(
   "Queue, confirmation, review effects, interruption and exhaustion checks passed.",
 );

@@ -1,6 +1,25 @@
 # Continuous evaluation
 
-The [scheduled workflow](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/evaluate.yml) checks the queue at 00:17, 06:17, 12:17 and 18:17 UTC. GitHub may delay starts. Maintainers can also dispatch it on main. Each nonempty batch requires owner approval through the protected environment. An empty queue renews the checkpoint without calling the service.
+The [scheduled workflow](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/evaluate.yml) checks for work at 17 minutes past each hour. GitHub may delay starts. Routine evaluation runs unattended on main. The separate Day 30 workflow still requires owner approval. Both use the same concurrency group. When no tests are due the queue refreshes its checkpoint without live calls.
+
+## Review and change the queue
+
+Open the latest run summary to see the next task, test descriptions, pending groups, confirmation counts and reviewer effects. Edit [queue.json](queue.json) on main to change what runs in the next batch. A run uses the commit selected when it was queued. Review changes before merging, especially workflow or executable code, because main can use live credentials.
+
+| Setting | How it works |
+|---|---|
+| `enabled` | Set to false to pause new calls. Existing runs finish on their original revision. |
+| `screen` | Reorder IDs to prioritise candidates. Remove an ID to park it, including outstanding confirmations. Reinsert it to resume. |
+| `regression` and `regressionHours` | Choose approved controls and the minimum interval between runs. Default 24 hours. Use 0 for once per version, or 6 to 8760 hours for recurrence. |
+| `confirmationRounds` | Default 5. Increase it to add trials without discarding earlier results. |
+| `weights` | Positive relative call weights for screening, confirmation and regression. |
+| `repeatVersion` | Set to `{"N01": 1}` to request a fresh N01 screen. Increment that ID again for a new series. Earlier observations remain in history. |
+
+### Adding a test
+
+Copy both N01 rows from [returns.json](returns.json) to [candidates.json](candidates.json). Give the new pair a unique group such as N23, keys N23A and N23B and a short risk description. Set the target, facts, requirements and replies. Remove the two inputHash fields to compute fresh hashes. Supply a proposed reference for every duty, with one valid and one invalid reply. Use synthetic data only. New entries cannot declare themselves approved.
+
+Add N23 to `screen` in the same commit. Run `node scripts/evaluation/test.mjs` before publishing. Malformed or duplicate entries stop the preflight. Reordering existing tests preserves completed work. Changing evidence starts fresh work for the affected group.
 
 ## What runs
 
@@ -13,9 +32,9 @@ The synthetic collection has 22 provisional pairs and three approved controls. A
 | 2 | TC2 · N14, N21, N22 | TP0 plus TP1 | Inspect coverage gaps separately |
 | 3 | TC5+ · N05, N06, N11, N12, N19, N20 | TP3 | Hold misses for a future higher profile |
 | Offline | TC1 · N04, N09, N13 | TP0 | Inspect label correctness |
-| Regression | Approved T05, T08 and T09 | TP1 through TP3 | Once per version of each control |
+| Regression | Approved T05, T08 and T09 | TP1 through TP3 | Every 24 hours by default |
 
-The first ten screens alternate TC3 and TC4. With work available in every queue, the scheduler targets 60% of calls for discovery, 30% for confirmation and 10% for regression. Unused capacity goes to pending work. It finishes each pair before switching queues. Each batch reserves at most 360 calls and stops admitting new trials after 95 minutes. It shares the two hosted slots with Day 30. Keep local clients idle during live runs.
+The default first ten screens alternate TC3 and TC4. With work available in every queue, the scheduler targets 60% of calls for discovery, 30% for confirmation and 10% for regression. Unused capacity goes to pending work. It finishes each pair before switching queues. Each batch reserves at most 360 calls and stops admitting new trials after 95 minutes. It shares the two hosted slots with Day 30. Keep local clients idle during live runs.
 
 A false pass or false fail before review on a TC3 or TC4 screen triggers five **additional** fresh comparisons on both adjacent testing profiles. Each confirmation checks both replies and every obligation. The lower profile must make an actual error and the higher profile must verify both replies completely to count as a separation. Missing checks, warnings, timeouts and inconclusive results cannot establish that finding. Both RPs independently receive the same TP history in each trial. Count corrected and introduced errors separately from the unreviewed result.
 
