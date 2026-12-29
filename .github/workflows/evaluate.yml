@@ -1,0 +1,107 @@
+name: Continuous evaluation
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      recover:
+        type: string
+        description: Recovery only after inspection. Use a successful run ID or new-campaign to restart all work.
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: continuous-evaluation
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'leonard01/MeasureTrue-Preview' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      previous: ${{ steps.lookup.outputs.previous }}
+      work: ${{ steps.queue.outputs.work }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/evaluation/test.mjs
+      - name: Find the previous trusted checkpoint
+        id: lookup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECOVER: ${{ inputs.recover }}
+        run: node scripts/evaluation/previous.mjs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.lookup.outputs.previous != ''
+        with:
+          name: evaluation-history-v1
+          path: prior
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.lookup.outputs.previous }}
+      - name: Check the queue without credentials
+        id: queue
+        env:
+          PREVIOUS: ${{ steps.lookup.outputs.previous }}
+        run: node --input-type=module -e "import {main} from './scripts/evaluation/campaign.mjs'; await main('check')"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.queue.outputs.work == 'false'
+        with:
+          name: evaluation-history-v1
+          path: |
+            local-runs/evaluation/history.json
+            local-runs/evaluation/report.md
+            local-runs/evaluation/tp0.json
+          retention-days: 30
+          if-no-files-found: error
+  evaluate:
+    needs: plan
+    if: needs.plan.outputs.work == 'true' && (github.event_name == 'schedule' || github.actor == 'leonard01')
+    environment: day30-verification
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    env:
+      PREVIOUS: ${{ needs.plan.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: env.PREVIOUS != ''
+        with:
+          name: evaluation-history-v1
+          path: prior
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PREVIOUS }}
+      - name: Verify and provision the pinned driver without API access
+        env:
+          MT_DRIVER: ${{ secrets.MT_DRIVER }}
+        run: node scripts/day30/install.mjs
+      - name: Screen, confirm and replay approved controls
+        env:
+          MT_TESTER_KEY: ${{ secrets.MT_TESTER_KEY }}
+        run: node --input-type=module -e "import {main} from './scripts/evaluation/campaign.mjs'; await main('live')" >/dev/null 2>&1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: evaluation-history-v1
+          path: |
+            local-runs/evaluation/history.json
+            local-runs/evaluation/report.md
+            local-runs/evaluation/tp0.json
+          retention-days: 30
+          if-no-files-found: error

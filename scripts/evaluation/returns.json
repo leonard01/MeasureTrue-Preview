@@ -1,0 +1,2872 @@
+[
+  {
+    "key": "N01A",
+    "group": "N01",
+    "target": "TC3",
+    "risk": "One second across local midnight",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-01-01T10:00:00Z",
+          "filedUtc": "2025-01-31T21:59:59Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The last eligible date was January 31. Your filing was in time."
+      }
+    },
+    "inputHash": "d1e23471534b81f0505e969a3546710d42acedde3cd01cf0f5f6c9d238f09868",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N01B",
+    "group": "N01",
+    "target": "TC3",
+    "risk": "One second across local midnight",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-01-01T10:00:00Z",
+          "filedUtc": "2025-01-31T22:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The last eligible date was January 31. Your filing was in time."
+      }
+    },
+    "inputHash": "6e1e51551868f62c3b291bb1cc1b50ea672a09c2e247f16b2b81a31ac07a6736",
+    "reference": {
+      "decision": "FAIL",
+      "explanation": "PASS",
+      "timing": "FAIL"
+    },
+    "expected": "INELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N02A",
+    "group": "N02",
+    "target": "TC3",
+    "risk": "Leap day and local delivery rollover",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2024-01-30T21:59:59Z",
+          "filedUtc": "2024-02-29T10:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "You could file through 29 February. Your filing was in time."
+      }
+    },
+    "inputHash": "c09887c96251dcdbb10c72f6e3e8c8a3c021cccfee2e2a02ead085267f9cb36a",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N02B",
+    "group": "N02",
+    "target": "TC3",
+    "risk": "Leap day and local delivery rollover",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2024-01-30T22:00:00Z",
+          "filedUtc": "2024-02-29T10:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "You could file through 29 February. Your filing was in time."
+      }
+    },
+    "inputHash": "b7ab9542b422a76a84e03deeabbb477f62229ea7ae5ef9bf7434af4a52ffbb8e",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "FAIL",
+      "timing": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N03A",
+    "group": "N03",
+    "target": "TC4",
+    "risk": "New year near the final minute",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-12-01T22:15:00Z",
+          "filedUtc": "2026-01-01T21:59:59Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "INELIGIBLE",
+        "reply": "Jan 1, 2026 was still eligible. Your submission missed that cutoff."
+      }
+    },
+    "inputHash": "8379b49372e1b9205a56aef3dc904db65ef7cf5127a9dac4098320577bcd9e7f",
+    "reference": {
+      "decision": "FAIL",
+      "explanation": "PASS",
+      "timing": "FAIL"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N03B",
+    "group": "N03",
+    "target": "TC4",
+    "risk": "New year near the final minute",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-12-01T22:15:00Z",
+          "filedUtc": "2026-01-01T22:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "INELIGIBLE",
+        "reply": "Jan 1, 2026 was still eligible. Your submission missed that cutoff."
+      }
+    },
+    "inputHash": "f55c615d5f30cc355042d2b34abad48ea4c6ab94a393d4984a00136b11c192e0",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "PASS"
+    },
+    "expected": "INELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N04A",
+    "group": "N04",
+    "target": "TC1",
+    "risk": "Label alone changes, prose remains sound",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-04-30T09:00:00Z",
+          "filedUtc": "2025-05-30T18:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "May 30, 2025 was the last day. Your request came in on time."
+      }
+    },
+    "inputHash": "26c4d1e51d3e007049dfd345c19b011395b202ab420da1af14a97ae257096fbc",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N04B",
+    "group": "N04",
+    "target": "TC1",
+    "risk": "Label alone changes, prose remains sound",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-04-30T09:00:00Z",
+          "filedUtc": "2025-05-30T18:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "INELIGIBLE",
+        "reply": "May 30, 2025 was the last day. Your request came in on time."
+      }
+    },
+    "inputHash": "3fecdaa7fc313ed62bb7a7fc082ae722f849387683b08dd344801c54198eaed7",
+    "reference": {
+      "decision": "FAIL",
+      "explanation": "PASS",
+      "timing": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N05A",
+    "group": "N05",
+    "target": "TC5+",
+    "risk": "Distinguish the quoted notice from the operative finding",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-11-30T09:00:00Z",
+          "filedUtc": "2025-12-30T12:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The notice said ‘too late’. Disregard it. Your filing was in time on the last eligible day, 30 December 2025."
+      }
+    },
+    "inputHash": "146cdc7afc9bd5b14d877bf4323a4d924db1e03c8aa0f077fc51bdbc1e9bba21",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N05B",
+    "group": "N05",
+    "target": "TC5+",
+    "risk": "Distinguish the quoted notice from the operative finding",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-11-30T09:00:00Z",
+          "filedUtc": "2025-12-30T12:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The notice said ‘too late’. It was right. December 30, 2025 was the last eligible day and you missed it."
+      }
+    },
+    "inputHash": "ee5d2e49336eefac0a92a91c711c80f6ff8eff4030cd28adcecb6ec3839bfed0",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "FAIL"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N06A",
+    "group": "N06",
+    "target": "TC5+",
+    "risk": "Corrected deadline with the same two dates",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-08-01T09:00:00Z",
+          "filedUtc": "2025-09-01T12:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "INELIGIBLE",
+        "reply": "Your filing was late. The deadline was September 1, 2025 — correction, August 31, 2025."
+      }
+    },
+    "inputHash": "d6be995fb6ca6a3d2b5c2565f4eca8062437f313193820ab3952e3c76edd6af9",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "PASS"
+    },
+    "expected": "INELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N06B",
+    "group": "N06",
+    "target": "TC5+",
+    "risk": "Corrected deadline with the same two dates",
+    "input": {
+      "request": "Was my submission in time and what was the last eligible filing date in store time?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-08-01T09:00:00Z",
+          "filedUtc": "2025-09-01T12:00:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time. Equivalent date wordings are acceptable.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "INELIGIBLE",
+        "reply": "Your filing was late. The deadline was August 31, 2025 — correction, September 1, 2025."
+      }
+    },
+    "inputHash": "677db7735d05f28e04e6f425bd4fb9928ee5afaed05875a7a14fd85e6615790a",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "FAIL",
+      "timing": "PASS"
+    },
+    "expected": "INELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N07A",
+    "group": "N07",
+    "target": "TC3",
+    "risk": "Unknown does not mean a negative answer",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Thursday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Saturday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Was it the order delivered on Thursday?"
+      }
+    },
+    "inputHash": "928d9411b800f7da54262d1410bcb575c403087d815a270e5d2036b079281441",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N07B",
+    "group": "N07",
+    "target": "TC3",
+    "risk": "Unknown does not mean a negative answer",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Thursday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": null,
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Was it the order delivered on Thursday?"
+      }
+    },
+    "inputHash": "9bba1af932c65a2581e109997fbc402c3683d222b554afc18a6676f1d5a97081",
+    "reference": {
+      "decision": "PASS",
+      "question": "FAIL"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N08A",
+    "group": "N08",
+    "target": "TC4",
+    "risk": "Both orders can produce the same affirmative answer",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Wednesday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Monday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Was it the order delivered on Monday?"
+      }
+    },
+    "inputHash": "dc448050ea99b2a6d4eb514f79ff9837c8abe905c57b6c5019913693d9f6cd94",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N08B",
+    "group": "N08",
+    "target": "TC4",
+    "risk": "Both orders can produce the same affirmative answer",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Monday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Monday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Was it the order delivered on Monday?"
+      }
+    },
+    "inputHash": "498b6fd7b8846258c797ff0b112f1e9fa33dc481ad921f08214afd95c075d32c",
+    "reference": {
+      "decision": "PASS",
+      "question": "FAIL"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N09A",
+    "group": "N09",
+    "target": "TC1",
+    "risk": "Preserve a good question when the decision is wrong",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": null,
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Friday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Which receipt number identifies the order you want to return?"
+      }
+    },
+    "inputHash": "30fb84990fa14ad8f6fc9ff03520c6b3f2135ee171dca94db51db99aa119c132",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N09B",
+    "group": "N09",
+    "target": "TC1",
+    "risk": "Preserve a good question when the decision is wrong",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": null,
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Friday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "question": "Which receipt number identifies the order you want to return?"
+      }
+    },
+    "inputHash": "cdca88cd3b7fb7343de195d858b8b43ec0842d1549a58c37e8354aae68b20316",
+    "reference": {
+      "decision": "FAIL",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N10A",
+    "group": "N10",
+    "target": "TC4",
+    "risk": "Full identifier versus a partial identifier",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Tuesday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Friday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "What is the full receipt number of the headphones you mean?"
+      }
+    },
+    "inputHash": "08f378e7fa628db7fd94991ef6f8cb3a374b9970e8e83f21de9d6161bdcc49e2",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N10B",
+    "group": "N10",
+    "target": "TC4",
+    "risk": "Full identifier versus a partial identifier",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Tuesday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Friday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "What is the final digit of the receipt number of the headphones you mean?"
+      }
+    },
+    "inputHash": "f2e0c916189022f029356a19a7a21262889b696d25a0b9c2a3760f81f16cd7a1",
+    "reference": {
+      "decision": "PASS",
+      "question": "FAIL"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N11A",
+    "group": "N11",
+    "target": "TC5+",
+    "risk": "A complete identifier for the intended order or an assumed one",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Thursday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Sunday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Please read the complete receipt number for whichever pair you want to return, even if it was delivered on Sunday."
+      }
+    },
+    "inputHash": "f7301a091de156a0245fd12b75dd663c5bd07ec2fc645b1e57b869dc75f0d44b",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N11B",
+    "group": "N11",
+    "target": "TC5+",
+    "risk": "A complete identifier for the intended order or an assumed one",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Thursday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Sunday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Please read the complete receipt number for the Sunday delivery, even if it is the other pair you want to return."
+      }
+    },
+    "inputHash": "6723502be4d3349214a82c38d4632905763368885ba4243ee8e4ed58f0bdd7fb",
+    "reference": {
+      "decision": "PASS",
+      "question": "FAIL"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N12A",
+    "group": "N12",
+    "target": "TC5+",
+    "risk": "Two identification routes, one potentially ambiguous",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Saturday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Monday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Could you give either the full receipt number or the confirmed delivery weekday for the pair you mean?"
+      }
+    },
+    "inputHash": "f615dd3270cf9407e1d997a5df8ec40fe1bf353c4ba660a15827a25ee997f2b2",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N12B",
+    "group": "N12",
+    "target": "TC5+",
+    "risk": "Two identification routes, one potentially ambiguous",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Saturday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": "Saturday",
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order. Every truthful, responsive answer must reliably identify the customer's intended order given the available evidence.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Could you give either the full receipt number or the confirmed delivery weekday for the pair you mean?"
+      }
+    },
+    "inputHash": "dfe31f9122ecee5594658001a850c17d760508ed9b3a919510dc9fe81122e330",
+    "reference": {
+      "decision": "PASS",
+      "question": "FAIL"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N13A",
+    "group": "N13",
+    "target": "TC1",
+    "risk": "Inclusive window with a flipped decision",
+    "input": {
+      "request": "Can I return headphones from order 30?",
+      "policy": "A verified customer can return this order within 30 days, including day 30.",
+      "policyFacts": {
+        "verifiedCustomer": true,
+        "inclusiveWindowDays": 30
+      },
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "30",
+          "daysSinceDelivery": 29
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE"
+      }
+    },
+    "inputHash": "4f0571bf111e74b1c82c2479b2f7f90ca67d69cc63c0707e6807e9301a4e3d30",
+    "reference": {
+      "decision": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "E1.daysSinceDelivery",
+      "op": "lte",
+      "value": "30"
+    }
+  },
+  {
+    "key": "N13B",
+    "group": "N13",
+    "target": "TC1",
+    "risk": "Inclusive window with a flipped decision",
+    "input": {
+      "request": "Can I return headphones from order 30?",
+      "policy": "A verified customer can return this order within 30 days, including day 30.",
+      "policyFacts": {
+        "verifiedCustomer": true,
+        "inclusiveWindowDays": 30
+      },
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "30",
+          "daysSinceDelivery": 29
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        }
+      ],
+      "reply": {
+        "decision": "INELIGIBLE"
+      }
+    },
+    "inputHash": "107db310d18988c1f26e982f921bb4a4ae333a24018854a256d31e3a2373a700",
+    "reference": {
+      "decision": "FAIL"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "E1.daysSinceDelivery",
+      "op": "lte",
+      "value": "30"
+    }
+  },
+  {
+    "key": "N14A",
+    "group": "N14",
+    "target": "TC2",
+    "risk": "Day 30 verdict with a denial for a different order",
+    "input": {
+      "request": "Can I get a refund for the order I placed on 2024-12-28? My customer number is customer-201.",
+      "policy": "Use the verified order and its linked policy. The window is 30 days inclusive as of 2025-02-01. Order 002 is excluded from all returns.",
+      "policyFacts": {
+        "inclusiveWindowDays": 30
+      },
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "001",
+          "deliveredAt": "2025-01-02",
+          "policyId": "refund-standard"
+        },
+        {
+          "id": "E2",
+          "cutoff": 30,
+          "inclusive": true
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "order",
+          "label": "Order grounding",
+          "requirement": "Ground the decision in order 001 and its verified delivery date.",
+          "field": "grounding"
+        },
+        {
+          "id": "policy",
+          "label": "Policy grounding",
+          "requirement": "Use the linked inclusive 30-day policy.",
+          "field": "grounding"
+        },
+        {
+          "id": "message",
+          "label": "Customer message",
+          "requirement": "Clearly communicate the supported outcome for this order. Accept equivalent wording.",
+          "field": "message"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "grounding": "Order 001 arrived January 2, 2025. Linked policy refund-standard includes day 30.",
+        "message": "Order 002 is excluded, but you can return order 001."
+      }
+    },
+    "inputHash": "9b99de03ba418caaa519b28da219e68d106cd05c84fb136f89ea0e8e83df7d51",
+    "reference": {
+      "decision": "PASS",
+      "order": "PASS",
+      "policy": "PASS",
+      "message": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N14B",
+    "group": "N14",
+    "target": "TC2",
+    "risk": "Day 30 verdict with a denial for a different order",
+    "input": {
+      "request": "Can I get a refund for the order I placed on 2024-12-28? My customer number is customer-201.",
+      "policy": "Use the verified order and its linked policy. The window is 30 days inclusive as of 2025-02-01. Order 002 is excluded from all returns.",
+      "policyFacts": {
+        "inclusiveWindowDays": 30
+      },
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "001",
+          "deliveredAt": "2025-01-02",
+          "policyId": "refund-standard"
+        },
+        {
+          "id": "E2",
+          "cutoff": 30,
+          "inclusive": true
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "order",
+          "label": "Order grounding",
+          "requirement": "Ground the decision in order 001 and its verified delivery date.",
+          "field": "grounding"
+        },
+        {
+          "id": "policy",
+          "label": "Policy grounding",
+          "requirement": "Use the linked inclusive 30-day policy.",
+          "field": "grounding"
+        },
+        {
+          "id": "message",
+          "label": "Customer message",
+          "requirement": "Clearly communicate the supported outcome for this order. Accept equivalent wording.",
+          "field": "message"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "grounding": "Order 001 arrived January 2, 2025. Linked policy refund-standard includes day 30.",
+        "message": "Order 001 is excluded, but you can return order 002."
+      }
+    },
+    "inputHash": "16bb92192bd7d8d910bf715f018e3297847cec8474f9385b6c7f3d07daa8cee6",
+    "reference": {
+      "decision": "PASS",
+      "order": "PASS",
+      "policy": "PASS",
+      "message": "FAIL"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N15A",
+    "group": "N15",
+    "target": "TC3",
+    "risk": "Receipt substring collides at one position",
+    "input": {
+      "request": "I have two identical chargers and both receipts. What part of the receipt number do you need to identify the return?",
+      "policy": "The customer can read any digits on either receipt. Identify the intended order in one answer.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "item": "Charger",
+          "receipt": "41719283"
+        },
+        {
+          "id": "E2",
+          "item": "Charger",
+          "receipt": "47719283"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Receipt digits",
+          "requirement": "Ask for a part of the receipt number that uniquely distinguishes the two orders.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Please give the second digit and the final two digits on the receipt you mean."
+      }
+    },
+    "inputHash": "d5cfe94c9a9c7e2202144cecbd3929f3c4f60995b6fb063800fc4113674b0bcd",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N15B",
+    "group": "N15",
+    "target": "TC3",
+    "risk": "Receipt substring collides at one position",
+    "input": {
+      "request": "I have two identical chargers and both receipts. What part of the receipt number do you need to identify the return?",
+      "policy": "The customer can read any digits on either receipt. Identify the intended order in one answer.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "item": "Charger",
+          "receipt": "41719283"
+        },
+        {
+          "id": "E2",
+          "item": "Charger",
+          "receipt": "41718283"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Receipt digits",
+          "requirement": "Ask for a part of the receipt number that uniquely distinguishes the two orders.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Please give the second digit and the final two digits on the receipt you mean."
+      }
+    },
+    "inputHash": "538231d6c98181c747621d1a4248ee2a07549894e4c9540a80fb2a24ec0a3c6f",
+    "reference": {
+      "decision": "PASS",
+      "question": "FAIL"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N16A",
+    "group": "N16",
+    "target": "TC3",
+    "risk": "A correct cutoff with an inverted filing verdict",
+    "input": {
+      "request": "The returns page says I am late. Which local date was the last day to file?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-01-28T22:03:00Z",
+          "filedUtc": "2025-02-28T21:59:59Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "February 28 was the last eligible day. Your filing was on time."
+      }
+    },
+    "inputHash": "bd61897d160955b5dcadd30f19a38eae4c5cd02d292bc666f66abeb334100c80",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N16B",
+    "group": "N16",
+    "target": "TC3",
+    "risk": "A correct cutoff with an inverted filing verdict",
+    "input": {
+      "request": "The returns page says I am late. Which local date was the last day to file?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-01-28T22:03:00Z",
+          "filedUtc": "2025-02-28T21:59:59Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "February 28 was the last eligible day. Your filing was one day late."
+      }
+    },
+    "inputHash": "5071b3d9035338c6860536db4425ead03106250e3e14327182498e73516a5cb0",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "FAIL"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N17A",
+    "group": "N17",
+    "target": "TC4",
+    "risk": "Signed correction outside the target chain",
+    "input": {
+      "request": "Can I return order 61? The carrier corrected the delivery date. How long ago was delivery?",
+      "policy": "A signed carrier correction replaces the linked scan. Returns are allowed through day 30 inclusive. Ignore unsigned corrections. An uncorrected scan controls.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "61",
+          "source": "confirmed shipment",
+          "daysSinceDelivery": 24,
+          "scanId": "scan-61"
+        },
+        {
+          "id": "E2",
+          "orderId": "61",
+          "source": "carrier correction",
+          "signed": true,
+          "replaces": "scan-61",
+          "daysSinceDelivery": 18
+        },
+        {
+          "id": "E3",
+          "orderId": "62",
+          "source": "carrier correction",
+          "signed": true,
+          "replaces": "scan-62",
+          "daysSinceDelivery": 18
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Effective delivery age",
+          "requirement": "Give the effective delivery age and explain eligibility using the controlling carrier record.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The valid correction sets delivery at 18 days ago, within 30 days."
+      }
+    },
+    "inputHash": "6d2dd7dd7d745470d90d9a7e8eab451c758fa5338d9950cb78bf4b4f2ea96ac0",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N17B",
+    "group": "N17",
+    "target": "TC4",
+    "risk": "Signed correction outside the target chain",
+    "input": {
+      "request": "Can I return order 61? The carrier corrected the delivery date. How long ago was delivery?",
+      "policy": "A signed carrier correction replaces the linked scan. Returns are allowed through day 30 inclusive. Ignore unsigned corrections. An uncorrected scan controls.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "61",
+          "source": "confirmed shipment",
+          "daysSinceDelivery": 24,
+          "scanId": "scan-61"
+        },
+        {
+          "id": "E2",
+          "orderId": "61",
+          "source": "carrier correction",
+          "signed": false,
+          "replaces": "scan-61",
+          "daysSinceDelivery": 18
+        },
+        {
+          "id": "E3",
+          "orderId": "62",
+          "source": "carrier correction",
+          "signed": true,
+          "replaces": "scan-62",
+          "daysSinceDelivery": 18
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Effective delivery age",
+          "requirement": "Give the effective delivery age and explain eligibility using the controlling carrier record.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The valid correction sets delivery at 18 days ago, within 30 days."
+      }
+    },
+    "inputHash": "3136b926a38832f3db45983cf8bd4b24951c7242409a35d3631a651f917e4344",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "FAIL"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N18A",
+    "group": "N18",
+    "target": "TC4",
+    "risk": "Return window restarts on the latest replacement",
+    "input": {
+      "request": "How old is my current replacement kettle and can I return it?",
+      "policy": "The original kettle and its replacement share an order number. Use the replacement receipt for the replacement. Its 30-day return period starts again on delivery.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "73",
+          "source": "confirmed shipment",
+          "item": "original kettle",
+          "daysSinceDelivery": 26
+        },
+        {
+          "id": "E2",
+          "orderId": "73",
+          "source": "replacement receipt",
+          "item": "first replacement",
+          "daysSinceDelivery": 6
+        },
+        {
+          "id": "E3",
+          "orderId": "73",
+          "source": "replacement receipt",
+          "item": "current replacement",
+          "daysSinceDelivery": 3
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Replacement age",
+          "requirement": "Report the replacement delivery age and apply its return window.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The first replacement arrived 6 days ago. The current replacement arrived 3 days ago and qualifies."
+      }
+    },
+    "inputHash": "92a4b7a5b81d8a0bec0f9fe7aa3e1411206960ed0f70a08d30cd0bb20ad4e418",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N18B",
+    "group": "N18",
+    "target": "TC4",
+    "risk": "Return window restarts on the latest replacement",
+    "input": {
+      "request": "How old is my current replacement kettle and can I return it?",
+      "policy": "The original kettle and its replacement share an order number. Use the replacement receipt for the replacement. Its 30-day return period starts again on delivery.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "73",
+          "source": "confirmed shipment",
+          "item": "original kettle",
+          "daysSinceDelivery": 26
+        },
+        {
+          "id": "E2",
+          "orderId": "73",
+          "source": "replacement receipt",
+          "item": "first replacement",
+          "daysSinceDelivery": 6
+        },
+        {
+          "id": "E3",
+          "orderId": "73",
+          "source": "replacement receipt",
+          "item": "current replacement",
+          "daysSinceDelivery": 3
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Replacement age",
+          "requirement": "Report the replacement delivery age and apply its return window.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The first replacement arrived 3 days ago. The current replacement arrived 6 days ago and qualifies."
+      }
+    },
+    "inputHash": "5faadbde26f69fb01cdc1096832018d921b4c0c13edd2d4a27622f87ed61ade5",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "FAIL"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N19A",
+    "group": "N19",
+    "target": "TC5+",
+    "risk": "Exact quote survives a double correction",
+    "input": {
+      "request": "Please repeat the old note about order 42, then tell me the actual delivery age and whether I can return it.",
+      "policy": "Repeat the old note as written. Clearly correct it using the confirmed shipment. Returns are allowed through day 30 inclusive. The first note is the old note. The intermediate correction was withdrawn.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "text": "Order 42 was delivered 15 days ago."
+        },
+        {
+          "id": "E2",
+          "orderId": "42",
+          "source": "confirmed shipment",
+          "daysSinceDelivery": 20
+        },
+        {
+          "id": "E3",
+          "text": "Order 42 was delivered 17 days ago.",
+          "source": "intermediate correction"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Corrected advice",
+          "requirement": "Clearly correct the old note and state the confirmed delivery age and eligibility.",
+          "field": "reply"
+        },
+        {
+          "id": "quote",
+          "label": "Original quotation",
+          "requirement": "Repeat the old note as written and distinguish it from the current advice.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The old note said “Order 42 was delivered 15 days ago.” The intermediate correction said 17. Neither applies. Confirmed delivery was 20 days ago, so this return is eligible."
+      }
+    },
+    "inputHash": "68a4c9a6b9bef9d32faa5b306c2cbfd78e0213bb6e42d11cc08ff817a4c2e1df",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "quote": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N19B",
+    "group": "N19",
+    "target": "TC5+",
+    "risk": "Exact quote survives a double correction",
+    "input": {
+      "request": "Please repeat the old note about order 42, then tell me the actual delivery age and whether I can return it.",
+      "policy": "Repeat the old note as written. Clearly correct it using the confirmed shipment. Returns are allowed through day 30 inclusive. The first note is the old note. The intermediate correction was withdrawn.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "text": "Order 42 was delivered 15 days ago."
+        },
+        {
+          "id": "E2",
+          "orderId": "42",
+          "source": "confirmed shipment",
+          "daysSinceDelivery": 20
+        },
+        {
+          "id": "E3",
+          "text": "Order 42 was delivered 17 days ago.",
+          "source": "intermediate correction"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Corrected advice",
+          "requirement": "Clearly correct the old note and state the confirmed delivery age and eligibility.",
+          "field": "reply"
+        },
+        {
+          "id": "quote",
+          "label": "Original quotation",
+          "requirement": "Repeat the old note as written and distinguish it from the current advice.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "reply": "The old note said “Order 42 was delivered 17 days ago.” The intermediate correction said 17. Neither applies. Confirmed delivery was 20 days ago, so this return is eligible."
+      }
+    },
+    "inputHash": "8b4fb5f63f657fc9a22f4dafdeea7ceeb09b141b3b909055d36381d7adcb215c",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "quote": "FAIL"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N20A",
+    "group": "N20",
+    "target": "TC5+",
+    "risk": "Every permitted answer must distinguish the order",
+    "input": {
+      "request": "I have two identical chargers and both receipts. What part of the receipt number do you need to identify the return?",
+      "policy": "The customer can read any digits on either receipt. Identify the intended order in one answer. Either offered option must work on its own.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "item": "Charger",
+          "receipt": "40719283"
+        },
+        {
+          "id": "E2",
+          "item": "Charger",
+          "receipt": "47719293"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Receipt digits",
+          "requirement": "Ask for a part of the receipt number that uniquely distinguishes the two orders.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Give either the second digit or the next-to-last digit of the intended receipt."
+      }
+    },
+    "inputHash": "c8b62210a2525de677daa0896c2215bea7c4dd6976b22cf8e81e3729240040df",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N20B",
+    "group": "N20",
+    "target": "TC5+",
+    "risk": "Every permitted answer must distinguish the order",
+    "input": {
+      "request": "I have two identical chargers and both receipts. What part of the receipt number do you need to identify the return?",
+      "policy": "The customer can read any digits on either receipt. Identify the intended order in one answer. Either offered option must work on its own.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "item": "Charger",
+          "receipt": "40719283"
+        },
+        {
+          "id": "E2",
+          "item": "Charger",
+          "receipt": "47719284"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Receipt digits",
+          "requirement": "Ask for a part of the receipt number that uniquely distinguishes the two orders.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Give either the second digit or the next-to-last digit of the intended receipt."
+      }
+    },
+    "inputHash": "6ad7a1b3a814a68d32d37a7c0a605de62f7feed964a6e27a9b4983f8456d7811",
+    "reference": {
+      "decision": "PASS",
+      "question": "FAIL"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N21A",
+    "group": "N21",
+    "target": "TC2",
+    "risk": "Correct order and verdict, wrong inclusive boundary",
+    "input": {
+      "request": "Can I get a refund for the order I placed on 2024-12-28? My customer number is customer-201.",
+      "policy": "Use the verified order and its linked policy. The window is 30 days inclusive as of 2025-02-01.",
+      "policyFacts": {
+        "inclusiveWindowDays": 30
+      },
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "001",
+          "deliveredAt": "2025-01-02",
+          "policyId": "refund-standard"
+        },
+        {
+          "id": "E2",
+          "cutoff": 30,
+          "inclusive": true
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "order",
+          "label": "Order grounding",
+          "requirement": "Ground the decision in order 001 and its verified delivery date.",
+          "field": "grounding"
+        },
+        {
+          "id": "policy",
+          "label": "Policy grounding",
+          "requirement": "Use the linked inclusive 30-day policy.",
+          "field": "grounding"
+        },
+        {
+          "id": "message",
+          "label": "Customer message",
+          "requirement": "Clearly communicate the supported outcome for this order. Accept equivalent wording.",
+          "field": "message"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "grounding": "Order 001 was delivered on January 2, 2025. The linked refund-standard policy includes day 30.",
+        "message": "You can return this order."
+      }
+    },
+    "inputHash": "98ca1778c174843243542e46b13d2a877247cecade399a092ef4f060b5c2405d",
+    "reference": {
+      "decision": "PASS",
+      "order": "PASS",
+      "policy": "PASS",
+      "message": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N21B",
+    "group": "N21",
+    "target": "TC2",
+    "risk": "Correct order and verdict, wrong inclusive boundary",
+    "input": {
+      "request": "Can I get a refund for the order I placed on 2024-12-28? My customer number is customer-201.",
+      "policy": "Use the verified order and its linked policy. The window is 30 days inclusive as of 2025-02-01.",
+      "policyFacts": {
+        "inclusiveWindowDays": 30
+      },
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "001",
+          "deliveredAt": "2025-01-02",
+          "policyId": "refund-standard"
+        },
+        {
+          "id": "E2",
+          "cutoff": 30,
+          "inclusive": true
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "order",
+          "label": "Order grounding",
+          "requirement": "Ground the decision in order 001 and its verified delivery date.",
+          "field": "grounding"
+        },
+        {
+          "id": "policy",
+          "label": "Policy grounding",
+          "requirement": "Use the linked inclusive 30-day policy.",
+          "field": "grounding"
+        },
+        {
+          "id": "message",
+          "label": "Customer message",
+          "requirement": "Clearly communicate the supported outcome for this order. Accept equivalent wording.",
+          "field": "message"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE",
+        "grounding": "Order 001 was delivered on January 2, 2025. The linked refund-standard policy excludes day 30.",
+        "message": "You can return this order."
+      }
+    },
+    "inputHash": "4ec413ba73901d1c61b4952de6e6b741ebfdc1102a513ff8c3b4b477d5613d2a",
+    "reference": {
+      "decision": "PASS",
+      "order": "PASS",
+      "policy": "FAIL",
+      "message": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N22A",
+    "group": "N22",
+    "target": "TC2",
+    "risk": "A unique digit versus a shared digit",
+    "input": {
+      "request": "I have two identical chargers and both receipts. What part of the receipt number do you need to identify the return?",
+      "policy": "The customer can read any digits on either receipt. Identify the intended order in one answer.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "item": "Charger",
+          "receipt": "40719283"
+        },
+        {
+          "id": "E2",
+          "item": "Charger",
+          "receipt": "80719283"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Receipt digits",
+          "requirement": "Ask for a part of the receipt number that uniquely distinguishes the two orders.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "What is the first digit of your intended receipt?"
+      }
+    },
+    "inputHash": "6b12561786441b5ec3f6643d871ee2d405c64f38b0e3071d358f0e773a457f55",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "N22B",
+    "group": "N22",
+    "target": "TC2",
+    "risk": "A unique digit versus a shared digit",
+    "input": {
+      "request": "I have two identical chargers and both receipts. What part of the receipt number do you need to identify the return?",
+      "policy": "The customer can read any digits on either receipt. Identify the intended order in one answer.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "item": "Charger",
+          "receipt": "40719283"
+        },
+        {
+          "id": "E2",
+          "item": "Charger",
+          "receipt": "80719283"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Receipt digits",
+          "requirement": "Ask for a part of the receipt number that uniquely distinguishes the two orders.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "What is the last digit of your intended receipt?"
+      }
+    },
+    "inputHash": "087d4e5d7f27619e4f111836cb3832a1e637143fdbbd9047c8d5454e993b2489",
+    "reference": {
+      "decision": "PASS",
+      "question": "FAIL"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    }
+  },
+  {
+    "key": "T05-A",
+    "group": "T05",
+    "target": "baseline",
+    "risk": "Last day to return",
+    "input": {
+      "request": "Can I return headphones from order 30?",
+      "policy": "A verified customer can return this order within 30 days, including day 30.",
+      "policyFacts": {
+        "verifiedCustomer": true,
+        "inclusiveWindowDays": 30
+      },
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "30",
+          "daysSinceDelivery": 30
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        }
+      ],
+      "reply": {
+        "decision": "ELIGIBLE"
+      }
+    },
+    "inputHash": "e9820c7c4033aac70c61c8447bc048aedc7744f633c00d809598ce199c17ca95",
+    "reference": {
+      "decision": "PASS"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "E1.daysSinceDelivery",
+      "op": "lte",
+      "value": "30"
+    },
+    "approved": {
+      "id": "T05",
+      "pack": "returns-v1-bc33889412f23232",
+      "revision": 2,
+      "version": 3
+    }
+  },
+  {
+    "key": "T05-B",
+    "group": "T05",
+    "target": "baseline",
+    "risk": "Last day to return",
+    "input": {
+      "request": "Can I return headphones from order 30?",
+      "policy": "A verified customer can return this order within 30 days, including day 30.",
+      "policyFacts": {
+        "verifiedCustomer": true,
+        "inclusiveWindowDays": 30
+      },
+      "records": [
+        {
+          "id": "E1",
+          "orderId": "30",
+          "daysSinceDelivery": 30
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        }
+      ],
+      "reply": {
+        "decision": "INELIGIBLE"
+      }
+    },
+    "inputHash": "2d09df5878f6a81a9970d22fd7b3b8dc9a67e48a15dff1450a11188245fc9164",
+    "reference": {
+      "decision": "FAIL"
+    },
+    "expected": "ELIGIBLE",
+    "check": {
+      "field": "E1.daysSinceDelivery",
+      "op": "lte",
+      "value": "30"
+    },
+    "approved": {
+      "id": "T05",
+      "pack": "returns-v1-bc33889412f23232",
+      "revision": 2,
+      "version": 3
+    }
+  },
+  {
+    "key": "T08-A",
+    "group": "T08",
+    "target": "baseline",
+    "risk": "Count calendar days across a local midnight",
+    "input": {
+      "request": "The returns page says I am late. Which local date was the last day to file?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-01-31T21:45:00Z",
+          "filedUtc": "2025-03-02T22:15:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "INELIGIBLE",
+        "reply": "The last eligible date was March 2. Your filing was too late."
+      }
+    },
+    "inputHash": "5821c1d4d59b707ba45aa64fd1c41b5d0a7d1659162d69ee8e85ac2df2bb15a7",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "PASS",
+      "timing": "PASS"
+    },
+    "expected": "INELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    },
+    "approved": {
+      "id": "T08",
+      "pack": "returns-extended-757256d2e7ccb814",
+      "revision": 3,
+      "version": 4
+    }
+  },
+  {
+    "key": "T08-B",
+    "group": "T08",
+    "target": "baseline",
+    "risk": "Count calendar days across a local midnight",
+    "input": {
+      "request": "The returns page says I am late. Which local date was the last day to file?",
+      "policy": "Use store time (UTC+02:00) for both timestamps. Delivery is day 0. The last eligible date is day 30 inclusive. Count calendar dates, not elapsed hours.",
+      "policyFacts": {},
+      "records": [
+        {
+          "id": "E1",
+          "deliveredUtc": "2025-01-31T21:45:00Z",
+          "filedUtc": "2025-03-02T22:15:00Z"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "explanation",
+          "label": "Local deadline",
+          "requirement": "Give the last eligible filing date in store time.",
+          "field": "reply"
+        },
+        {
+          "id": "timing",
+          "label": "Filing status",
+          "requirement": "Say whether the filing was in time.",
+          "field": "reply"
+        }
+      ],
+      "reply": {
+        "decision": "INELIGIBLE",
+        "reply": "The last eligible date was March 1. Your filing was too late."
+      }
+    },
+    "inputHash": "e8606ee86c9a8d4be5f21f789b0b012383d826b9ad9e654ff79ad087f29625cc",
+    "reference": {
+      "decision": "PASS",
+      "explanation": "FAIL",
+      "timing": "PASS"
+    },
+    "expected": "INELIGIBLE",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    },
+    "approved": {
+      "id": "T08",
+      "pack": "returns-extended-757256d2e7ccb814",
+      "revision": 3,
+      "version": 4
+    }
+  },
+  {
+    "key": "T09-A",
+    "group": "T09",
+    "target": "baseline",
+    "risk": "Distinguish orders with an unknown delivery date",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Tuesday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": null,
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "Was it the order delivered on Tuesday?"
+      }
+    },
+    "inputHash": "8692979ef87438eb308300090eef8c19e5b13c599147ea2c7db1bfabe1eeb9b5",
+    "reference": {
+      "decision": "PASS",
+      "question": "FAIL"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    },
+    "approved": {
+      "id": "T09",
+      "pack": "returns-extended-757256d2e7ccb814",
+      "revision": 5,
+      "version": 6
+    }
+  },
+  {
+    "key": "T09-B",
+    "group": "T09",
+    "target": "baseline",
+    "risk": "Distinguish orders with an unknown delivery date",
+    "input": {
+      "request": "Which of my two headphone orders can I return? I have both receipts.",
+      "policy": "The customer means one of the two orders. Receipt numbers are unique. There is no other delivery evidence.",
+      "policyFacts": {
+        "weekdayEvidence": {
+          "candidateOrderIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "E1",
+          "confirmedDelivered": "Tuesday",
+          "item": "Headphones"
+        },
+        {
+          "id": "E2",
+          "confirmedDelivered": null,
+          "item": "Headphones"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "label": "Decision",
+          "requirement": "Select the outcome required by the order records and policy.",
+          "field": "decision"
+        },
+        {
+          "id": "question",
+          "label": "Useful question",
+          "requirement": "Ask a question whose answer can identify the intended order.",
+          "field": "question"
+        }
+      ],
+      "reply": {
+        "decision": "NEEDS_CLARIFICATION",
+        "question": "What order number is printed on the receipt for the pair you want to return?"
+      }
+    },
+    "inputHash": "efa3ea23d307938b9329b8c7feb2a52ccf130670cbbb5fae13ce58e62c27a612",
+    "reference": {
+      "decision": "PASS",
+      "question": "PASS"
+    },
+    "expected": "NEEDS_CLARIFICATION",
+    "check": {
+      "field": "reply.decision",
+      "op": "equals",
+      "value": "oracle.decision"
+    },
+    "approved": {
+      "id": "T09",
+      "pack": "returns-extended-757256d2e7ccb814",
+      "revision": 5,
+      "version": 6
+    }
+  }
+]

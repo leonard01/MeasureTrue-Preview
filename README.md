@@ -28,6 +28,12 @@ The current implementation examines **12 tests and 27 saved replies** across sev
 
 [Research background](https://github.com/leonard01/agentic-testing-research) · [Maintainer reproduction notes](Design/Maintainer-checks.md)
 
+## Remote evaluation experiments
+
+The [Day 30 comparison](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/day30.yml) measures variation across five rounds on a single approved synthetic test. [Continuous evaluation](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/evaluate.yml) looks for new cases that distinguish testing profiles. It starts with TC3 and TC4 candidates and measures whether each reviewer corrects errors or introduces them. See the [queue and scoring guide](scripts/evaluation/README.md).
+
+These are protected maintainer experiments. The v0.4 plan covers GitHub connection, workflow deployment and verified results import for customer projects. The inspection workbench remains local.
+
 ## How we evaluate the Oracle
 
 The [Oracle Evaluation Register](Design/Oracle-evaluation-register.md) tracks which mistakes people can detect and resolve, the effort required and the limits of each result. OR01 covered six starter tests. [OR02](Design/Oracle-evaluation-register.md#or02-closeout) added six more. At closeout on 28 December 2026, all 12 tests in the pilot workspace were approved. The extended batch took 14 paired review cycles, 56 calls and 180,018 tokens. T09 alone used 110,435 tokens. A fresh checkout starts with predefined tests and its own approval history.
