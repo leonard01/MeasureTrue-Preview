@@ -7,11 +7,24 @@ on:
         required: true
         type: boolean
         default: false
+      delayed:
+        description: Wait for the overnight start timer before live work
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
+  delay:
+    if: inputs.live && inputs.delayed && github.repository == 'leonard01/MeasureTrue-Preview' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.actor == 'leonard01'
+    environment: overnight-start-delay
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Start timer elapsed"
   preflight:
-    if: github.repository == 'leonard01/MeasureTrue-Preview' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.actor == 'leonard01'
+    needs: delay
+    if: "!cancelled() && ((!inputs.delayed || !inputs.live) || needs.delay.result == 'success') && github.repository == 'leonard01/MeasureTrue-Preview' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.actor == 'leonard01'"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -31,7 +44,7 @@ jobs:
         run: echo "deadline=$(($(date +%s) + 28800))" >> "$GITHUB_OUTPUT"
   round:
     needs: preflight
-    if: inputs.live && github.run_attempt == 1
+    if: "!cancelled() && needs.preflight.result == 'success' && inputs.live && github.run_attempt == 1"
     strategy:
       fail-fast: true
       max-parallel: 1
