@@ -45,3 +45,11 @@ Open the Actions summary or download `evaluation-history-v1`. The artifact conta
 Each run checks the preceding successful main workflow and checkpoint before using it. New or changed inputs receive fresh work. Retention is 30 days per artifact. After an interruption, investigate delivery and preserve partial results. Only after reconciliation, use the manual recovery field with a known successful run ID. This can repeat later work. Enter `new-campaign` only to start the entire queue again after inspecting past attempts. Never combine different model or network versions. Disable the workflow in Actions to pause all scheduling.
 
 Run `node scripts/evaluation/test.mjs` from the preview root with its dependencies installed for the offline queue and scoring checks.
+
+## One-off overnight comparison
+
+[Overnight profile comparison](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/overnight.yml) runs a separate five-round experiment. Its default dispatch exercises the queue offline. The owner can enable live testing on main. Only the existing synthetic queue and pinned profiles are used. The continuous queue checkpoint and the Day 30 approval workflow remain independent.
+
+Each round starts with TC3 and TC4, followed by the approved controls and the remaining candidates. TP0 is recorded offline. The live comparison pairs TP1, TP2 and TP3 with both RP1 and RP2. The two reviewers share a tester history. A complete round with 25 groups uses 550 to 600 calls depending on disagreements. Up to two calls run at once. Each round stops sending requests after 165 minutes or at the shared eight-hour deadline, whichever comes first. In-flight requests can finish. Unknown delivery halts the campaign for inspection.
+
+Download `overnight-comparison` for a cross-round report and individual round records. The report separates provisional and approved references. Check the count of complete group trials against the planned 125. An expired time window can leave some groups untested. Inspect partial artifacts before starting new work. Running this experiment never approves a reference or assigns a TC level.

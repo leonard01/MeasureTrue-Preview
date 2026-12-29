@@ -1,0 +1,98 @@
+name: Overnight profile comparison
+on:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Use both shared slots for up to eight hours after preflight
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.repository == 'leonard01/MeasureTrue-Preview' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.actor == 'leonard01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      deadline: ${{ steps.limit.outputs.deadline }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/evaluation/test.mjs
+      - run: node scripts/evaluation/test-sweep.mjs
+      - id: limit
+        run: echo "deadline=$(($(date +%s) + 28800))" >> "$GITHUB_OUTPUT"
+  round:
+    needs: preflight
+    if: inputs.live && github.run_attempt == 1
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        number: [1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment: continuous-evaluation
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    env:
+      ROUND: ${{ matrix.number }}
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify pinned driver
+        env:
+          MT_DRIVER: ${{ secrets.MT_DRIVER }}
+        run: node scripts/day30/install.mjs
+      - name: Measure all queued synthetic pairs
+        env:
+          MT_TESTER_KEY: ${{ secrets.MT_TESTER_KEY }}
+        run: node --input-type=module -e "import {live} from './scripts/evaluation/sweep.mjs'; await live()" >/dev/null 2>&1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: measurements-${{ matrix.number }}
+          path: local-runs/sweep/round-*.json
+          retention-days: 30
+          if-no-files-found: error
+  report:
+    if: always() && inputs.live && needs.preflight.result == 'success' && github.run_attempt == 1
+    needs: [preflight, round]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: measurements-*
+          merge-multiple: true
+          path: rounds
+      - run: node scripts/evaluation/sweep-report.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: overnight-comparison
+          path: rounds/
+          retention-days: 30
+          if-no-files-found: error
