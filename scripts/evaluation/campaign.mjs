@@ -78,8 +78,7 @@ export function report(state) {
       ].join(" | "),
     );
   }
-  const hold = process.env.CHECKPOINT_ONLY === "true";
-  const task = hold ? undefined : next(state);
+  const task = next(state);
   lines.push(
     "",
     !settings.enabled
@@ -137,7 +136,8 @@ export async function main(mode) {
   const state = process.env.PREVIOUS
     ? restore(readFileSync("prior/history.json", "utf8"), process.env.PREVIOUS)
     : initial();
-  const task = next(state);
+  const hold = process.env.CHECKPOINT_ONLY === "true";
+  const task = hold ? undefined : next(state);
   const summary = (s) =>
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n");
   if (mode === "check") {
