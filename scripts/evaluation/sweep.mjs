@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from "node:timers/promises";
 import assert from "node:assert/strict";
 import { appendFileSync, mkdirSync, writeFileSync, renameSync } from "node:fs";
 import { executeMatrix } from "../day30/engine.mjs";
@@ -37,7 +38,16 @@ export function tasks(round) {
   }));
 }
 
-export async function sweep(round, tester, deadline, save, makeBatch = plan) {
+export async function sweep(
+  round,
+  tester,
+  deadline,
+  save,
+  makeBatch = plan,
+  wait = sleep,
+) {
+  let consecutive = 0,
+    timedOut = 0;
   const records = [];
   for (const task of tasks(round)) {
     if (Date.now() >= deadline) break;
@@ -46,19 +56,45 @@ export async function sweep(round, tester, deadline, save, makeBatch = plan) {
     assert.equal(batch.plan.graphs.length, 6);
     const record = (b) => {
       const { signal, separated, higherClean, ...r } = summarize(task, b);
-      return r;
+      const timeouts = b.events
+        .filter((event) => event.timedOut)
+        .map((event) => event.id);
+      return timeouts.length ? { ...r, timeouts } : r;
     };
     await executeMatrix(batch, {
       tester,
       stop: () => Date.now() >= deadline,
       save: async (b) => {
-        if (b.status === "running" && b.events.length % 4 === 0)
+        if (b.status === "running" && b.events.length)
           save([...records, record(b)]);
       },
     });
     const result = record(batch);
     records.push(result);
     save(records);
+    // Both in-flight promises have settled. Never resubmit an ambiguous attempt.
+    if (
+      result.status === "blocked" &&
+      result.timeouts?.length &&
+      !batch.pending.length &&
+      !batch.undispatched?.length &&
+      batch.events.every(
+        (e) =>
+          e.timedOut ||
+          (!e.failure && e.model === tester.revision && e.work.calls === 1),
+      )
+    ) {
+      consecutive++;
+      timedOut += result.timeouts.length;
+      if (consecutive >= 2 || timedOut >= 3)
+        throw Error(
+          "Repeated timeouts. Inspect the saved attempts before continuing.",
+        );
+      if (records.length < ids.length && deadline > Date.now())
+        await wait(Math.min(60000, deadline - Date.now()));
+      continue;
+    }
+    consecutive = 0;
     if (result.status === "paused" && Date.now() >= deadline) break;
     if (
       result.status !== "complete" ||
@@ -86,6 +122,10 @@ export function report(records) {
       " measured tokens · " +
       stages.filter((s) => s.tokens == null).length +
       " unmetered stages",
+    "",
+    "Timed-out stages with unknown delivery: " +
+      sum(records.map((r) => r.timeouts?.length ?? 0)) +
+      ". No automatic retries. Recorded calls exclude unconfirmed dispatches.",
     "",
     "Only completed trials enter these comparisons. Discovery grades use provisional references. No complexity labels are assigned. Each tester result is counted once before review.",
     "",
@@ -157,8 +197,19 @@ export function report(records) {
     "",
     "### Trial order and status",
     "",
-    records.map((r) => r.id + " · " + r.round + " " + r.status).join(", ") ||
-      "No trials started.",
+    records
+      .map(
+        (r) =>
+          r.id +
+          " · " +
+          r.round +
+          " " +
+          r.status +
+          (r.timeouts?.length
+            ? " (timeout " + r.timeouts.join(", ") + ")"
+            : ""),
+      )
+      .join(", ") || "No trials started.",
   );
   return lines.join("\n") + "\n";
 }
@@ -188,7 +239,7 @@ export async function live() {
   persist([]);
   if (Date.now() >= deadline) return;
   const { liveAdapter } = await import("../day30/client.mjs");
-  const tester = liveAdapter();
+  const tester = liveAdapter({ timeoutMs: 240000 });
   delete env.MT_TESTER_KEY;
   const records = await sweep(
     round,

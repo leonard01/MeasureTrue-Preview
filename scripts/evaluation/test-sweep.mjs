@@ -118,6 +118,64 @@ await assert.rejects(
 );
 assert.equal(saved.length, 1);
 assert.equal(saved[0].status, "blocked");
+const interrupted = (timeouts, unknown = []) => {
+  let n = 0;
+  return {
+    ...tester,
+    async assess(input) {
+      const i = ++n;
+      if (timeouts.includes(i) || unknown.includes(i)) {
+        await new Promise((resolve) => setImmediate(resolve));
+        return { ...(await blocked.assess()), timedOut: timeouts.includes(i) };
+      }
+      return tester.assess(input);
+    },
+  };
+};
+const waits = [];
+const pause = async (ms) => waits.push(ms);
+const collect = (rows) => {
+  saved = structuredClone(rows);
+};
+const recovered = await sweep(
+  1,
+  interrupted([5]),
+  Date.now() + 120000,
+  collect,
+  fixture,
+  pause,
+);
+assert.deepEqual(waits, [60000]);
+assert.equal(recovered.length, jobs.length);
+assert.equal(recovered[0].status, "blocked");
+assert.equal(recovered[0].timeouts.length, 1);
+assert.equal(recovered[0].calls, 5);
+assert.ok(recovered.slice(1).every((r) => r.status === "complete"));
+assert.equal(new Set(recovered.map((r) => r.id)).size, jobs.length);
+assert.ok(!JSON.stringify(saved).includes("private dummy"));
+assert.match(report(saved), /unknown delivery: 1/);
+assert.match(report([saved[0]]), /0 complete group trials/);
+assert.match(report([saved[0]]), /TP1 \| 0 \/ 0/);
+for (const [timeouts, unknown, length] of [
+  [[1, 3], [], 2], // two consecutive groups
+  [[1, 2, 25], [], 3], // third timeout after a clean group
+  [[1], [2], 1], // another unknown occurred concurrently
+]) {
+  await assert.rejects(
+    sweep(
+      1,
+      interrupted(timeouts, unknown),
+      Date.now() + 120000,
+      collect,
+      fixture,
+      pause,
+    ),
+    unknown.length ? /Inspect partial/ : /Repeated timeouts/,
+  );
+  assert.equal(saved.length, length);
+  assert.equal(saved.at(-1).status, "blocked");
+}
+assert.equal(peak, 2);
 console.log(
   jobs.length +
     " groups, five rounds, " +

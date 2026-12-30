@@ -8,20 +8,22 @@ const { revision, endpoint } = JSON.parse(
     "utf8",
   ),
 );
-export function liveAdapter() {
+export function liveAdapter({ timeoutMs = 150000 } = {}) {
   const apiKey = process.env.MT_TESTER_KEY?.trim();
   if (!apiKey) throw Error("No live credential configured.");
   const client = new Client({
     apiKey,
     baseURL: endpoint,
     privateInference: true,
-    timeout: 150000,
+    // Let the explicit signal expire first so transport errors stay distinguishable.
+    timeout: timeoutMs + 5000,
   });
   return {
     revision,
     tools: "none",
     async assess({ instructions, ...input }) {
       const meta = { attempt: randomUUID(), model: revision, queueMs: 0 };
+      const signal = AbortSignal.timeout(timeoutMs);
       try {
         const result = await client.chat.completions.create(
           {
@@ -34,7 +36,7 @@ export function liveAdapter() {
               { role: "user", content: JSON.stringify(input) },
             ],
           },
-          { signal: AbortSignal.timeout(150000) },
+          { signal },
         );
         const choice = result.choices?.[0],
           u = result.usage;
@@ -67,9 +69,14 @@ export function liveAdapter() {
         } catch {
           return { ...base, failure: "Invalid JSON." };
         }
-      } catch {
+      } catch (error) {
+        const timedOut =
+          signal.aborted ||
+          error?.name === "TimeoutError" ||
+          error?.name === "APIConnectionTimeoutError";
         return {
           ...meta,
+          ...(timedOut ? { timedOut: true } : {}),
           dispatched: 0,
           unknownOutcome: true,
           failure: "Delivery could not be confirmed.",

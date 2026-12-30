@@ -237,6 +237,13 @@ export async function executeMatrix(b, hooks) {
       findings: failure ? {} : check.findings,
       warnings: check.warnings,
       failure,
+      ...(result.timedOut &&
+      result.unknownOutcome &&
+      result.dispatched === 0 &&
+      result.model === model &&
+      result.failure
+        ? { timedOut: true }
+        : {}),
       raw: result.answer,
       attempt: result.attempt,
       model: result.model,
