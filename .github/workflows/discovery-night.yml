@@ -43,64 +43,164 @@ jobs:
   wave1:
     needs: [preflight]
     if: inputs.live
-    uses: ./.github/workflows/measure-wave.yml
-    with:
-      part: 1
-      previous: 0
-      deadline: ${{ needs.preflight.outputs.deadline }}
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 78
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.status.outputs.more }}
+    env:
+      PART: "1"
+      PRIOR: "0"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: &measure
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: env.PART != '1'
+        with:
+          name: discovery-${{ env.PRIOR }}
+          path: prior
+      - name: Check pinned driver settings
+        env:
+          MT_DRIVER: ${{ secrets.MT_DRIVER }}
+        run: node scripts/day30/install.mjs
+      - name: Evaluate synthetic replies and retain only structured measurements
+        env:
+          MT_TESTER_KEY: ${{ secrets.MT_TESTER_KEY }}
+        run: node --input-type=module -e "import {live} from './scripts/evaluation/night/campaign.mjs';await live()" >/dev/null 2>&1
+      - id: status
+        name: Report checkpoint counts
+        if: always()
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";const s=JSON.parse(fs.readFileSync("local-runs/discovery/status.json"));console.log("Wave",s.part,"complete",s.complete,"started",s.started,"oracle",s.oracle,"scored",s.scored,"stopped",!!s.halt);fs.appendFileSync(process.env.GITHUB_OUTPUT,"more="+(!s.finished&&!s.halt&&Date.now()<Number(process.env.DEADLINE)*1000)+"\n")'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: discovery-${{ env.PART }}
+          path: |
+            local-runs/discovery/history.json
+            local-runs/discovery/report.md
+            local-runs/discovery/status.json
+          retention-days: 30
+          if-no-files-found: error
   wave2:
     needs: [preflight, wave1]
     if: inputs.live && needs.wave1.outputs.more == 'true'
-    uses: ./.github/workflows/measure-wave.yml
-    with:
-      part: 2
-      previous: 1
-      deadline: ${{ needs.preflight.outputs.deadline }}
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 78
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.status.outputs.more }}
+    env:
+      PART: "2"
+      PRIOR: "1"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
   wave3:
     needs: [preflight, wave2]
     if: inputs.live && needs.wave2.outputs.more == 'true'
-    uses: ./.github/workflows/measure-wave.yml
-    with:
-      part: 3
-      previous: 2
-      deadline: ${{ needs.preflight.outputs.deadline }}
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 78
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.status.outputs.more }}
+    env:
+      PART: "3"
+      PRIOR: "2"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
   wave4:
     needs: [preflight, wave3]
     if: inputs.live && needs.wave3.outputs.more == 'true'
-    uses: ./.github/workflows/measure-wave.yml
-    with:
-      part: 4
-      previous: 3
-      deadline: ${{ needs.preflight.outputs.deadline }}
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 78
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.status.outputs.more }}
+    env:
+      PART: "4"
+      PRIOR: "3"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
   wave5:
     needs: [preflight, wave4]
     if: inputs.live && needs.wave4.outputs.more == 'true'
-    uses: ./.github/workflows/measure-wave.yml
-    with:
-      part: 5
-      previous: 4
-      deadline: ${{ needs.preflight.outputs.deadline }}
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 78
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.status.outputs.more }}
+    env:
+      PART: "5"
+      PRIOR: "4"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
   wave6:
     needs: [preflight, wave5]
     if: inputs.live && needs.wave5.outputs.more == 'true'
-    uses: ./.github/workflows/measure-wave.yml
-    with:
-      part: 6
-      previous: 5
-      deadline: ${{ needs.preflight.outputs.deadline }}
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 78
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.status.outputs.more }}
+    env:
+      PART: "6"
+      PRIOR: "5"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
   wave7:
     needs: [preflight, wave6]
     if: inputs.live && needs.wave6.outputs.more == 'true'
-    uses: ./.github/workflows/measure-wave.yml
-    with:
-      part: 7
-      previous: 6
-      deadline: ${{ needs.preflight.outputs.deadline }}
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 78
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.status.outputs.more }}
+    env:
+      PART: "7"
+      PRIOR: "6"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
   wave8:
     needs: [preflight, wave7]
     if: inputs.live && needs.wave7.outputs.more == 'true'
-    uses: ./.github/workflows/measure-wave.yml
-    with:
-      part: 8
-      previous: 7
-      deadline: ${{ needs.preflight.outputs.deadline }}
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 78
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.status.outputs.more }}
+    env:
+      PART: "8"
+      PRIOR: "7"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
