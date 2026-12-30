@@ -1,7 +1,8 @@
 name: Continuous evaluation
 on:
   schedule:
-    - cron: "17 * * * *"
+    # 01:00 Asia/Manila (17:00 UTC on the previous day).
+    - cron: "0 17 * * *"
   workflow_dispatch:
     inputs:
       recover:
