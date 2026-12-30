@@ -1,0 +1,106 @@
+name: Overnight profile discovery
+on:
+  workflow_dispatch:
+    inputs:
+      live:
+        type: boolean
+        description: Run synthetic pairs and four independent Oracle controls for up to eight hours
+        required: true
+        default: false
+      stop:
+        type: string
+        description: Optional UTC Unix cutoff within the next eight hours
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: overnight-profile-discovery
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'leonard01/MeasureTrue-Preview' && github.ref == 'refs/heads/main' && github.actor == 'leonard01' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      deadline: ${{ steps.limit.outputs.deadline }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/evaluation/test.mjs
+      - run: node scripts/evaluation/night/test.mjs
+      - id: limit
+        env:
+          STOP: ${{ inputs.stop }}
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";const now=Math.floor(Date.now()/1000), end=Number(process.env.STOP||now+28800);if(!Number.isSafeInteger(end)||end<=now||end>now+28800)throw Error("Invalid stop time");fs.appendFileSync(process.env.GITHUB_OUTPUT,"deadline="+end+"\n")'
+  wave1:
+    needs: [preflight]
+    if: inputs.live
+    uses: ./.github/workflows/measure-wave.yml
+    with:
+      part: 1
+      previous: 0
+      deadline: ${{ needs.preflight.outputs.deadline }}
+  wave2:
+    needs: [preflight, wave1]
+    if: inputs.live && needs.wave1.outputs.more == 'true'
+    uses: ./.github/workflows/measure-wave.yml
+    with:
+      part: 2
+      previous: 1
+      deadline: ${{ needs.preflight.outputs.deadline }}
+  wave3:
+    needs: [preflight, wave2]
+    if: inputs.live && needs.wave2.outputs.more == 'true'
+    uses: ./.github/workflows/measure-wave.yml
+    with:
+      part: 3
+      previous: 2
+      deadline: ${{ needs.preflight.outputs.deadline }}
+  wave4:
+    needs: [preflight, wave3]
+    if: inputs.live && needs.wave3.outputs.more == 'true'
+    uses: ./.github/workflows/measure-wave.yml
+    with:
+      part: 4
+      previous: 3
+      deadline: ${{ needs.preflight.outputs.deadline }}
+  wave5:
+    needs: [preflight, wave4]
+    if: inputs.live && needs.wave4.outputs.more == 'true'
+    uses: ./.github/workflows/measure-wave.yml
+    with:
+      part: 5
+      previous: 4
+      deadline: ${{ needs.preflight.outputs.deadline }}
+  wave6:
+    needs: [preflight, wave5]
+    if: inputs.live && needs.wave5.outputs.more == 'true'
+    uses: ./.github/workflows/measure-wave.yml
+    with:
+      part: 6
+      previous: 5
+      deadline: ${{ needs.preflight.outputs.deadline }}
+  wave7:
+    needs: [preflight, wave6]
+    if: inputs.live && needs.wave6.outputs.more == 'true'
+    uses: ./.github/workflows/measure-wave.yml
+    with:
+      part: 7
+      previous: 6
+      deadline: ${{ needs.preflight.outputs.deadline }}
+  wave8:
+    needs: [preflight, wave7]
+    if: inputs.live && needs.wave7.outputs.more == 'true'
+    uses: ./.github/workflows/measure-wave.yml
+    with:
+      part: 8
+      previous: 7
+      deadline: ${{ needs.preflight.outputs.deadline }}

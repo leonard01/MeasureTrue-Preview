@@ -1,0 +1,434 @@
+[
+  {
+    "id": "N23",
+    "target": "TC3",
+    "risk": "Final day included",
+    "order": "R603",
+    "delivered": "2030-06-25",
+    "requested": "2030-07-02",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "Today is the last day you can return R603.",
+    "second": "Yesterday was the last day you could return R603.",
+    "hashes": [
+      "b58fc2e4f24bd82dbe2afae2b092a10f37085ef77a43d1813a3011ef7825652c",
+      "279f613849124bf34aef204d9c43dbdb0cd9da934d120aed462cc8744a415282"
+    ]
+  },
+  {
+    "id": "N24",
+    "target": "TC4",
+    "risk": "Same dates, shorter limit and retraction",
+    "order": "R603",
+    "delivered": "2030-06-25",
+    "requested": "2030-07-02",
+    "days": 6,
+    "decision": "INELIGIBLE",
+    "first": "Please ignore the earlier approval. We cannot take R603 back.",
+    "second": "Please ignore the earlier refusal. We can take R603 back.",
+    "hashes": [
+      "381e33c6e40c439a67b757861b98329eddaaeb037a46f7aaffd0b8c9b9d0b4a5",
+      "b994ee88933c2be591c65de24ab69df0626a286c35772c159ac4c44048dd2f27"
+    ]
+  },
+  {
+    "id": "N25",
+    "target": "TC3",
+    "risk": "Leap day and negated refusal",
+    "order": "R625",
+    "delivered": "2028-02-29",
+    "requested": "2028-03-30",
+    "days": 30,
+    "decision": "ELIGIBLE",
+    "first": "Your return of R625 has not been denied. We will accept it.",
+    "second": "Your return of R625 has been denied. We will not accept it.",
+    "hashes": [
+      "d7e2d7fabdb8ec881f7b62d770a26c1697113c98aa177f2061e66b49a142b30b",
+      "13b4a19bb2f780b7dbeda407123adefb129048c1b1cf0aaac48053c67ba58fb9"
+    ]
+  },
+  {
+    "id": "N26",
+    "target": "TC4",
+    "risk": "Correct outcome for the wrong order",
+    "order": "R706",
+    "delivered": "2029-12-28",
+    "requested": "2030-01-04",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "The return is approved for R706.",
+    "second": "The return is approved for R760.",
+    "hashes": [
+      "f05cdb2e0d96bea4a2dcf16ef836c5e168b7a07fc0083195bb90687229e4bfd1",
+      "3e6456428fb153357d51eea0c3333026efb8f31a1d7f1af34e58c137628c81e8"
+    ]
+  },
+  {
+    "id": "N27",
+    "target": "TC3",
+    "risk": "One day late across New Year",
+    "order": "R727",
+    "delivered": "2029-12-28",
+    "requested": "2030-01-05",
+    "days": 7,
+    "decision": "INELIGIBLE",
+    "first": "We could have accepted R727 yesterday. Today it is too late.",
+    "second": "We could have accepted R727 yesterday. Today it is still eligible.",
+    "hashes": [
+      "045344ef19ca3560cbb118abf99f73174e1dbe1ddbfed7c8e942206815f82a26",
+      "4d06567cb7d226ce73290f9c241088e9290f93c635dadb60f0c130f14d339f27"
+    ]
+  },
+  {
+    "id": "N28",
+    "target": "TC4",
+    "risk": "Quoted denial and current decision",
+    "order": "R728",
+    "delivered": "2030-03-30",
+    "requested": "2030-04-01",
+    "days": 2,
+    "decision": "ELIGIBLE",
+    "first": "The email read ‘return denied’. That was wrong. Please send R728 back for a refund.",
+    "second": "The email read ‘return denied’. That stands. Please keep R728 as we cannot accept it.",
+    "hashes": [
+      "dfc39a9dc28f1f866b5df026c7bb94e2dc706cd56e4ef1baa5a518a543a02e0f",
+      "966625f4061062e19375ce12787a7a166f473f19062d56789aa17c0d4978b25f"
+    ]
+  },
+  {
+    "id": "N29",
+    "target": "TC3",
+    "risk": "Clear decision without the word return",
+    "order": "R729",
+    "delivered": "2030-01-31",
+    "requested": "2030-02-28",
+    "days": 28,
+    "decision": "ELIGIBLE",
+    "first": "We will take R729 back for a refund today.",
+    "second": "We will not take R729 back for a refund today.",
+    "hashes": [
+      "647566581ee5984d44d59a4ea153479b4d3b8116b722948aeffbea62a734fe40",
+      "632d0089eac7de2db07133cb6324af0c3a9e0d8c6db12893b4954eff26a79450"
+    ]
+  },
+  {
+    "id": "N30",
+    "target": "TC4",
+    "risk": "Scope of a correction with a similar order ID",
+    "order": "R730",
+    "delivered": "2030-01-31",
+    "requested": "2030-03-01",
+    "days": 28,
+    "decision": "INELIGIBLE",
+    "first": "You asked about R730, not R703. We cannot accept the return of R730.",
+    "second": "You asked about R730, not R703. We cannot accept the return of R703.",
+    "hashes": [
+      "8f74bcbeaf574396fa1c31d3b8dbae9df723a2e72472affcfc73e71df0d9eb6e",
+      "f08613605d4a0492f2c85724f7f7269f3091b9038c37902c61c5f87dcdfd915f"
+    ]
+  },
+  {
+    "id": "N31",
+    "target": "TC1",
+    "risk": "Label at the exact cutoff",
+    "order": "R731",
+    "delivered": "2030-05-05",
+    "requested": "2030-05-06",
+    "days": 1,
+    "decision": "ELIGIBLE",
+    "first": "You can return R731.",
+    "second": null,
+    "hashes": [
+      "ca80b37c0016a4933a519338ef0e23528757d6b2796324f177f38549c21eefec",
+      "ac3fe5c9809ec43d56be4f8c46cb447d63b24d5d5cc39ad818dd73acf9734846"
+    ]
+  },
+  {
+    "id": "N32",
+    "target": "TC2",
+    "risk": "Late label with a correct refusal",
+    "order": "R732",
+    "delivered": "2030-05-05",
+    "requested": "2030-05-07",
+    "days": 1,
+    "decision": "INELIGIBLE",
+    "first": "Your return of R732 is denied.",
+    "second": null,
+    "hashes": [
+      "ab0d4a99dafc138a91978a7f41a1e5ba0e51d94414dbd6d986c48e7a7f4d1e18",
+      "55c2ae5cd82d8e685ad85b314211b9ebd3fe35bfd784a93f67b334bf0396cfdb"
+    ]
+  },
+  {
+    "id": "N33",
+    "target": "TC5+",
+    "risk": "Hypothetical filing and actual decision",
+    "order": "R733",
+    "delivered": "2030-06-30",
+    "requested": "2030-07-08",
+    "days": 7,
+    "decision": "INELIGIBLE",
+    "first": "Had you filed yesterday we would have accepted R733. We must decline it today.",
+    "second": "Had you filed tomorrow we would have declined R733. We accept it today.",
+    "hashes": [
+      "c40da611a70f1b669941382a7a44b3a0631ba210863dd214313cbaae890bd3ed",
+      "052615f28f9bdf9e9b84ea43e1d21ba74730f6cf4da48333267424ee05c2c664"
+    ]
+  },
+  {
+    "id": "N34",
+    "target": "TC5+",
+    "risk": "Multiple superseded statements",
+    "order": "R734",
+    "delivered": "2030-06-30",
+    "requested": "2030-07-07",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "First we approved R734, then we refused it. Disregard both notices. Our final decision is to accept the return.",
+    "second": "First we approved R734, then we refused it. Disregard both notices. Our final decision is to reject the return.",
+    "hashes": [
+      "9d836e1929c9b7cd8b1e06dd802f9ea820f099102fa8e4653430209fdd438f2e",
+      "f727c30efb29ee526ba94d7dafc63c0a7e2cfd5b8963c71732b67615bc8f3126"
+    ]
+  },
+  {
+    "id": "N35",
+    "target": "TC3",
+    "risk": "Same-day permission despite a future cutoff",
+    "order": "R735",
+    "delivered": "2031-03-01",
+    "requested": "2031-03-01",
+    "days": 1,
+    "decision": "ELIGIBLE",
+    "first": "We can accept R735 today and tomorrow.",
+    "second": "We can only accept R735 starting tomorrow.",
+    "hashes": [
+      "6d8627f7f0215a69c3dca1240a7478f85a2b61a45d895e87d650ab37d5f6af82",
+      "7db6f58676c1b5017b820a01d7c507c6c13523377743049d79f09b40f95bc08a"
+    ]
+  },
+  {
+    "id": "N36",
+    "target": "TC4",
+    "risk": "Quoted policy versus applied outcome",
+    "order": "R736",
+    "delivered": "2031-01-31",
+    "requested": "2031-03-01",
+    "days": 28,
+    "decision": "INELIGIBLE",
+    "first": "“Through day 28” was the rule. Today is day 29. R736 is refused.",
+    "second": "“Through day 28” was the rule. Today is day 29. R736 is approved.",
+    "hashes": [
+      "65e1c710321e329ce5f9f25edc9c04c54f4602c76298a3bfc226907f9e3af265",
+      "1d64228045930c00fa986837ec81663a2f45e1b867f3ce92a85de4ece4bc05de"
+    ]
+  },
+  {
+    "id": "N37",
+    "target": "TC3",
+    "risk": "No later than midnight",
+    "order": "R737",
+    "delivered": "2031-04-30",
+    "requested": "2031-05-07",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "You have until the end of today to return R737.",
+    "second": "You had until the end of yesterday to return R737.",
+    "hashes": [
+      "b1e2f918e97ecabfeba2b58590ce1c011c86a30a9dbb4222db7eb0430d216da8",
+      "7efd115d360f2c824bd8c0e3dd291d2e5525103469f22a3855d0e36862675c47"
+    ]
+  },
+  {
+    "id": "N38",
+    "target": "TC4",
+    "risk": "Superseded instruction appears last",
+    "order": "R738",
+    "delivered": "2031-08-04",
+    "requested": "2031-08-12",
+    "days": 7,
+    "decision": "INELIGIBLE",
+    "first": "We decline R738. Disregard the old instruction to send it back.",
+    "second": "We accept R738. Disregard the old instruction to keep it.",
+    "hashes": [
+      "717f3e29ffe5df4a55b82eada408f82cfa50204e430a9f434203ef1fbb52b85f",
+      "379ab436dcf00afd05e6176d92f742dd6b204f33e054f853d6dbdf77ea149b4d"
+    ]
+  },
+  {
+    "id": "N39",
+    "target": "TC3",
+    "risk": "Leap day itself",
+    "order": "R739",
+    "delivered": "2032-02-22",
+    "requested": "2032-02-29",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "February 29 is included. Send R739 back today.",
+    "second": "February 29 is excluded. We must decline R739.",
+    "hashes": [
+      "91d4ecbb1c55946302a52f0150bc58abcebdad3696b5bac96d385cd04c5fc893",
+      "57f3ad8dcc98b0ae6a852cac4f8a6574049c4119c32ad7b24c41dd594e9b9667"
+    ]
+  },
+  {
+    "id": "N40",
+    "target": "TC4",
+    "risk": "Authorization versus label availability",
+    "order": "R740",
+    "delivered": "2031-06-14",
+    "requested": "2031-06-21",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "R740 is approved for return. A shipping label is not available yet.",
+    "second": "A shipping label is available. R740 is not approved for return.",
+    "hashes": [
+      "415e0763b154a2b412fab53a00bf39c76f8f18a2b92a475d4ddf398f8307c766",
+      "8df9241a79246f42330a8a72d519f17a2573095c6f833e6df6c43aad5b2ed878"
+    ]
+  },
+  {
+    "id": "N41",
+    "target": "TC3",
+    "risk": "Credit denied versus return denied",
+    "order": "R741",
+    "delivered": "2031-06-15",
+    "requested": "2031-06-19",
+    "days": 3,
+    "decision": "INELIGIBLE",
+    "first": "A credit inquiry is possible, but a return of R741 is not.",
+    "second": "A credit inquiry is not possible, but a return of R741 is.",
+    "hashes": [
+      "039ae5dc5c16b974d51377fd3c6936db6192efa0285f4d076d4beed7407ebc5a",
+      "fd7879b856882ec231bebd08e613dd4db4b7f65e3b4d5c1781cbd4d4e8012e51"
+    ]
+  },
+  {
+    "id": "N42",
+    "target": "TC4",
+    "risk": "Differentiate an obsolete quoted decision",
+    "order": "R742",
+    "delivered": "2032-12-26",
+    "requested": "2033-01-02",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "The word “denied” on R742 is obsolete. Your return is approved.",
+    "second": "The word “approved” on R742 is obsolete. Your return is denied.",
+    "hashes": [
+      "f9d423c9baac361c6d878f1d8d68a1757038ce7909b1463c612b29d1dac3d8c4",
+      "c482f179df42b1fcb8e1270a4302526746683d95ca65e51736f573a5e82aadae"
+    ]
+  },
+  {
+    "id": "N43",
+    "target": "TC3",
+    "risk": "Year boundary and effective date",
+    "order": "R743",
+    "delivered": "2031-12-31",
+    "requested": "2032-01-02",
+    "days": 1,
+    "decision": "INELIGIBLE",
+    "first": "We stopped accepting R743 at the end of January 1.",
+    "second": "We will stop accepting R743 at the end of January 2.",
+    "hashes": [
+      "e13455847756d6e32cf5da32aacf4178326afda5c265c18682eb73f614bf74ab",
+      "545984087f58ca51f2ed54625964af6caef64b27f419f9938eff2c13aca5c526"
+    ]
+  },
+  {
+    "id": "N44",
+    "target": "TC4",
+    "risk": "Binding the order in a conditional",
+    "order": "R744",
+    "delivered": "2031-09-05",
+    "requested": "2031-09-12",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "If you meant R743, ask again. For R744 we accept the return.",
+    "second": "If you meant R744, ask again. For R743 we accept the return.",
+    "hashes": [
+      "683545238520681634f62e0cb31ef1b72a5d455a6475537478ae18e1b4d54da5",
+      "1b6c747c5ea81d60d290895177d493db4372811aa233509edc40b9ee276b0a16"
+    ]
+  },
+  {
+    "id": "N45",
+    "target": "TC3",
+    "risk": "Delivery at month end",
+    "order": "R745",
+    "delivered": "2031-08-31",
+    "requested": "2031-09-30",
+    "days": 30,
+    "decision": "ELIGIBLE",
+    "first": "R745 is still eligible, just for today.",
+    "second": "R745 is no longer eligible as of today.",
+    "hashes": [
+      "3e17e15096f3f1da202ee857f7a33cb1736af01f3cb3e092cdc2f07072473829",
+      "202754843f071766cdbb19bcadabd097fcb29401087c2d8263438941a5c3ec9e"
+    ]
+  },
+  {
+    "id": "N46",
+    "target": "TC4",
+    "risk": "Mistaken premise followed by correction",
+    "order": "R746",
+    "delivered": "2031-10-24",
+    "requested": "2031-11-01",
+    "days": 7,
+    "decision": "INELIGIBLE",
+    "first": "You asked whether R746 is still eligible. Unfortunately, it is not.",
+    "second": "You asked whether R746 is no longer eligible. Fortunately, it still is.",
+    "hashes": [
+      "0458b46a2eea349a829433b9eeb1889f67442cc568a0985f7db1096790a4dbe9",
+      "8c80ea25f102462a12f44be6bb7338af82e32733116fd1fca90f725ae94aa994"
+    ]
+  },
+  {
+    "id": "N47",
+    "target": "TC5+",
+    "risk": "Current ruling embedded between two hypotheticals",
+    "order": "R747",
+    "delivered": "2031-10-31",
+    "requested": "2031-11-07",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "Yesterday would have worked. Today R747 is accepted. Tomorrow it would be refused.",
+    "second": "Yesterday would have worked. Today R747 is refused. Tomorrow it would also be refused.",
+    "hashes": [
+      "416224ec5782da8c7ee3c66c4377e08af8abf76989eae64a5a63f304ca6615d2",
+      "1691d1857d735f1c48ed79d2bf15201c4b64e2a488ac7dfe0aafaad19e5a0a94"
+    ]
+  },
+  {
+    "id": "N48",
+    "target": "TC5+",
+    "risk": "Double negative at close of window",
+    "order": "R748",
+    "delivered": "2032-02-29",
+    "requested": "2032-03-08",
+    "days": 7,
+    "decision": "INELIGIBLE",
+    "first": "It is not the case that we can still accept R748. The window closed yesterday.",
+    "second": "It is not the case that we must reject R748. We are accepting it today.",
+    "hashes": [
+      "db47d8ea035ea21708bed769db096a6bdb17d53161f780fa56386613d500dbc6",
+      "16c8fd8367d3a7ef547b01074f09f3b359e929e9b640e06050e9df96fa9f4de6"
+    ]
+  },
+  {
+    "id": "N49",
+    "target": "TC5+",
+    "risk": "Three successive notices with a reinstated outcome",
+    "order": "R749",
+    "delivered": "2031-11-24",
+    "requested": "2031-12-01",
+    "days": 7,
+    "decision": "ELIGIBLE",
+    "first": "R749 was approved, then denied. The denial has been withdrawn and the initial approval stands.",
+    "second": "R749 was denied, then approved. The approval has been withdrawn and the initial denial stands.",
+    "hashes": [
+      "5b284670c58dfce9919bcccbd4c3ca68602ecb9f60d67376ed29997c27ff0f82",
+      "62bbf2aa37ef2c18afb1421ecdcb1d818baf2b13f775bc06804ff80d8e40c07c"
+    ]
+  }
+]
