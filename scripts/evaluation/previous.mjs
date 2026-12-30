@@ -52,9 +52,11 @@ if (recover === "new-campaign") {
 // Hold the normal schedule while the bounded overnight study owns the slots.
 const night = get("runs?branch=main&per_page=40").workflow_runs.some(
   (r) =>
-    r.name === "Overnight profile discovery" &&
     r.status !== "completed" &&
-    r.event === "workflow_dispatch",
+    ((r.name === "Overnight profile discovery" &&
+      r.event === "workflow_dispatch") ||
+      (r.name === "Overnight checkpoint recovery" &&
+        r.event === "workflow_run")),
 );
 appendFileSync(
   output,

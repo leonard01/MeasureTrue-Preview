@@ -12,6 +12,12 @@ Run `node scripts/evaluation/night/test.mjs` offline. The hosted job defaults to
 
 Continuous evaluation takes a checkpoint without making calls while discovery is active. The original interrupted N08 trial in run 52537507640 is preserved in quarantine. Only the five completed trials re-entered the active history. The exceptional recovery path checks the exact reviewed checkpoint and requires owner dispatch.
 
+### Recovery for the 30 December overnight run
+
+[Checkpoint recovery](../../.github/workflows/overnight-recovery.yml) is restricted to the original owner-dispatched [run](https://github.com/leonard01/MeasureTrue-Preview/actions/runs/52780496840) and commit. It reacts once to a failed or timed-out workflow. A manual dispatch only runs offline tests. Cancellation, reruns and unrelated runs cannot start recovery.
+
+If setup failed before live work, use the prior completed wave. After live work starts, require that wave's own uploaded history and status. Keep interrupted and failed evidence. Never submit an attempted reply in the same round or repeat an attempted Oracle stage. A series of recorded timeouts or metered output failures receives a five-minute cooldown before unattempted work resumes. Unconfirmed transport, changed models, missing checkpoints or another terminal fault stop the recovery. The same main-only environment, two-slot limit and 23:25 UTC stop for new work apply. The newest recovered-N artifact includes the original measurements. Never sum separate snapshots.
+
 ## Review and change the queue
 
 Open the latest run summary to see the next task, test descriptions, pending groups, confirmation counts and reviewer effects. Edit [queue.json](queue.json) on main to change what runs in the next batch. A run uses the commit selected when it was queued. Review changes before merging, especially workflow or executable code, because main can use live credentials.

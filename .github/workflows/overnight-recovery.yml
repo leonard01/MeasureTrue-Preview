@@ -1,0 +1,217 @@
+name: Overnight checkpoint recovery
+on:
+  workflow_run:
+    workflows: [Overnight profile discovery]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: >-
+      github.repository == 'leonard01/MeasureTrue-Preview' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      ((github.event_name == 'workflow_dispatch' && github.actor == 'leonard01') ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.id == 52780496840 &&
+      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_sha == '3a7d7511435f39089f59b5c06b0747f83a244ea7' &&
+      github.event.workflow_run.actor.login == 'leonard01' &&
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      part: ${{ steps.plan.outputs.part }}
+      more: ${{ steps.plan.outputs.more }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/evaluation/night/test.mjs
+      - run: node scripts/evaluation/night/recovery-test.mjs
+      - id: plan
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --input-type=module -e "import {diagnose} from './scripts/evaluation/night/recover.mjs'; diagnose()"
+  continue1:
+    needs: verify
+    if: github.event_name == 'workflow_run' && needs.verify.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 78
+    environment: continuous-evaluation
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    env:
+      CHECKPOINT: ${{ needs.verify.outputs.part }}
+      WAVE: '1'
+      PRIOR: '0'
+    steps: &continueWork
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Read only the identified checkpoint from tonight's run
+        if: env.WAVE == '1' && env.CHECKPOINT != '0'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: '52780496840'
+          name: discovery-${{ env.CHECKPOINT }}
+          path: prior
+      - name: Read prior recovery wave
+        if: env.WAVE != '1'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: recovered-${{ env.PRIOR }}
+          path: prior
+      - name: Verify checkpoint integrity and eligibility before provisioning
+        if: env.WAVE == '1'
+        run: node --input-type=module -e "import {checkSource} from './scripts/evaluation/night/recover.mjs'; checkSource()"
+      - name: Check pinned driver settings
+        env:
+          MT_DRIVER: ${{ secrets.MT_DRIVER }}
+        run: node scripts/day30/install.mjs
+      - id: work
+        name: Continue unattempted work within the original deadline
+        env:
+          MT_TESTER_KEY: ${{ secrets.MT_TESTER_KEY }}
+        run: node --input-type=module -e "import {resume} from './scripts/evaluation/night/recover.mjs'; await resume()" 2>/dev/null
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: recovered-${{ env.WAVE }}
+          path: |
+            local-runs/discovery/history.json
+            local-runs/discovery/report.md
+            local-runs/discovery/status.json
+          retention-days: 30
+          if-no-files-found: error
+  continue2:
+    needs: [verify, continue1]
+    if: github.event_name == 'workflow_run' && needs.continue1.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 78
+    environment: continuous-evaluation
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    env:
+      CHECKPOINT: ${{ needs.verify.outputs.part }}
+      WAVE: '2'
+      PRIOR: '1'
+    steps: *continueWork
+  continue3:
+    needs: [verify, continue2]
+    if: github.event_name == 'workflow_run' && needs.continue2.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 78
+    environment: continuous-evaluation
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    env:
+      CHECKPOINT: ${{ needs.verify.outputs.part }}
+      WAVE: '3'
+      PRIOR: '2'
+    steps: *continueWork
+  continue4:
+    needs: [verify, continue3]
+    if: github.event_name == 'workflow_run' && needs.continue3.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 78
+    environment: continuous-evaluation
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    env:
+      CHECKPOINT: ${{ needs.verify.outputs.part }}
+      WAVE: '4'
+      PRIOR: '3'
+    steps: *continueWork
+  continue5:
+    needs: [verify, continue4]
+    if: github.event_name == 'workflow_run' && needs.continue4.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 78
+    environment: continuous-evaluation
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    env:
+      CHECKPOINT: ${{ needs.verify.outputs.part }}
+      WAVE: '5'
+      PRIOR: '4'
+    steps: *continueWork
+  continue6:
+    needs: [verify, continue5]
+    if: github.event_name == 'workflow_run' && needs.continue5.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 78
+    environment: continuous-evaluation
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    env:
+      CHECKPOINT: ${{ needs.verify.outputs.part }}
+      WAVE: '6'
+      PRIOR: '5'
+    steps: *continueWork
+  continue7:
+    needs: [verify, continue6]
+    if: github.event_name == 'workflow_run' && needs.continue6.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 78
+    environment: continuous-evaluation
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    env:
+      CHECKPOINT: ${{ needs.verify.outputs.part }}
+      WAVE: '7'
+      PRIOR: '6'
+    steps: *continueWork
+  continue8:
+    needs: [verify, continue7]
+    if: github.event_name == 'workflow_run' && needs.continue7.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 78
+    environment: continuous-evaluation
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    env:
+      CHECKPOINT: ${{ needs.verify.outputs.part }}
+      WAVE: '8'
+      PRIOR: '7'
+    steps: *continueWork
