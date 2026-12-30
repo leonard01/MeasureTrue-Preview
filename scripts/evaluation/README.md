@@ -1,6 +1,16 @@
 # Continuous evaluation
 
-The [scheduled workflow](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/evaluate.yml) checks for work at 17 minutes past each hour. GitHub may delay starts. Routine evaluation runs unattended on main. The separate Day 30 workflow still requires owner approval. Both use the same concurrency group. When no tests are due the queue refreshes its checkpoint without live calls.
+The [scheduled workflow](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/evaluate.yml) checks for work daily at 01:00 Philippines time (17:00 UTC the previous day). GitHub may delay starts. Routine evaluation runs unattended on main. The separate Day 30 workflow still requires owner approval. Both use the same concurrency group. When no tests are due the queue refreshes its checkpoint without live calls.
+
+## Overnight profile discovery
+
+The [separate discovery workflow](https://github.com/leonard01/MeasureTrue-Preview/actions/workflows/discovery-night.yml) uses [27 synthetic A/B pairs](night/pairs.json). Each pair changes one field. The first two passes compare all 25 combinations of TP1, TP1b, TP2, TP3 and TP3b with RP1, RP2, RP3a, RP3b and RP3c. Preserve pre-review grades and the offline TP0 label check separately. Each review uses the same tester history. RP3 variants share blind reviews and any common adjudication stages.
+
+Later passes prioritise up to six TC3 and TC4 candidates with tester differences, unstable judgments or reviewer regressions. Run those on the relevant adjacent levels with all five review policies. Continue with other pairs while time permits. Four independent policy boundary controls compare OP1a and OP2a. The controls receive a time reserve near the end if the queue is busy. References are provisional. No automatic approvals or TC assignments.
+
+Run `node scripts/evaluation/night/test.mjs` offline. The hosted job defaults to preflight only. Live work is main-only and uses the same two slots as the other campaigns. Set the optional UTC stop time as Unix seconds within eight hours. Up to eight serial waves checkpoint at approximately hourly intervals. Open the newest successful **discovery-N** artifact for cumulative history, status and the report. Earlier artifacts overlap. No raw responses or credentials are included. A failed stage is separate from a verification failure. Unknown transport errors stop the run. Isolated timeouts are recorded with a cooldown and no blind resubmission.
+
+Continuous evaluation takes a checkpoint without making calls while discovery is active. The original interrupted N08 trial in run 52537507640 is preserved in quarantine. Only the five completed trials re-entered the active history. The exceptional recovery path checks the exact reviewed checkpoint and requires owner dispatch.
 
 ## Review and change the queue
 
