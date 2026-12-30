@@ -40,9 +40,27 @@ if (recover === "new-campaign") {
       run.repository?.full_name === repo &&
       ["schedule", "workflow_dispatch"].includes(run.event) &&
       run.run_number < Number(number) &&
-      run.conclusion === "success",
+      (run.conclusion === "success" ||
+        (recover === "52537507640" &&
+          run.conclusion === "failure" &&
+          process.env.GITHUB_ACTOR === "leonard01" &&
+          process.env.GITHUB_EVENT_NAME === "workflow_dispatch")),
     "Previous batch missing or interrupted. Inspect it before resuming.",
   );
   previous = String(run.id);
 }
-appendFileSync(output, "previous=" + previous + "\n");
+// Hold the normal schedule while the bounded overnight study owns the slots.
+const night = get("runs?branch=main&per_page=40").workflow_runs.some(
+  (r) =>
+    r.name === "Overnight profile discovery" &&
+    r.status !== "completed" &&
+    r.event === "workflow_dispatch",
+);
+appendFileSync(
+  output,
+  "previous=" +
+    previous +
+    "\ncheckpoint=" +
+    (recover === "52537507640" || night) +
+    "\n",
+);

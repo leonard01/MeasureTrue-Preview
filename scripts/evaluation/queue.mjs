@@ -200,7 +200,7 @@ export async function run(
       tester,
       stop: () => false,
       save: async (b) => {
-        if (b.status === "running" && b.events.length % 4 === 0)
+        if (b.status === "running" && b.events.length > 0)
           save({ ...state, paused: true, interrupted: summarize(job, b) });
       },
     });

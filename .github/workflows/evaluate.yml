@@ -50,6 +50,7 @@ jobs:
         id: queue
         env:
           PREVIOUS: ${{ steps.lookup.outputs.previous }}
+          CHECKPOINT_ONLY: ${{ steps.lookup.outputs.checkpoint }}
         run: node --input-type=module -e "import {main} from './scripts/evaluation/campaign.mjs'; await main('check')"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.queue.outputs.work == 'false'

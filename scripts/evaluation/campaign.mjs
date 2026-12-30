@@ -78,7 +78,8 @@ export function report(state) {
       ].join(" | "),
     );
   }
-  const task = next(state);
+  const hold = process.env.CHECKPOINT_ONLY === "true";
+  const task = hold ? undefined : next(state);
   lines.push(
     "",
     !settings.enabled
@@ -94,7 +95,9 @@ export function report(state) {
       " · Regression interval in hours · " +
       (settings.regressionHours || "once per revision"),
     "",
-    "Total unique calls across batches · " +
+    "Quarantined trials excluded from scores · " +
+      (state.quarantined?.length ?? 0),
+    "Total scored campaign calls · " +
       state.records.reduce((a, r) => a + r.calls, 0),
     "",
     "Each confirmation covers both replies. Reviewer changes count individual checks against the same pre-review finding. Inspect history.json for missing coverage, warnings and per-stage usage.",
@@ -107,9 +110,21 @@ function persist(state) {
   save("report.md", report(state));
   save("tp0.json", JSON.stringify(baseline, null, 2) + "\n");
 }
-export function restore(text) {
+export function restore(text, previous = "") {
   const { state, seal } = JSON.parse(text);
   assert.equal(digest(state), seal);
+  // One inspected artifact only. Keep the interrupted trial out of the active denominator.
+  if (previous === "52537507640") {
+    assert.equal(
+      seal,
+      "e60a8457a867ff774eae4043aa115727138c556234e29bb2de46800a6bf09f3e",
+    );
+    const last = state.records.pop();
+    assert.equal(last.id, "N08");
+    assert.equal(last.status, "blocked");
+    state.quarantined = [last];
+    state.paused = false;
+  }
   assert.ok(
     !state.paused && !state.interrupted,
     "Inspect interrupted work before continuing",
@@ -120,7 +135,7 @@ export function restore(text) {
 }
 export async function main(mode) {
   const state = process.env.PREVIOUS
-    ? restore(readFileSync("prior/history.json", "utf8"))
+    ? restore(readFileSync("prior/history.json", "utf8"), process.env.PREVIOUS)
     : initial();
   const task = next(state);
   const summary = (s) =>
@@ -129,11 +144,18 @@ export async function main(mode) {
     appendFileSync(process.env.GITHUB_OUTPUT, "work=" + Boolean(task) + "\n");
     summary(report(state));
     summary(
-      !settings.enabled
-        ? "Queue paused by configuration."
-        : task
-          ? "Next group · " + task.id + " · " + task.target + " · " + task.lane
-          : "No work due. No live work requested.",
+      hold
+        ? "Checkpoint only. Live evaluation deferred."
+        : !settings.enabled
+          ? "Queue paused by configuration."
+          : task
+            ? "Next group · " +
+              task.id +
+              " · " +
+              task.target +
+              " · " +
+              task.lane
+            : "No work due. No live work requested.",
     );
     if (!task) persist(state);
     return;
@@ -149,7 +171,7 @@ export async function main(mode) {
   const before = state.records.length;
   try {
     const { liveAdapter } = await import("../day30/client.mjs");
-    const tester = liveAdapter();
+    const tester = liveAdapter({ timeoutMs: 240000 });
     delete process.env.MT_TESTER_KEY;
     const calls = await run(state, tester, persist);
     assert.ok(state.records.length > before);
