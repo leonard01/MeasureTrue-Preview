@@ -1,0 +1,283 @@
+name: Inventory overnight
+on:
+  workflow_dispatch:
+    inputs:
+      live:
+        type: boolean
+        description: Start the frozen two-slot campaign for up to twelve hours
+        default: false
+        required: true
+      scope:
+        type: string
+        description: Approved frozen input digest for a live campaign
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: inventory-overnight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'leonard01/MeasureTrue-Preview' && github.ref == 'refs/heads/main' && github.actor == 'leonard01' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      deadline: ${{ steps.limit.outputs.deadline }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node scripts/evaluation/inventory/test.mjs
+      - id: limit
+        env:
+          SCOPE: ${{ inputs.scope }}
+          LIVE: ${{ inputs.live }}
+        run: |
+          if [[ "$LIVE" = true ]]; then [[ "$SCOPE" =~ ^[0-9a-f]{64}$ ]]; fi
+          echo "deadline=$(( $(date +%s) + 43200 ))" >> "$GITHUB_OUTPUT"
+  wave1:
+    needs: [preflight]
+    if: inputs.live
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "1"
+      PRIOR: "0"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: &measure
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: env.PART != '1'
+        with:
+          name: inventory-${{ env.PRIOR }}
+          path: prior
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the pinned client
+        env:
+          MT_DRIVER: ${{ secrets.MT_DRIVER }}
+        run: node scripts/day30/install.mjs
+      - name: Evaluate and checkpoint the frozen queue
+        id: run
+        env:
+          INVENTORY_INPUT: ${{ secrets.MT_INVENTORY_NIGHT }}
+          MT_TESTER_KEY: ${{ secrets.MT_TESTER_KEY }}
+          SCOPE: ${{ inputs.scope }}
+        run: node --input-type=module -e "import {live} from './scripts/evaluation/inventory/campaign.mjs';await live()" >/dev/null 2>&1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: inventory-${{ env.PART }}
+          path: |
+            local-runs/inventory/status.json
+            local-runs/inventory/checkpoint.bin
+          retention-days: 14
+          if-no-files-found: error
+  wave2:
+    needs: [preflight, wave1]
+    if: inputs.live && needs.wave1.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "2"
+      PRIOR: "1"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave3:
+    needs: [preflight, wave2]
+    if: inputs.live && needs.wave2.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "3"
+      PRIOR: "2"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave4:
+    needs: [preflight, wave3]
+    if: inputs.live && needs.wave3.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "4"
+      PRIOR: "3"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave5:
+    needs: [preflight, wave4]
+    if: inputs.live && needs.wave4.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "5"
+      PRIOR: "4"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave6:
+    needs: [preflight, wave5]
+    if: inputs.live && needs.wave5.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "6"
+      PRIOR: "5"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave7:
+    needs: [preflight, wave6]
+    if: inputs.live && needs.wave6.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "7"
+      PRIOR: "6"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave8:
+    needs: [preflight, wave7]
+    if: inputs.live && needs.wave7.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "8"
+      PRIOR: "7"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave9:
+    needs: [preflight, wave8]
+    if: inputs.live && needs.wave8.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "9"
+      PRIOR: "8"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave10:
+    needs: [preflight, wave9]
+    if: inputs.live && needs.wave9.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "10"
+      PRIOR: "9"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave11:
+    needs: [preflight, wave10]
+    if: inputs.live && needs.wave10.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "11"
+      PRIOR: "10"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave12:
+    needs: [preflight, wave11]
+    if: inputs.live && needs.wave11.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "12"
+      PRIOR: "11"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
+  wave13:
+    needs: [preflight, wave12]
+    if: inputs.live && needs.wave12.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    environment: continuous-evaluation
+    timeout-minutes: 72
+    concurrency:
+      group: shared-evaluation-slots
+      cancel-in-progress: false
+    outputs:
+      more: ${{ steps.run.outputs.more }}
+    env:
+      PART: "13"
+      PRIOR: "12"
+      DEADLINE: ${{ needs.preflight.outputs.deadline }}
+    steps: *measure
