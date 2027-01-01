@@ -7,6 +7,12 @@ on:
         description: Start the frozen two-slot campaign for up to twelve hours
         default: false
         required: true
+      duration:
+        type: choice
+        description: Time budget including checkpoints
+        options: ['90', '180', '720']
+        default: '720'
+        required: true
       scope:
         type: string
         description: Approved frozen input digest for a live campaign
@@ -37,9 +43,11 @@ jobs:
         env:
           SCOPE: ${{ inputs.scope }}
           LIVE: ${{ inputs.live }}
+          MINUTES: ${{ inputs.duration }}
         run: |
           if [[ "$LIVE" = true ]]; then [[ "$SCOPE" =~ ^[0-9a-f]{64}$ ]]; fi
-          echo "deadline=$(( $(date +%s) + 43200 ))" >> "$GITHUB_OUTPUT"
+          case "$MINUTES" in 90|180|720) ;; *) exit 1 ;; esac
+          echo "deadline=$(( $(date +%s) + MINUTES * 60 ))" >> "$GITHUB_OUTPUT"
   wave1:
     needs: [preflight]
     if: inputs.live
