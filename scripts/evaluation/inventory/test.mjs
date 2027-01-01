@@ -40,16 +40,30 @@ assert.equal(
 );
 for (const tp of profiles) {
   const c = { calls: [], tp, key: "I11-A" };
-  const ask = async ({ text }, role) => {
+  const guarded = ["TP1d", "TP4d"].includes(tp);
+  const ask = async ({ text, instructions }, role) => {
     const v = JSON.parse(text);
+    assert.equal(instructions.includes("[formulation]"), guarded && !v.facts);
     assert.equal(
       !!v.aid,
       (role === "second" && tp !== "TP3") ||
-        (role === "first" && tp === "TP1c"),
+        (role === "first" && ["TP1c", "TP1d"].includes(tp)),
     );
     return { answer: v.facts ? proposal : answer, meta: {} };
   };
-  await assess(pack, c, false, ask);
+  await assess(pack, c, guarded, ask);
+  if (guarded) {
+    assert.equal(c.before, undefined);
+    assert.equal(c.raw[0].grade, "PASS");
+    assert.match(c.pendingAuthority, /^[a-f0-9]{64}$/);
+    assert.deepEqual(
+      c.calls.map((x) => x.role),
+      tp === "TP1d" ? ["calculate", "first"] : ["calculate", "first", "second"],
+    );
+    await assess(pack, c, true, () => assert.fail("repeated dispatch"));
+    await assert.rejects(assess(pack, c, false, ask));
+    continue;
+  }
   assert.equal(Object.keys(c.after).length, 5);
   const partial = structuredClone(c);
   partial.calls.pop();
@@ -62,6 +76,23 @@ for (const tp of profiles) {
   assert.equal(calls, 1);
   assert.deepEqual(c, partial);
 }
+const queue = tasks(
+  { ...pack, pairs: [...pack.pairs, ["I12-A", "I12-B"], ["I12v8X", "I12v8Y"]] },
+  state,
+);
+const priority = queue.slice(
+  0,
+  queue.findIndex((t) => t.phase !== "screen"),
+);
+for (const key of ["I11-A", "I11-B", "I12-A", "I12-B", "I12v8X", "I12v8Y"])
+  for (const tp of ["TP1c", "TP1d", "TP4c", "TP4d"])
+    assert.deepEqual(
+      priority
+        .filter((t) => t.key === key && t.tp === tp && t.screen)
+        .map((t) => t.round),
+      [1, 2, 3, 4, 5],
+    );
+assert.equal(new Set(queue.map((t) => t.id)).size, queue.length);
 let active = 0,
   peak = 0,
   calls = 0;
@@ -107,5 +138,5 @@ assert.throws(() => open(key, blob));
 await wave(pack, initial("ended"), client, () => {}, Date.now() - 10);
 assert.equal(state.attempts.length, calls);
 console.log(
-  "Offline check passed: two slots, resume, timeout recovery, stop, five profiles, review and encrypted checkpoints.",
+  "Offline check passed: two slots, resume, timeout recovery, stop, seven profiles, review and encrypted checkpoints.",
 );

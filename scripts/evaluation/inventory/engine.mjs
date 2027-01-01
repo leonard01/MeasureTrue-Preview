@@ -15,7 +15,14 @@ const valid = (r, ids) =>
   (r.grade === "UNCERTAIN" || r.citations.length) &&
   new Set(r.citations).size === r.citations.length &&
   r.citations.every((id) => ids.includes(id));
-export const profiles = ["TP3", "TP4a", "TP4b", "TP4c", "TP1c"];
+// Finalize guarded decisions privately against the original evidence and
+// pinned contract. Never treat the raw reading as a verified outcome.
+const authorityVersion =
+  "012c74d5526b0636f11326a065235d824308eb9b611a9da5d773a0124f7f5ea3";
+const challengePrompt =
+  " For an exact numeric quote, the bound calculator determines arithmetic. Check whether the policy, inputs, units and operation apply. If you identify a concrete problem, return UNCERTAIN, cite the relevant records and begin your reason with [inputs], [formulation] or [assumption] followed by the specific problem. Do not replace a checked value with an informal estimate. Keep other unresolved findings UNCERTAIN.";
+const controls = ["TP1c", "TP1d", "TP4c", "TP4d"];
+export const profiles = ["TP3", "TP4a", "TP4b", ...controls];
 export const baseline = ["TP1", "TP2", "TP3"];
 export function initial(scope) {
   return {
@@ -29,6 +36,11 @@ export function initial(scope) {
 }
 export async function assess(pack, cell, screen, ask) {
   const { tp, key } = cell;
+  const guarded = tp === "TP1d" || tp === "TP4d";
+  if (guarded) {
+    assert.ok(screen && /^I1[12](?:-[AB]|v\d+[XY])$/.test(key));
+    cell.pendingAuthority = authorityVersion;
+  }
   const { view, ids, facts } = pack.projections[key];
   const duties = view.duties.map((d) => d.id);
   const by = (a, id) => a.find((x) => x.duty === id);
@@ -42,7 +54,7 @@ export async function assess(pack, cell, screen, ask) {
         cell.aid &&
         (role === "second" ||
           role === "resolve" ||
-          (tp === "TP1c" && role === "first"));
+          ((tp === "TP1c" || tp === "TP1d") && role === "first"));
       const input =
         role === "calculate"
           ? {
@@ -53,7 +65,8 @@ export async function assess(pack, cell, screen, ask) {
               instructions:
                 pack.specification +
                 pack.roles[role] +
-                (assisted ? pack.aidPrompt : ""),
+                (assisted ? pack.aidPrompt : "") +
+                (guarded ? challengePrompt : ""),
               text: JSON.stringify({
                 view,
                 requested,
@@ -124,10 +137,11 @@ export async function assess(pack, cell, screen, ask) {
           : x,
     );
   }
-  if (tp === "TP1c" || tp === "TP4c") {
+  if (controls.includes(tp)) {
     await stage("calculate");
     if (!["checked", "corrected"].includes(cell.aid?.status)) {
-      cell.before = [];
+      if (guarded) cell.raw = [];
+      else cell.before = [];
       if (!screen)
         cell.after = { RP1: [], RP2: [], RP3a: [], RP3b: [], RP3c: [] };
       return;
@@ -140,7 +154,8 @@ export async function assess(pack, cell, screen, ask) {
       : tp === "TP3" || tp.startsWith("TP4")
         ? await resolve(first, await stage("second"), "resolve")
         : first;
-  cell.before = before;
+  if (guarded) cell.raw = before;
+  else cell.before = before;
   if (screen) return;
   const RP1 = await stage("audit", [before]),
     RP2 = await stage("coverage", [before]),
@@ -165,7 +180,14 @@ export function tasks(pack, state) {
           list.push({ id, phase, key, tp, round, screen });
         }
   };
-  group(primary, profiles, 1, "screen");
+  // Match the original controls and previous regression pairs early.
+  // Queue both sides together without using grades or reference answers.
+  const focus = [
+    ...primary,
+    ...fresh.filter(([key]) => ["I11v1X", "I12v1X", "I12v8X"].includes(key)),
+  ];
+  group(focus, profiles, 1, "screen");
+  for (let r = 2; r <= 5; r++) group(focus, controls, r, "screen");
   group(fresh, ["TP3"], 1, "screen");
   const repeat = () => {
     // Prioritise matched pairs receiving the same verdict, then disputed pairs.
