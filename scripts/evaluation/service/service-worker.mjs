@@ -36,6 +36,9 @@ export async function serviceWorker(payload, options) {
   assert.equal(run.mode, mode);
   assert.equal(run.model, model);
   assert.equal(run.cells.length, payload.tasks.length);
+  const isolated = Symbol("retire affected worker");
+  const slots = options.slots ?? 2;
+  assert(slots === 1 || slots === 2);
   const pending = [];
   let halted = false;
   async function execute(i, replay) {
@@ -121,6 +124,20 @@ export async function serviceWorker(payload, options) {
               : {}),
             ...(!error ? { answer: result.answer } : {}),
           });
+          if (
+            unknown &&
+            options.isolate &&
+            result.unknownOutcome &&
+            result.model === model &&
+            result.attempt
+          ) {
+            c.timedOut = !!result.timedOut;
+            cell.quarantined = true;
+            c.seal = digest(c);
+            options.isolate(c);
+            save(run);
+            throw isolated;
+          }
           c.seal = digest(c);
           save(run);
           if (unknown)
@@ -143,6 +160,14 @@ export async function serviceWorker(payload, options) {
   }
   for (const [i, c] of run.cells.entries()) {
     assert.equal(c.hash, payload.tasks[i].hash);
+    if (c.quarantined && options.isolate) {
+      assert(!c.final && c.calls.at(-1)?.unknown);
+      for (const [j, k] of c.calls.entries()) {
+        assert(k.end && k.seal === digest({ ...k, seal: undefined }));
+        assert.equal(!!k.unknown, j === c.calls.length - 1);
+      }
+      continue;
+    }
     if (c.calls.some((k) => !k.end || k.unknown))
       throw Error("Unconfirmed provider attempt");
     if (c.final) await execute(i, true);
@@ -155,12 +180,15 @@ export async function serviceWorker(payload, options) {
       try {
         await execute(pending.shift(), false);
       } catch (e) {
+        if (e === isolated) return;
         halted = true;
         throw e;
       }
     }
   }
-  const settled = await Promise.allSettled([worker(), worker()]);
+  const settled = await Promise.allSettled(
+    Array.from({ length: slots }, () => worker()),
+  );
   // A peer's pause must never mask a failed or unconfirmed dispatch.
   const errors = settled
     .filter((r) => r.status === "rejected")
@@ -169,6 +197,10 @@ export async function serviceWorker(payload, options) {
     const failure = errors.find((e) => e?.message !== "Dispatch paused");
     if (failure) throw failure;
     if (!options.drain) throw errors[0];
+    save(run);
+    return run;
+  }
+  if (pending.length) {
     save(run);
     return run;
   }

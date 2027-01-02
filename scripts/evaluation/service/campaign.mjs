@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { brotliDecompressSync } from "node:zlib";
-import { setTimeout as wait } from "node:timers/promises";
+
 import { seal, open } from "../inventory/campaign.mjs";
 import { digest } from "./digest.mjs";
 import { serviceWorker } from "./service-worker.mjs";
@@ -45,6 +45,7 @@ export const initial = (run, deadline) => ({
   part: 0,
   runs: [],
   timeouts: [],
+  retired: 0,
   audit: [],
   reasoningVersion,
 });
@@ -84,6 +85,8 @@ export function summary(s) {
     groups: s.runs.filter((r) => r.finished).length,
     paths: cells.filter((c) => c.final).length,
     planned: 548,
+    quarantined: cells.filter((c) => c.quarantined).length,
+    remainingSlots: 2 - s.retired,
     attempts: calls.length + s.timeouts.filter((a) => a.replaced).length,
     timeouts: s.timeouts.length,
     unconfirmed: calls.filter((c) => c.unknown || !c.end).length,
@@ -95,46 +98,20 @@ export function summary(s) {
     stopped: !!s.stopped,
   };
 }
-export async function wave(
-  p,
-  s,
-  client,
-  save,
-  stop,
-  mode = "live",
-  rest = wait,
-) {
+export async function wave(p, s, client, save, stop, mode = "live") {
   const model = client.revision;
   if (mode === "live") assert.equal(digest(model), p.model);
   assert.equal(s.reasoningVersion, reasoningVersion);
   assert.equal(s.scope, scope);
+  assert(!s.stopped && s.retired >= 0 && s.retired < 2);
+  assert.equal(
+    s.retired,
+    s.runs.flatMap((r) => r.cells).filter((c) => c.quarantined).length,
+  );
   let failures = 0;
   const send = async (input) => {
-    let res = await client.assess(input);
-    if (res.timedOut) {
-      const event = {
-        hash: digest(input),
-        attempt: res.attempt,
-        at: Date.now(),
-        replaced: false,
-      };
-      s.timeouts.push(event);
-      save();
-      await rest(60000);
-      if (!stop() && !s.stopped) {
-        event.replaced = true;
-        save();
-        res = await client.assess(input);
-        if (res.timedOut)
-          s.timeouts.push({
-            hash: event.hash,
-            attempt: res.attempt,
-            at: Date.now(),
-            replaced: false,
-          });
-      }
-    }
-    if (res.unknownOutcome || res.dispatched !== 1 || res.model !== model)
+    const res = await client.assess(input);
+    if (res.model !== model || (!res.unknownOutcome && res.dispatched !== 1))
       s.stopped = true;
     failures = res.failure || !res.usage ? failures + 1 : 0;
     if (failures >= 5) s.stopped = true;
@@ -147,13 +124,24 @@ export async function wave(
       const previous = s.runs[index];
       if (previous?.finished) {
         assert.equal(previous.scope, digest([payload, mode, model]));
-        assert(previous.cells.every((c) => c.final));
+        assert(previous.cells.every((c) => c.final || c.quarantined));
         continue;
       }
       const run = await serviceWorker(payload, {
         mode,
         model,
         previous,
+        slots: 2 - s.retired,
+        isolate: (c) => {
+          if (c.timedOut)
+            s.timeouts.push({
+              hash: c.hash,
+              attempt: c.attempt,
+              at: c.end,
+              replaced: false,
+            });
+          if (++s.retired >= 2) s.stopped = true;
+        },
         drain: true,
         send,
         stop: () => s.stopped || stop(),
@@ -174,6 +162,78 @@ export async function wave(
     save();
   }
 }
+// A job can be retried by GitHub after its upload succeeded. Authenticate and
+// forward that checkpoint without calling the provider a second time.
+export function validateCheckpoint(s, env, part) {
+  assert.equal(s.part, part);
+  assert.equal(s.deadline, Number(env.DEADLINE) * 1000);
+  assert.equal(s.run, env.GITHUB_RUN_ID);
+  assert.equal(s.scope, scope);
+  assert.equal(s.reasoningVersion, reasoningVersion);
+  assert.equal(!!s.drill, env.DRILL === "true");
+  assert(!s.stopped);
+  assert.equal(
+    s.retired,
+    s.runs.flatMap((r) => r.cells).filter((c) => c.quarantined).length,
+  );
+  assert(s.retired < 2);
+}
+export function repairInterrupted(s, p) {
+  assert(!s.stopped);
+  for (const r of s.runs)
+    for (const cell of r.cells) {
+      const c = cell.calls.at(-1);
+      if (!c || c.end) continue;
+      assert(!r.finished && !cell.final && !cell.quarantined);
+      c.end = Date.now();
+      c.error = "Unconfirmed outcome";
+      c.unknown = true;
+      c.interrupted = true;
+      c.seal = digest(c);
+      cell.quarantined = true;
+      if (++s.retired >= 2) s.stopped = true;
+    }
+  audit(s, p);
+}
+function output(s) {
+  const status = JSON.stringify(summary(s), null, 2);
+  fs.appendFileSync(
+    process.env.GITHUB_STEP_SUMMARY,
+    "Campaign checkpoint " + s.part + "\n\n```json\n" + status + "\n```\n",
+  );
+  fs.appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    "more=" +
+      (!s.drill &&
+        !s.stopped &&
+        !s.finished &&
+        Date.now() < s.deadline - 330000) +
+      "\n",
+  );
+}
+const dir = "local-runs/service/";
+export function restore(rescue = false) {
+  const env = process.env;
+  const { key, payload } = unpack(env.SERVICE_INPUT);
+  assert.equal(env.SCOPE, scope);
+  const src = rescue ? dir : "recovered/";
+  const s = open(key, fs.readFileSync(src + "checkpoint.bin"));
+  validateCheckpoint(s, env, Number(env.PART));
+  if (rescue) {
+    repairInterrupted(s, payload);
+    fs.writeFileSync(dir + "checkpoint.bin", seal(key, s), { mode: 0o600 });
+    fs.writeFileSync(dir + "status.json", JSON.stringify(summary(s)));
+    assert(!s.stopped);
+  } else {
+    assert.deepEqual(
+      summary(s),
+      JSON.parse(fs.readFileSync(src + "status.json")),
+    );
+    if (s.drill) assert(s.drillPassed);
+    output(s);
+    console.log("Authenticated cumulative checkpoint. No repeated dispatch.");
+  }
+}
 export async function live() {
   const env = process.env;
   assert.equal(env.SCOPE, scope);
@@ -183,46 +243,71 @@ export async function live() {
     deadline = Number(env.DEADLINE) * 1000;
   assert(Number.isSafeInteger(part) && part >= 1 && part <= 14);
   assert(Number.isSafeInteger(deadline) && deadline <= Date.now() + 43260000);
+  const drill = env.DRILL === "true";
   const s =
     part === 1
-      ? initial(env.GITHUB_RUN_ID, deadline)
+      ? { ...initial(env.GITHUB_RUN_ID, deadline), drill }
       : open(key, fs.readFileSync("prior/checkpoint.bin"));
-  assert.equal(s.part, part - 1);
-  assert.equal(s.deadline, deadline);
-  assert.equal(s.run, env.GITHUB_RUN_ID);
-  assert.equal(s.scope, scope);
-  assert(!s.finished && !s.stopped);
+  validateCheckpoint(s, env, part - 1);
+  assert(!s.finished);
   s.part = part;
-  const dir = "local-runs/service/";
   fs.mkdirSync(dir, { recursive: true });
   function save() {
     fs.writeFileSync(dir + "pending", seal(key, s), { mode: 0o600 });
     fs.renameSync(dir + "pending", dir + "checkpoint.bin");
   }
-  const { liveAdapter } = await import("../../day30/client.mjs");
-  const client = liveAdapter({ timeoutMs: 240000 });
-  delete env.MT_TESTER_KEY;
-  const until = Math.min(
-    deadline - 330000,
-    Date.now() + (part === 1 ? 3 : 56) * 60000,
-  );
   save();
   try {
-    await wave(payload, s, client, save, () => Date.now() >= until);
+    if (drill) {
+      assert(!env.MT_TESTER_KEY && part === 1);
+      let sent = 0;
+      const client = {
+        revision: "fixture",
+        async assess({ text }) {
+          if (++sent === 1)
+            return {
+              attempt: "fault",
+              model: "fixture",
+              unknownOutcome: true,
+              dispatched: 0,
+            };
+          const { requested } = JSON.parse(text);
+          return {
+            model: "fixture",
+            attempt: "scripted",
+            dispatched: 1,
+            usage: { input: 0, output: 0, total: 0 },
+            answer: Object.fromEntries(
+              requested.map((d) => [
+                d,
+                {
+                  grade: "PASS",
+                  citations: ["Response"],
+                  reason: "Scripted drill.",
+                },
+              ]),
+            ),
+          };
+        },
+      };
+      await wave(payload, s, client, save, () => sent >= 9, "fixture");
+      assert.equal(s.retired, 1);
+      assert(summary(s).paths > 0);
+      s.drillPassed = true;
+    } else {
+      const { liveAdapter } = await import("../../day30/client.mjs");
+      const client = liveAdapter({ timeoutMs: 240000 });
+      delete env.MT_TESTER_KEY;
+      const until = Math.min(
+        deadline - 330000,
+        Date.now() + (part === 1 ? 3 : 56) * 60000,
+      );
+      await wave(payload, s, client, save, () => Date.now() >= until);
+    }
   } finally {
     save();
-    const status = JSON.stringify(summary(s), null, 2);
-    fs.writeFileSync(dir + "status.json", status);
-    fs.appendFileSync(
-      env.GITHUB_STEP_SUMMARY,
-      "Campaign checkpoint " + part + "\n\n```json\n" + status + "\n```\n",
-    );
-    fs.appendFileSync(
-      env.GITHUB_OUTPUT,
-      "more=" +
-        (!s.stopped && !s.finished && Date.now() < deadline - 330000) +
-        "\n",
-    );
+    fs.writeFileSync(dir + "status.json", JSON.stringify(summary(s), null, 2));
+    output(s);
   }
   assert(!s.stopped);
 }

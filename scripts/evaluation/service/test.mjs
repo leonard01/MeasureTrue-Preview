@@ -126,23 +126,83 @@ export async function rehearse(encoded) {
   assert.equal(result.explanationChecks, 1116);
   assert(result.finished);
   assert.equal(result.groups, 16);
+  // Repeat the exact incident class with a scripted transport. A missing
+  // reply retires one slot across subsequent groups and wave boundaries.
   const timed = initial("test", 100);
   let n = 0;
+  const isolatedClient = {
+    revision: client.revision,
+    assess: async (x) =>
+      ++n === 1
+        ? {
+            model: client.revision,
+            attempt: "lost",
+            unknownOutcome: true,
+            timedOut: true,
+            dispatched: 0,
+          }
+        : client.assess(x),
+  };
   await wave(
     payload,
     timed,
+    isolatedClient,
+    () => {},
+    () => n >= 7,
+    "fixture",
+  );
+  assert.equal(timed.retired, 1);
+  assert.equal(timed.timeouts.length, 1);
+  assert.equal(timed.timeouts[0].replaced, false);
+  assert(!timed.stopped);
+  const again = open(key, seal(key, timed));
+  const bad = again.runs[0].cells.find((c) => c.quarantined);
+  assert(!bad.final);
+  const before = structuredClone(bad);
+  max = 0;
+  await wave(
+    payload,
+    again,
+    isolatedClient,
+    () => {},
+    () => n >= 35,
+    "fixture",
+  );
+  assert.deepEqual(bad, before);
+  assert.equal(max, 1);
+  assert(again.runs[0].finished && again.runs.length > 1);
+  assert.equal(summary(again).quarantined, 1);
+  assert.equal(summary(again).unconfirmed, 1);
+  assert.equal(summary(again).attempts, n);
+  const both = initial("test", 100);
+  await wave(
+    payload,
+    both,
     {
       revision: client.revision,
-      assess: async (x) =>
-        ++n === 1 ? { timedOut: true, unknownOutcome: true } : client.assess(x),
+      assess: async () => ({
+        model: client.revision,
+        attempt: "lost",
+        unknownOutcome: true,
+        dispatched: 0,
+      }),
     },
     () => {},
-    () => n >= 6,
+    () => false,
     "fixture",
-    async () => {},
   );
-  assert.equal(timed.timeouts.length, 1);
-  assert(timed.timeouts[0].replaced);
+  assert(both.stopped && !both.finished);
+  assert.equal(summary(both).attempts, 2);
+  await assert.rejects(() =>
+    wave(
+      payload,
+      both,
+      client,
+      () => {},
+      () => false,
+      "fixture",
+    ),
+  );
   const unknown = initial("test", 100);
   await assert.rejects(() =>
     wave(
