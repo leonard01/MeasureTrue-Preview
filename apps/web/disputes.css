@@ -1,0 +1,41 @@
+.mtDisputes {
+  margin: 0 0 18px;
+  padding: 16px 22px;
+  overflow-wrap: anywhere;
+}
+.mtDisputes summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.mtDisputes summary span {
+  color: #306756;
+  margin-left: 1em;
+  font-weight: 500;
+}
+.mtDisputes select {
+  max-width: 100%;
+  padding: 7px;
+  border: 1px solid #cbd9df;
+  border-radius: 6px;
+}
+.mtDisputes article {
+  border-top: 1px solid #d9e2e9;
+  padding: 14px 0;
+  line-height: 1.6;
+}
+.mtDisputes p {
+  color: #43576a;
+  margin: 8px 0 12px;
+}
+.mtDisputes article button {
+  display: block;
+  margin-top: 10px;
+}
+.mtDisputes .mtActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mtDisputes input {
+  accent-color: #126254;
+}

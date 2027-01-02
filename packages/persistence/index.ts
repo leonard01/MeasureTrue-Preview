@@ -6,14 +6,25 @@ import { readFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { apply, initial, Invalid, type State } from "../oracle/index.ts";
-import { batchFor, type Sample } from "../oracle/pack.ts";
+import { batchFor, samplePack, type Sample } from "../oracle/pack.ts";
+import { assuranceStore } from "./assurance.ts";
+import { liveWindowStore } from "./live-window.ts";
+import { oracleProfileStore } from "./oracle-profiles.ts";
+import { projectStore } from "./projects.ts";
+import { observationStore } from "./observations.ts";
+import { matrixStore } from "./matrix.ts";
 import type { Command } from "../contracts/index.ts";
 import type { FlowCommand } from "../contracts/flows.ts";
 import type { AuditRun, Pin } from "../contracts/blind.ts";
 import { prepareFlow, listFlows } from "../oracle/flows.ts";
 import type { PairedRound } from "../contracts/paired.ts";
 import type { Run } from "../execution/index.ts";
-import type { Replay, History } from "../execution/replay.ts";
+import {
+  historyEntry,
+  type Frozen,
+  type Replay,
+  type History,
+} from "../execution/replay.ts";
 import type { Definition, Confirmation } from "../execution/replay.ts";
 import type { Study } from "../reporting/checkers.ts";
 import type { Snapshot as Comparison } from "../execution/plan.ts";
@@ -179,10 +190,21 @@ export async function openStore(path: string) {
     return result.rows.map((r) => JSON.parse(String(r.snapshot)));
   }
   async function insertReplay(run: Replay) {
-    const p = run.plan.pin;
+    await insertReplays([run]);
+  }
+  async function insertReplays(runs: Replay[]) {
+    if (
+      !runs.length ||
+      runs.some(
+        (r) => r.plan.id !== runs[0].plan.id || r.batch !== runs[0].batch,
+      )
+    )
+      throw new Invalid("Select one replay definition.");
+    const p = runs[0].plan.pin;
+    // One version guard and one atomic insert for the entire selection.
     const result = await client.execute({
-      sql: "INSERT INTO workflow_replays SELECT ?,?,? WHERE (SELECT MAX(version) FROM revisions WHERE pack=? AND test=?)=?",
-      args: [run.id, p.id, JSON.stringify(run), p.pack, p.id, p.version],
+      sql: "INSERT INTO workflow_replays SELECT json_extract(value,'$.id'),?,value FROM json_each(?) WHERE (SELECT MAX(version) FROM revisions WHERE pack=? AND test=?)=?",
+      args: [p.id, JSON.stringify(runs), p.pack, p.id, p.version],
     });
     if (!result.rowsAffected)
       throw new Invalid("Revision changed. Refresh before replaying.");
@@ -197,12 +219,17 @@ export async function openStore(path: string) {
     if (!row) throw new Invalid("Unknown saved replay.");
     return JSON.parse(String(row.snapshot));
   }
-  async function replayHistory(test: string): Promise<History[]> {
+  async function replayHistory(
+    test: string,
+    current?: Frozen,
+  ): Promise<History[]> {
     const rows = await client.execute({
-      sql: "SELECT json_object('id',id,'label',json_extract(snapshot,'$.plan.label'),'created',json_extract(snapshot,'$.created'),'name',json_extract(snapshot,'$.name'),'end',json_extract(snapshot,'$.end'),'status',json_extract(snapshot,'$.status'),'assessed',json_extract(snapshot,'$.assessed'),'applicable',json_extract(snapshot,'$.applicable')) AS summary FROM workflow_replays WHERE test=? ORDER BY rowid DESC",
+      sql: "SELECT snapshot FROM workflow_replays WHERE test=? ORDER BY rowid DESC",
       args: [test],
     });
-    return rows.rows.map((r) => JSON.parse(String(r.summary)));
+    return rows.rows.map((r) =>
+      historyEntry(JSON.parse(String(r.snapshot)), current),
+    );
   }
   async function startRun(run: Run | Comparison) {
     // One statement checks all approval pins and captures the entire immutable input set.
@@ -457,7 +484,7 @@ export async function openStore(path: string) {
       .from(revisions)
       .where(
         and(
-          eq(revisions.pack, batchFor(source.id).pack),
+          eq(revisions.pack, samplePack(source)),
           eq(revisions.test, source.id),
         ),
       )
@@ -471,7 +498,7 @@ export async function openStore(path: string) {
     const result = await db
       .insert(revisions)
       .values({
-        pack: batchFor(source.id).pack,
+        pack: samplePack(source),
         test: source.id,
         version: state.version,
         state,
@@ -504,8 +531,17 @@ export async function openStore(path: string) {
   await client.execute(
     "CREATE TABLE IF NOT EXISTS workflow_replays (id TEXT PRIMARY KEY,test TEXT NOT NULL,snapshot TEXT NOT NULL)",
   );
+  const projects = await projectStore(client);
+  const matrices = await matrixStore(client);
   return {
+    assurance: await assuranceStore(client),
+    liveWindows: await liveWindowStore(client),
+    observations: await observationStore(client),
+    oracleProfiles: await oracleProfileStore(client),
+    matrices,
+    projects,
     insertReplay,
+    insertReplays,
     insertStudy: (study: Study) => insertEdit("study", study, study.pin),
     studies: () => edits<Study>("T06", "study"),
     insertDraft: (p: Definition) => insertEdit("draft", p, p.pin),

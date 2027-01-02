@@ -200,7 +200,28 @@ const starter = data.examples.map((source, i) => {
     expected,
   };
 });
-export type Sample = (typeof starter)[number];
+export type Sample = (typeof starter)[number] & {
+  source?: {
+    input: {
+      request: string;
+      instructions: string;
+      policy: Record<string, unknown>;
+      records: Facts[];
+    };
+    replies: { answer: Record<string, string> }[];
+  };
+};
+export function samplePack(s: Sample) {
+  return s.source && /^G[a-f0-9]{12}$/.test(s.id)
+    ? "suite-" +
+        s.id +
+        "-" +
+        createHash("sha256")
+          .update(JSON.stringify(s))
+          .digest("hex")
+          .slice(0, 16)
+    : batchFor(s.id).pack;
+}
 // Each pair keeps the structured decision fixed. The research verdict tests
 // the varying obligation. Additional duties are met by both saved replies.
 const additions = [

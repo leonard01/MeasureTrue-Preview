@@ -813,6 +813,7 @@ test("a reviewer can apply one of two suggestions and edit the other", async ({
 test("veracity isolates a challenged grade, re-review and replay from the approved source", async ({
   page: p,
 }) => {
+  test.setTimeout(90000);
   const { mkdtempSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");

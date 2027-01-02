@@ -48,7 +48,7 @@ import {
 import { Button } from "../../packages/ui/button.tsx";
 import "./style.css";
 import { FlowPanel } from "./FlowPanel.tsx";
-import { BlindReview } from "./BlindReview.tsx";
+
 import { Execution, useRunCatalog } from "./Execution.tsx";
 import { Dashboard } from "./Dashboard.tsx";
 import { Veracity } from "./Veracity.tsx";
@@ -62,6 +62,19 @@ import type {
   Member,
 } from "../../packages/contracts/flows.ts";
 
+const BlindReview = React.lazy(() =>
+  import("./BlindReview.tsx").then((m) => ({ default: m.BlindReview })),
+);
+const AML = React.lazy(() => import("./AML.tsx"));
+const InventoryOracle = React.lazy(() => import("./InventoryOracle.tsx"));
+const OracleProfiles = React.lazy(() => import("./OracleProfiles.tsx"));
+const Disputes = React.lazy(() =>
+  import("./Disputes.tsx").then(({ Disputes }) => ({ default: Disputes })),
+);
+const ReplySuggestions = React.lazy(() => import("./ReplySuggestions.tsx"));
+const Projects = React.lazy(() =>
+  import("./Projects.tsx").then((m) => ({ default: m.Projects })),
+);
 const client = new QueryClient({
   defaultOptions: {
     queries: { retry: false, staleTime: Infinity },
@@ -93,34 +106,72 @@ const findNext = (t: TestView) =>
     t.replies.findIndex((_, i) => t.reviews[i + 1]?.status !== "verified"),
     0,
   ) + 1;
+const Examples = React.lazy(() => import("./Examples.tsx"));
+function Brand() {
+  return (
+    <div className="brand">
+      <svg width="36" height="34" viewBox="0 0 40 34" aria-hidden="true">
+        <path
+          d="M4 28V6L16 19L31 3"
+          stroke="#63e2ca"
+          strokeWidth="4"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <path
+          d="M18 7l5 5M31 17v11"
+          stroke="white"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+      </svg>
+      <strong>
+        Measure<span>True</span>
+      </strong>
+    </div>
+  );
+}
 function App() {
   const activity = useActivity();
-  const logId = /^#log\/(T(?:0[1-9]|1[0-2]))$/.exec(location.hash)?.[1];
-  const [id, setId] = useState(logId ?? "T04"),
+  const logId = /^#log\/(T(?:0[1-9]|1[0-2])|G[a-f0-9]{12})$/.exec(
+    location.hash,
+  )?.[1];
+  const generated = /^#review\/(T06|G[a-f0-9]{12})$/.exec(location.hash)?.[1];
+  const [id, setId] = useState(generated ?? logId ?? "T04"),
     [page, setPage] = useState(
-      logId
-        ? 2
-        : [
-              "#veracity",
-              "#independence",
-              "#rp1",
-              "#rp1b",
-              "#rp1c",
-              "#rp1d",
-            ].includes(location.hash)
-          ? 7
-          : location.hash === "#suite"
-            ? 1
-            : location.hash === "#runs" ||
-                location.hash === "#profiles" ||
-                location.hash.startsWith("#replay")
-              ? 5
-              : ["#blind", "#investigate"].includes(location.hash)
-                ? 4
-                : location.hash === "#flows" ||
-                    location.hash.startsWith("#exception-")
-                  ? 3
-                  : 6,
+      /^#aml(?:\/|$)/.test(location.hash) ? 11 : location.hash.startsWith("#inventory")
+        ? 10
+        : location.hash === "#oracle-profiles"
+          ? 9
+          : location.hash === "#projects"
+            ? 8
+            : generated
+              ? generated === "T06" ? 3 : 0
+              : logId
+                ? 2
+                : [
+                      "#veracity",
+                      "#independence",
+                      "#rp1",
+                      "#rp1b",
+                      "#rp1c",
+                      "#rp1d",
+                    ].includes(location.hash)
+                  ? 7
+                  : location.hash === "#suite"
+                    ? 1
+                    : location.hash === "#runs" ||
+                        location.hash.startsWith("#matrix") ||
+                        location.hash === "#profiles" ||
+                        location.hash.startsWith("#replay")
+                      ? 5
+                      : ["#blind", "#investigate"].includes(location.hash)
+                        ? 4
+                        : location.hash === "#flows" ||
+                            location.hash.startsWith("#exception-")
+                          ? 3
+                          : 6,
     );
   const paired = useQuery({
     queryKey: ["paired"],
@@ -136,6 +187,7 @@ function App() {
     [item, setItem] = useState<number | null>(null),
     [code, setCode] = useState(false);
   const [draft, setDraft] = useState<Checks | null>(null);
+  const [manual, setManual] = useState<Record<string, number[]>>({});
   const suite = useQuery({
     queryKey: ["suite"],
     queryFn: () => api<TestSummary[]>("suite"),
@@ -185,10 +237,19 @@ function App() {
     });
   }
   const mutation = useMutation({
-    mutationFn: ({ cmd }: { cmd: Command; done?: () => void }) =>
-      api<TestView>("tests/" + id, cmd),
+    mutationFn: ({
+      cmd,
+      target,
+    }: {
+      cmd: Command;
+      target?: string;
+      done?: () => void;
+    }) => api<TestView>("tests/" + (target ?? id), cmd),
     onSuccess: (v, { done }) => {
       client.setQueryData([v.id], v);
+      client.invalidateQueries({ queryKey: ["projects"] });
+      client.invalidateQueries({ queryKey: ["replays"] });
+      client.invalidateQueries({ queryKey: ["replay-tests", v.id] });
       client.invalidateQueries({ queryKey: ["activity"] });
       client.invalidateQueries({ queryKey: ["flows"] });
       client.invalidateQueries({ queryKey: ["suite"] });
@@ -208,6 +269,26 @@ function App() {
     done = list.filter((x) => x.status === "Approved").length;
   const tab = t.checks ? (step ?? nextStep(t)) : 0,
     reply = item ?? findNext(t);
+  const pending =
+    tab === 2 && t.replySuggestions && !t.approved
+      ? t.replies
+          .map((_, i) => i + 1)
+          .filter((i) => !t.reviews[i] && t.comparisons[i])
+      : [];
+  const grouped = pending.length > 0 && item === null;
+  const generatedReview = page === 0 && t.id.startsWith("G");
+  const quickStart =
+    generatedReview &&
+    tab === 0 &&
+    step === null &&
+    (!t.reviews[0] ||
+      (t.reviews[0].acceptedProposal === false &&
+        !t.reviews[0].confirmed.length &&
+        t.reviews[0].status === "recorded"));
+  const quickApproval = generatedReview && tab === 3 && (t.ready || t.approved);
+  const aside = manual[t.id] ?? [];
+  const changeSelection = (ids: number[]) =>
+    setManual((previous) => ({ ...previous, [t.id]: ids }));
   const send: Send = (cmd, done) =>
     mutation.mutate({ cmd: { ...cmd, version: t.version }, done });
   function go(
@@ -215,6 +296,7 @@ function App() {
     target = id,
     phase: number | null = null,
     selection: number | null = null,
+    network = false,
   ) {
     if (draft && !confirm("Discard your unsaved check edits?")) return;
     const showPair =
@@ -226,24 +308,34 @@ function App() {
     history.replaceState(
       null,
       "",
-      where === 7
-        ? "#veracity"
-        : where === 1
-          ? "#suite"
-          : where === 2
-            ? "#log/" + target
-            : where === 5
-              ? "#runs"
-              : where === 4
-                ? paired.data?.tests.some((x) => x.id === target) ||
-                  target === "T07"
-                  ? "#investigate"
-                  : "#blind"
-                : where === 3 || where === 0
-                  ? "#flows"
-                  : where === 6
-                    ? "#paired"
-                    : location.pathname,
+      where === 11 ? "#aml/shift" : where === 10
+        ? "#inventory"
+        : where === 9
+          ? "#oracle-profiles"
+          : where === 5 && network
+            ? "#matrix/" + target
+            : where === 8
+              ? "#projects"
+              : where === 0 && target.startsWith("G")
+                ? "#review/" + target
+                : where === 7
+                  ? "#veracity"
+                  : where === 1
+                    ? "#suite"
+                    : where === 2
+                      ? "#log/" + target
+                      : where === 5
+                        ? "#runs"
+                        : where === 4
+                          ? paired.data?.tests.some((x) => x.id === target) ||
+                            target === "T07"
+                            ? "#investigate"
+                            : "#blind"
+                          : where === 3 || where === 0
+                            ? "#flows"
+                            : where === 6
+                              ? "#paired"
+                              : location.pathname,
     );
     setStep(phase);
     setItem(selection);
@@ -263,28 +355,16 @@ function App() {
     <>
       <header>
         <div className="wrap bar">
-          <div className="brand">
-            <svg width="36" height="34" viewBox="0 0 40 34" aria-hidden="true">
-              <path
-                d="M4 28V6L16 19L31 3"
-                stroke="#63e2ca"
-                strokeWidth="4"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                fill="none"
-              />
-              <path
-                d="M18 7l5 5M31 17v11"
-                stroke="white"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-            </svg>
-            <strong>
-              Measure<span>True</span>
-            </strong>
-          </div>
+          <Brand />
           <nav>
+            <button
+              disabled={busy}
+              aria-current={page === 8 ? "page" : undefined}
+              onClick={() => go(8)}
+            >
+              <FolderOpen />
+              Projects
+            </button>
             {nav.map((n, index) => {
               const i = index >= 3 ? index + 1 : index;
               const Icon = [BookOpenCheck, Library, History, Scale, Columns2][
@@ -295,7 +375,13 @@ function App() {
                   key={n}
                   disabled={busy}
                   aria-current={
-                    (page === 3 || page === 6 || page === 7 ? 0 : page) === i
+                    (page === 3 ||
+                    page === 6 ||
+                    page === 7 ||
+                    page === 9 ||
+                    page === 10
+                      ? 0
+                      : page) === i
                       ? "page"
                       : undefined
                   }
@@ -312,41 +398,86 @@ function App() {
       </header>
       <main className="wrap">
         <div className="crumb">
-          <FolderOpen /> Customer Returns <ChevronRight />
-          {page === 7
-            ? "Oracle · T08 and T09"
-            : page === 6
-              ? "Oracle"
-              : page === 5
-                ? "Workflow and profile runs"
-                : page === 4
-                  ? "Oracle · Independent review"
-                  : page === 3
-                    ? "Oracle · Assisted review"
-                    : page === 1
-                      ? list.length + " predefined tests"
-                      : t.id + " · Revision " + t.revision}
+          <FolderOpen />{" "}
+          {page === 11 ? "AML Investigation" : page === 10
+            ? "Inventory Operations"
+            : page === 9
+              ? "Customer Returns"
+              : page === 8 || page === 5
+                ? "Workspace"
+                : t?.title.startsWith("Workshop room")
+                  ? "Workshop Scheduling"
+                  : "Customer Returns"}{" "}
+          <ChevronRight />
+          {page === 11 ? "Research demo" : page === 10
+            ? "Oracle"
+            : page === 9
+              ? "Oracle · Policy study"
+              : page === 8
+                ? "Projects"
+                : page === 7
+                  ? "Oracle · Test assurance"
+                  : page === 6
+                    ? "Oracle"
+                    : page === 5
+                      ? "Workflow and profile runs"
+                      : page === 4
+                        ? "Oracle · Independent review"
+                        : page === 3
+                          ? "Oracle · Assisted review"
+                          : page === 1
+                            ? list.length + " predefined tests"
+                            : t.id + " · Revision " + t.revision}
         </div>
         <div className="heading">
           <h1>
-            {page === 7
-              ? "Test veracity"
-              : page === 6
-                ? "Approval dashboard"
-                : page === 3
-                  ? "Review by customer flow"
-                  : page === 0
-                    ? t.title
-                    : nav[page >= 4 ? page - 1 : page]}
+            {page === 11 ? "AML Oracle review" : page === 10
+              ? "Review Inventory tests"
+              : page === 9
+                ? "Oracle profiles"
+                : page === 8
+                  ? "Testing projects"
+                  : page === 7
+                    ? "Test veracity"
+                    : page === 6
+                      ? "Approval dashboard"
+                      : page === 3
+                        ? "Review by customer flow"
+                        : page === 0
+                          ? t.title
+                          : nav[page >= 4 ? page - 1 : page]}
           </h1>
           <div className="flex flex-wrap items-center gap-3">
+            {(page === 6 || page === 8) && (
+              <Button
+                onClick={() => {
+                  if (!draft || confirm("Discard your unsaved check edits?"))
+                    location.hash = "examples";
+                }}
+              >
+                <Library /> Browse AUT examples
+              </Button>
+            )}
             {(page === 0 || page === 2) && <Status text={t.status} />}
-            {page === 7 ? (
+            {page === 9 || page === 10 || page === 11 ? (
+              <Button variant="outline" onClick={() => go(6, "T04")}>
+                Back to Oracle
+              </Button>
+            ) : page === 8 ||
+              page === 5 ||
+              (page !== 6 && id.startsWith("G")) ? null : page === 7 ? (
               <Button variant="outline" onClick={() => go(6)}>
                 Back to Oracle
               </Button>
             ) : page === 6 ? (
               <>
+                <Button variant="outline" onClick={() => go(11)}>AML investigation</Button>
+                <Button variant="outline" onClick={() => go(10)}>
+                  <Package /> Inventory review
+                </Button>
+                <Button variant="outline" onClick={() => go(9)}>
+                  Oracle profiles
+                </Button>
                 <Button variant="outline" onClick={() => go(7)}>
                   Test veracity
                 </Button>
@@ -383,7 +514,24 @@ function App() {
             </button>
           </div>
         )}
-        {page === 7 ? (
+        {page === 11 ? <React.Suspense fallback={<p role="status">Opening investigations…</p>}><AML /></React.Suspense> : page === 10 ? (
+          <React.Suspense fallback={<p role="status">Opening inventory…</p>}>
+            <InventoryOracle />
+          </React.Suspense>
+        ) : page === 9 ? (
+          <React.Suspense fallback={<p role="status">Loading comparison…</p>}>
+            <OracleProfiles paired={paired.data} />
+          </React.Suspense>
+        ) : page === 8 ? (
+          <React.Suspense fallback={<p role="status">Opening projects…</p>}>
+            <Projects
+              compare={(target) => go(5, target, null, null, true)}
+              tests={list}
+              open={(target) => go(0, target)}
+              saved={() => go(1)}
+            />
+          </React.Suspense>
+        ) : page === 7 ? (
           <Veracity openOracle={() => go(6)} />
         ) : page === 6 ? (
           paired.error || suite.error || flows.error ? (
@@ -397,14 +545,19 @@ function App() {
               </Button>
             </p>
           ) : paired.data && flows.data ? (
-            <Dashboard
-              suite={list}
-              paired={paired.data}
-              flows={flows.data}
-              activity={activity.error ? undefined : activity.data}
-              initial={id}
-              go={go}
-            />
+            <>
+              <React.Suspense fallback={null}>
+                <Disputes open={(target) => go(0, target)} />
+              </React.Suspense>
+              <Dashboard
+                suite={list}
+                paired={paired.data}
+                flows={flows.data}
+                activity={activity.error ? undefined : activity.data}
+                initial={id}
+                go={go}
+              />
+            </>
           ) : (
             <p role="status">Loading approval queue…</p>
           )
@@ -413,11 +566,28 @@ function App() {
         ) : page === 5 ? (
           <Execution
             openOracle={() => go(6, "T04")}
-            reviewReference={(target) => go(0, target, 0)}
+            reviewReference={(target, selection, prefillVersion) => {
+              const open = () =>
+                go(
+                  0,
+                  target,
+                  selection ? 2 : target.startsWith("G") ? null : 0,
+                  prefillVersion === undefined ? selection : null,
+                );
+              if (prefillVersion === undefined) open();
+              else if (!busy)
+                mutation.mutate({
+                  target,
+                  cmd: { action: "prefill", version: prefillVersion },
+                  done: open,
+                });
+            }}
             activity={activity.error ? undefined : activity.data}
           />
         ) : page === 4 ? (
-          <BlindReview paired={paired.data} failed={!!paired.error} />
+          <React.Suspense fallback={<p role="status">Loading blind review…</p>}>
+            <BlindReview paired={paired.data} failed={!!paired.error} />
+          </React.Suspense>
         ) : page === 3 ? (
           <fieldset disabled={busy || flows.isFetching} className="layout">
             {flow && flows.data ? (
@@ -461,7 +631,10 @@ function App() {
             )}
           </fieldset>
         ) : (
-          <fieldset disabled={busy} className="layout">
+          <fieldset
+            disabled={busy}
+            className={generatedReview ? "singleReview" : "layout"}
+          >
             {page === 2 && (
               <label className="panel logPicker">
                 Test history
@@ -469,7 +642,7 @@ function App() {
                   value={id}
                   onChange={(event) => go(2, event.target.value)}
                 >
-                  {list.map((x) => (
+                  {(id.startsWith("G") ? [t, ...list] : list).map((x) => (
                     <option key={x.id} value={x.id}>
                       {x.id} · {x.title}
                     </option>
@@ -477,58 +650,109 @@ function App() {
                 </select>
               </label>
             )}
-            <aside
-              className={page === 2 ? "panel queue logQueue" : "panel queue"}
-            >
-              <h2>
-                <ClipboardList /> {page === 2 ? "Test history" : "Review queue"}
-              </h2>
-              {list.map((x) => (
-                <button
-                  key={x.id}
-                  className={id === x.id ? "active" : ""}
-                  onClick={() => go(page === 2 ? 2 : 0, x.id)}
-                >
-                  <div className="row">
-                    <b>{x.id}</b>
-                    {x.status === "Approved" ? (
-                      <CheckCircle2 />
-                    ) : (
-                      <small>
-                        {x.count} {x.count === 1 ? "reply" : "replies"}
-                      </small>
-                    )}
-                  </div>
-                  {x.title}
-                </button>
-              ))}
-              <div className="queueFoot">
-                <span>Approved</span>
-                <b>
-                  {done}/{list.length}
-                </b>
-                <progress
-                  aria-label="Tests approved"
-                  value={done}
-                  max={list.length}
-                />
-              </div>
-            </aside>
+            {!generatedReview && (
+              <aside
+                className={page === 2 ? "panel queue logQueue" : "panel queue"}
+              >
+                <h2>
+                  <ClipboardList />{" "}
+                  {page === 2 ? "Test history" : "Review queue"}
+                </h2>
+                {(id.startsWith("G") ? [t] : list).map((x) => (
+                  <button
+                    key={x.id}
+                    className={id === x.id ? "active" : ""}
+                    onClick={() => go(page === 2 ? 2 : 0, x.id)}
+                  >
+                    <div className="row">
+                      <b>{x.id}</b>
+                      {x.status === "Approved" ? (
+                        <CheckCircle2 />
+                      ) : (
+                        <small>
+                          {x.count} {x.count === 1 ? "reply" : "replies"}
+                        </small>
+                      )}
+                    </div>
+                    {x.title}
+                  </button>
+                ))}
+                <div className="queueFoot">
+                  <span>Approved</span>
+                  <b>
+                    {id.startsWith("G")
+                      ? t.approved
+                        ? "1/1"
+                        : "0/1"
+                      : done + "/" + list.length}
+                  </b>
+                  <progress
+                    aria-label="Tests approved"
+                    value={id.startsWith("G") ? Number(t.approved) : done}
+                    max={id.startsWith("G") ? 1 : list.length}
+                  />
+                </div>
+              </aside>
+            )}
             <div className="work" key={id}>
               {page === 2 ? (
-                <Log t={t} back={() => go(t.approved ? 1 : 3)} />
+                <Log
+                  t={t}
+                  back={() => go(id.startsWith("G") ? 0 : t.approved ? 1 : 3)}
+                />
               ) : (
                 <>
                   <div className="row mb-3">
-                    <Button variant="outline" onClick={() => go(3)}>
-                      Back to group
+                    <Button
+                      variant="outline"
+                      onClick={() => go(id.startsWith("G") ? 8 : 3)}
+                    >
+                      {id.startsWith("G")
+                        ? "Back to projects"
+                        : "Back to group"}
                     </Button>
                     <span className="muted">
-                      {t.exposed
-                        ? "Assisted investigation · Proposals already shown"
-                        : "Investigate · Manual review"}
+                      {t.id.startsWith("G")
+                        ? t.exposed
+                          ? "CP1 suggestions · Human review · No live Oracle calls"
+                          : "Manual review · No live Oracle calls"
+                        : t.exposed
+                          ? "Assisted investigation · Proposals already shown"
+                          : "Investigate · Manual review"}
                     </span>
+                    {t.approved && (
+                      <Button onClick={() => go(5, t.id, null, null, true)}>
+                        Compare networks
+                      </Button>
+                    )}
                   </div>
+                  {generatedReview && (
+                    <details className="reviewSource">
+                      <summary>Test details and evidence</summary>
+                      <Evidence
+                        t={t}
+                        code={code}
+                        setCode={setCode}
+                        index={0}
+                        draft={draft}
+                      />
+                      <details>
+                        <summary>Full test record and review history</summary>
+                        <pre>{JSON.stringify(t, null, 2)}</pre>
+                      </details>
+                      {t.checks && (
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            location.hash = "#replay/" + t.id;
+                            location.reload();
+                          }}
+                        >
+                          View replay history
+                        </Button>
+                      )}
+                    </details>
+                  )}
                   <div className="steps panel">
                     {steps.map((name, i) => (
                       <button
@@ -556,12 +780,23 @@ function App() {
                       </button>
                     ))}
                   </div>
-                  {tab === 2 && (
+                  {tab === 2 && !grouped && (
                     <div className="replyTabs">
+                      {pending.length > 0 && (
+                        <button
+                          aria-pressed={grouped}
+                          onClick={() => {
+                            mutation.reset();
+                            setItem(null);
+                          }}
+                        >
+                          Group suggestions ({pending.length})
+                        </button>
+                      )}
                       {t.replies.map((r, i) => (
                         <button
                           key={i}
-                          aria-pressed={reply === i + 1}
+                          aria-pressed={!grouped && reply === i + 1}
                           onClick={() => {
                             mutation.reset();
                             setItem(i + 1);
@@ -573,75 +808,127 @@ function App() {
                       ))}
                     </div>
                   )}
-                  <div className="panes">
-                    <Evidence
-                      t={t}
-                      code={code}
-                      setCode={setCode}
-                      index={tab === 2 ? reply : 0}
-                      draft={draft}
-                    />
-                    {tab === 1 ? (
-                      <Editor
+                  {grouped || quickStart || quickApproval ? (
+                    <React.Suspense
+                      fallback={<p role="status">Opening suggestions…</p>}
+                    >
+                      <ReplySuggestions
+                        key={t.id + "-" + t.version}
                         t={t}
+                        mode={
+                          quickStart
+                            ? "start"
+                            : quickApproval
+                              ? "approval"
+                              : "group"
+                        }
                         send={send}
+                        openStage={(stage) => go(0, id, stage)}
+                        log={() => go(2, id)}
+                        pending={pending}
+                        aside={aside}
+                        change={changeSelection}
+                        edit={setItem}
+                        confirm={(items, approve) => {
+                          const remaining = t.replies.findIndex(
+                            (_, i) =>
+                              !items.includes(i + 1) &&
+                              t.reviews[i + 1]?.status !== "verified",
+                          );
+                          send(
+                            { action: approve ? "approve" : "accept", items },
+                            () => {
+                              if (remaining < 0)
+                                go(0, id, t.gaps.length ? 1 : 3);
+                              else {
+                                setItem(remaining + 1);
+                                window.scrollTo(0, 0);
+                              }
+                            },
+                          );
+                        }}
+                      />
+                    </React.Suspense>
+                  ) : (
+                    <div className="panes">
+                      <Evidence
+                        t={t}
+                        code={code}
+                        setCode={setCode}
+                        index={tab === 2 ? reply : 0}
                         draft={draft}
-                        set={setDraft}
-                        next={() => go(0, id, 2)}
                       />
-                    ) : tab === 3 ? (
-                      <Approval
-                        t={t}
-                        send={send}
-                        go={go}
-                        next={
-                          list.find(
-                            (x) => x.status !== "Approved" && x.id !== t.id,
-                          )?.id
-                        }
-                      />
-                    ) : (
-                      <Judgment
-                        key={
-                          id +
-                          "-" +
-                          tab +
-                          "-" +
-                          reply +
-                          "-" +
-                          (t.reviews[tab === 0 ? 0 : reply]?.status ?? "-")
-                        }
-                        t={t}
-                        send={send}
-                        index={tab === 0 ? 0 : reply}
-                        next={() => {
-                          if (!tab) go(0, id, 1);
-                          else if (
-                            t.replies.some(
-                              (_, i) =>
-                                i + 1 !== reply &&
-                                t.reviews[i + 1]?.status !== "verified",
+                      {tab === 1 ? (
+                        <Editor
+                          t={t}
+                          send={send}
+                          draft={draft}
+                          set={setDraft}
+                          next={() => go(0, id, 2)}
+                        />
+                      ) : tab === 3 ? (
+                        <Approval
+                          key={t.id + "-" + t.version}
+                          t={t}
+                          send={send}
+                          go={go}
+                          next={
+                            list.find(
+                              (x) => x.status !== "Approved" && x.id !== t.id,
+                            )?.id
+                          }
+                        />
+                      ) : (
+                        <Judgment
+                          key={
+                            id +
+                            "-" +
+                            tab +
+                            "-" +
+                            reply +
+                            "-" +
+                            (t.reviews[tab === 0 ? 0 : reply]?.status ?? "-") +
+                            String(t.replySuggestions)
+                          }
+                          t={t}
+                          send={send}
+                          index={tab === 0 ? 0 : reply}
+                          onEdit={() => {
+                            if (
+                              pending.includes(reply) &&
+                              !aside.includes(reply)
                             )
-                          )
-                            setItem(
-                              t.replies.findIndex(
+                              changeSelection([...aside, reply]);
+                          }}
+                          next={() => {
+                            if (!tab) go(0, id, 1);
+                            else if (
+                              t.replies.some(
                                 (_, i) =>
                                   i + 1 !== reply &&
                                   t.reviews[i + 1]?.status !== "verified",
-                              ) + 1,
-                            );
-                          else go(0, id, 3);
-                        }}
-                      />
-                    )}
-                  </div>
+                              )
+                            )
+                              setItem(
+                                t.replies.findIndex(
+                                  (_, i) =>
+                                    i + 1 !== reply &&
+                                    t.reviews[i + 1]?.status !== "verified",
+                                ) + 1,
+                              );
+                            else go(0, id, 3);
+                          }}
+                        />
+                      )}
+                    </div>
+                  )}
                 </>
               )}
             </div>
           </fieldset>
         )}
         <footer>
-          MeasureTrue v0.2 <span>Local workspace · Saved examples</span>
+          MeasureTrue v0.2.9 <span>Local workspace</span>
         </footer>
       </main>
     </>
@@ -974,18 +1261,56 @@ function Judgment({
   send,
   index,
   next,
-}: Tools & { index: number; next: () => void }) {
+  onEdit,
+}: Tools & { index: number; next: () => void; onEdit: () => void }) {
   const existing = t.reviews[index],
     ref = t.comparisons[index],
     confirmed = existing?.status === "verified";
+  const proposal =
+    !existing && index > 0 && t.replySuggestions ? ref : undefined;
   const [editing, setEditing] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>(
-    existing?.answers ?? {},
+    existing?.answers ?? proposal?.answers ?? {},
   );
-  const [reason, setReason] = useState(existing?.note ?? ""),
-    [resolution, setResolution] = useState("");
-  const [evidence, setEvidence] = useState<string[]>(existing?.evidence ?? []);
+  const [customReason, setReason] = useState<string | null>(null),
+    [resolution, setResolution] = useState(
+      existing?.status === "recorded" &&
+        (existing.assisted || t.id.startsWith("G")) &&
+        existing.note !== ref?.reason &&
+        t.duties.some((d) => existing.answers[d.id] !== ref?.answers[d.id])
+        ? existing.note
+        : "",
+    );
+  const [evidence, setEvidence] = useState<string[]>(
+    existing?.evidence ?? proposal?.evidence ?? [],
+  );
+  const previousAnswers = existing?.answers ?? proposal?.answers;
+  const preserved =
+    previousAnswers &&
+    t.duties.every((d) => answers[d.id] === previousAnswers[d.id]);
+  const fromSelection =
+    t.id.startsWith("G") &&
+    evidence.length &&
+    t.duties.every((d) => answers[d.id])
+      ? "Based on " +
+        evidence.join(", ") +
+        ", " +
+        t.duties
+          .map((d) => d.label + " · " + options[answers[d.id]])
+          .join(", ") +
+        "."
+      : "";
+  const reason =
+    customReason ??
+    (preserved ? (existing?.note ?? proposal?.reason ?? "") : fromSelection);
+  const unchanged =
+    proposal &&
+    t.duties.every((d) => answers[d.id] === proposal.answers[d.id]) &&
+    evidence.length === proposal.evidence.length &&
+    evidence.every((id) => proposal.evidence.includes(id)) &&
+    reason === proposal.reason;
   const mismatch =
+    !!existing &&
     !!ref &&
     Object.entries(ref.answers).some(([k, v]) => existing.answers[k] !== v);
   const needsReason = mismatch || existing?.status === "disputed";
@@ -1011,8 +1336,13 @@ function Judgment({
       </div>
       {!existing || editing ? (
         <form
+          onChange={onEdit}
           onSubmit={(e) => {
             e.preventDefault();
+            if (unchanged) {
+              send({ action: "accept", item: index }, next);
+              return;
+            }
             send(
               {
                 action: editing ? "amend" : "judge",
@@ -1025,15 +1355,47 @@ function Judgment({
             );
           }}
         >
-          <p className="muted">
-            {editing
-              ? "This revision will be recorded as assisted. Previous judgments stay in the log."
-              : t.exposed
-                ? "You have seen the saved proposal. This judgment will be recorded as assisted."
-                : index
-                  ? "Judge each duty from the saved reply."
-                  : "Decide from the records before revealing the proposed answers."}
-          </p>
+          {!editing && t.id.startsWith("G") && !proposal && (
+            <div className="info">
+              <Button
+                type="button"
+                onClick={() =>
+                  send(
+                    index
+                      ? { action: "prefill" }
+                      : { action: "suggest", item: index },
+                  )
+                }
+              >
+                {index ? "Use reply suggestions" : "Show assisted proposal"}
+              </Button>
+              <p>
+                {index
+                  ? "Prefill the remaining replies, or enter your own assessment below."
+                  : "Open the saved suggestion, or assess the evidence independently below."}
+              </p>
+            </div>
+          )}
+          {proposal && (
+            <div className="info">
+              <b>Suggested assessment</b>
+              <p>
+                Check the answers, evidence and reason below. Change any field
+                or confirm to continue.
+              </p>
+            </div>
+          )}
+          {!proposal && (
+            <p className="muted">
+              {editing
+                ? "This revision will be recorded as assisted. Previous judgments stay in the log."
+                : t.exposed
+                  ? "You have seen the saved proposal. This judgment will be recorded as assisted."
+                  : index
+                    ? "Judge each duty from the saved reply."
+                    : "Decide from the records before revealing the proposed answers."}
+            </p>
+          )}
           {t.duties.map((d, i) => (
             <label key={d.id}>
               {i + 1}. {d.label}
@@ -1062,13 +1424,14 @@ function Judgment({
                 type="button"
                 key={r.id}
                 aria-pressed={evidence.includes(r.id)}
-                onClick={() =>
+                onClick={() => {
+                  onEdit();
                   setEvidence(
                     evidence.includes(r.id)
                       ? evidence.filter((x) => x !== r.id)
                       : [...evidence, r.id],
-                  )
-                }
+                  );
+                }}
               >
                 {evidence.includes(r.id) && <Check />}
                 {r.id}
@@ -1094,9 +1457,28 @@ function Judgment({
               !t.duties.every((d) => answers[d.id])
             }
           >
-            {editing ? "Record correction" : "Record and compare"}{" "}
+            {unchanged
+              ? "Confirm suggestion"
+              : editing || proposal
+                ? "Record correction"
+                : "Record and compare"}{" "}
             <ArrowRight />
           </Button>
+          {proposal && (
+            <Button
+              type="button"
+              className="mt-2 w-full"
+              variant="outline"
+              onClick={() => {
+                onEdit();
+                setAnswers(unchanged ? {} : proposal.answers);
+                setReason(null);
+                setEvidence(unchanged ? [] : proposal.evidence);
+              }}
+            >
+              {unchanged ? "Clear and enter my own" : "Restore suggestion"}
+            </Button>
+          )}
           {editing && (
             <Button
               type="button"
@@ -1402,19 +1784,40 @@ function Editor({
       ) : (
         <>
           <Button
-            variant={missing.length ? "default" : "outline"}
+            variant={missing.length && !t.fixes?.length ? "default" : "outline"}
             className="w-full"
             onClick={() => set(structuredClone(baseline))}
           >
             <PencilLine /> Edit checks
           </Button>
-          <Button
-            variant={missing.length ? "outline" : "default"}
-            className="mt-2 w-full"
-            onClick={next}
-          >
-            Review saved replies <ArrowRight />
-          </Button>
+          {t.id.startsWith("G") &&
+          !t.replySuggestions &&
+          t.replies.some((_, i) => !t.reviews[i + 1]) ? (
+            <>
+              <Button
+                variant={missing.length ? "outline" : "default"}
+                className="mt-2 w-full"
+                onClick={() => send({ action: "prefill" }, next)}
+              >
+                Review with suggestions <ArrowRight />
+              </Button>
+              <Button variant="outline" className="mt-2 w-full" onClick={next}>
+                {t.exposed ? "Enter replies manually" : "Review independently"}
+              </Button>
+              <p className="muted">
+                Review the remaining suggestions together and set exceptions
+                aside.
+              </p>
+            </>
+          ) : (
+            <Button
+              variant={missing.length ? "outline" : "default"}
+              className="mt-2 w-full"
+              onClick={next}
+            >
+              Review saved replies <ArrowRight />
+            </Button>
+          )}
           {t.checks && (
             <Button
               className="w-full mt-2"
@@ -1441,7 +1844,23 @@ function Approval({
   go: (p: number, id?: string, step?: number, selection?: number) => void;
   next?: string;
 }) {
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState<string | null>(null);
+  const rationale =
+    note ??
+    "Revision " +
+      t.revision +
+      " covers " +
+      t.duties.map((d) => d.label).join(", ") +
+      ". " +
+      (t.replies.length - t.excluded.length) +
+      " of " +
+      t.replies.length +
+      " replies are eligible for comparison." +
+      (t.excluded.length
+        ? " Excluded for uncertainty: " +
+          t.excluded.map((i) => t.replies[i - 1].name).join(", ") +
+          "."
+        : "");
   const reviewed = t.replies.filter(
     (r, i) => t.reviews[i + 1]?.status === "verified",
   ).length;
@@ -1548,9 +1967,9 @@ function Approval({
             connected.
           </p>
           <label>
-            Approval rationale
+            Approval rationale (editable suggestion)
             <textarea
-              value={note}
+              value={rationale}
               maxLength={1800}
               rows={3}
               onChange={(e) => setNote(e.target.value)}
@@ -1558,8 +1977,8 @@ function Approval({
           </label>
           <Button
             className="w-full"
-            disabled={!note.trim()}
-            onClick={() => send({ action: "approve", note })}
+            disabled={!rationale.trim()}
+            onClick={() => send({ action: "approve", note: rationale })}
           >
             <Bookmark />
             Approve revision {t.revision}
@@ -1569,8 +1988,27 @@ function Approval({
     </section>
   );
 }
+function Workbench() {
+  const [preview, setPreview] = useState(() =>
+    /^#examples(?:\/|$)/.test(location.hash),
+  );
+  React.useEffect(() => {
+    function change() {
+      setPreview(/^#examples(?:\/|$)/.test(location.hash));
+    }
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+  return preview ? (
+    <React.Suspense fallback={<main role="status">Opening examples…</main>}>
+      <Examples brand={<Brand />} />
+    </React.Suspense>
+  ) : (
+    <App />
+  );
+}
 createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={client}>
-    <App />
+    <Workbench />
   </QueryClientProvider>,
 );

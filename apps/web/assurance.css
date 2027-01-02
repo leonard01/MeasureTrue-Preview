@@ -1,0 +1,80 @@
+.chp {
+  padding: 22px;
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  min-width: 0;
+}
+.chp p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+.chp label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+}
+.chp select {
+  display: block;
+  font-weight: 400;
+  font-size: 15px;
+  border: 1px solid #abc0ca;
+  padding: 9px;
+  border-radius: 8px;
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  background: white;
+}
+.chp fieldset {
+  min-width: 0;
+}
+.chpOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 15px;
+  margin: 15px 0;
+}
+.chpOptions > div,
+.chpPreview {
+  background: #f1f7f8;
+  padding: 15px;
+  border-radius: 12px;
+  min-width: 0;
+}
+.chpPreview {
+  border-left: 4px solid var(--teal);
+}
+.chpResults {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.chp details {
+  padding: 8px 0;
+}
+.chp summary {
+  font-weight: 600;
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+.chp .chpFinding {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+  font-size: 15px;
+}
+.chp .chpFinding > summary {
+  color: #122b3b;
+  font-weight: 500;
+}
+.chp pre {
+  padding: 12px;
+  background: #f3f6f8;
+  max-height: 320px;
+  overflow: auto;
+  font-size: 13px;
+}

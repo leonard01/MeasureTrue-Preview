@@ -1,0 +1,151 @@
+.reviewActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.replyGroup .reviewRequest {
+  font-size: 16px;
+  margin: 12px 0 6px;
+}
+.replyLine details {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.replyGroup .replyConfirm {
+  background: white;
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.replyConfirm .reviewActions {
+  margin: 0;
+}
+@media (max-width: 730px) {
+  .replyGroup .replyConfirm {
+    position: static;
+  }
+  .reviewActions button {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+  }
+}
+.replyGroup .row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.replyGroup p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.replyGroup details {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+}
+.replyGroup summary,
+.replyGroup .teal {
+  color: var(--teal);
+  font-weight: 600;
+  cursor: pointer;
+}
+.replyGroup .teal {
+  padding: 5px 0;
+}
+.replyBucket {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.replyBucket > .row {
+  padding: 9px 15px;
+  background: #eef8f6;
+}
+.replyBucket.fail > .row {
+  background: #fff2ef;
+}
+.replyBucket.uncertain > .row {
+  background: #fff7e6;
+}
+.replyBucket h3 {
+  margin: 0;
+}
+.replyLine {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 9px 14px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.replyLine label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  cursor: pointer;
+}
+.replyLine input {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  accent-color: var(--teal);
+}
+.replyLine small,
+.replyReason {
+  color: var(--muted);
+}
+.replyContent,
+.replyGrades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.replyContent b {
+  text-transform: capitalize;
+}
+.replyGrades {
+  margin: 7px 0 4px;
+}
+.replyGrades span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #106258;
+  background: #e7f6f0;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.replyGrades [data-grade="FAIL"] {
+  color: #923328;
+  background: #fff0ed;
+}
+.replyGrades [data-grade="UNCERTAIN"] {
+  color: #845410;
+  background: #fff4d7;
+}
+.replyConfirm {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.replyConfirm p {
+  margin: 2px 0;
+}
+@media (max-width: 730px) {
+  .replyLine {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .replyLine > div {
+    grid-area: 2/1/3/3;
+  }
+  .replyGroup .replyConfirm button {
+    width: 100%;
+  }
+}

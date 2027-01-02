@@ -51,6 +51,27 @@ const unknown = "Unknown outcome. Check the provider ledger before retrying.";
 export function conflict(before: string, after: string) {
   return certain(before) && certain(after) && before !== after;
 }
+// Both comparison protocols use the same bounded headless scheduler.
+export async function runPhase<T>(
+  tasks: T[],
+  perform: (task: T) => Promise<void>,
+  stopped: () => boolean,
+) {
+  let next = 0,
+    failed = false;
+  async function worker() {
+    try {
+      while (!failed && !stopped() && next < tasks.length)
+        await perform(tasks[next++]);
+    } catch (error) {
+      failed = true;
+      throw error;
+    }
+  }
+  const result = await Promise.allSettled([worker(), worker()]);
+  const error = result.find((r) => r.status === "rejected");
+  if (error) throw error.reason;
+}
 // Only this scheduler owns fan-out. Shared work is keyed by reply, stage,
 // and (only where the input depends on it) tester and obligation.
 export async function executeProfiles(run: Snapshot, hooks: Hooks = {}) {
@@ -232,17 +253,9 @@ export async function executeProfiles(run: Snapshot, hooks: Hooks = {}) {
     done?.(!o.failure);
   }
   async function phase(tasks: Task[]) {
-    let next = 0;
-    async function worker() {
-      try {
-        while (!halted && next < tasks.length) await perform(tasks[next++]);
-      } catch (error) {
-        halted = true;
-        throw error;
-      }
-    }
-    const result = await Promise.allSettled([worker(), worker()]);
-    if (result.some((r) => r.status === "rejected")) {
+    try {
+      await runPhase(tasks, perform, () => halted);
+    } catch {
       halted = true;
       run.error = "Execution interrupted.";
     }

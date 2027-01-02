@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type {
   ReplayCommand,
+  ReplayAllCommand,
   Finding,
   Observation,
   Rules,
@@ -84,6 +85,7 @@ export function executeReplay(
   f: Frozen,
   cmd: ReplayCommand,
   assessments: Assessment[] = [],
+  batch?: string,
 ) {
   const start = performance.now();
   const { id, ...body } = plan;
@@ -202,6 +204,7 @@ export function executeReplay(
           : "Pass";
   const report = {
     id: randomUUID(),
+    ...(batch ? { batch } : {}),
     created: new Date().toISOString(),
     mode: "Saved replay",
     assessments,
@@ -230,8 +233,84 @@ export function inspectReplay(run: Replay) {
 }
 export type History = Pick<
   Replay,
-  "id" | "created" | "name" | "end" | "status" | "assessed" | "applicable"
-> & { label: string };
+  | "id"
+  | "batch"
+  | "created"
+  | "name"
+  | "end"
+  | "status"
+  | "assessed"
+  | "applicable"
+> & { label: string; reply: number; outcome: ReturnType<typeof replayOutcome> };
+
+// The execution record is sealed. Resolve the next action against the current
+// Oracle separately, without changing the grades or scoring a reference against itself.
+export function replayOutcome(run: Replay, current?: Frozen) {
+  const failure = run.trace
+    .slice(0, run.end)
+    .find((step) => step.status === "Blocked" || step.status === "Missing");
+  const archived =
+    !!current &&
+    (current.basis.pin.id !== run.plan.pin.id ||
+      current.basis.pin.pack !== run.plan.pin.pack ||
+      current.basis.pin.revision !== run.plan.pin.revision ||
+      current.basis.evidenceHash !== run.plan.evidenceHash ||
+      current.basis.evidenceVersion !== run.plan.evidenceVersion ||
+      digest(current.basis.duties) !== digest(run.plan.duties));
+  const review = current?.reviews[run.reply];
+  const meaning = run.obligations.filter(
+    (o) =>
+      o.status === "Inconclusive" &&
+      hasHuman(run.plan.rules[o.id]) &&
+      !run.assessments.some((a) => a.duty === o.id),
+  );
+  const answers: Record<string, string> = {};
+  for (const o of meaning) {
+    const answer =
+      current && !archived
+        ? review?.status === "verified"
+          ? review.answers[o.id]
+          : undefined
+        : o.reference;
+    if (answer) answers[o.id] = answer;
+  }
+  const pending =
+    archived || failure
+      ? []
+      : meaning.filter((o) => !answers[o.id]).map((o) => o.label);
+  const status =
+    failure || run.status === "Blocked"
+      ? "Execution failed"
+      : pending.length
+        ? "Awaiting human assessment"
+        : "Execution complete";
+  return {
+    status,
+    archived,
+    pending,
+    answers,
+    meaning: meaning.map((o) => o.id),
+    failure: failure?.reason,
+    partial: run.end < run.trace.length,
+  };
+}
+export function historyEntry(run: Replay, current?: Frozen): History {
+  const { id, created, name, reply, end, status, assessed, applicable, plan } =
+    run;
+  return {
+    id,
+    created,
+    name,
+    reply,
+    batch: run.batch,
+    end,
+    status,
+    assessed,
+    applicable,
+    label: plan.label,
+    outcome: replayOutcome(run, current),
+  };
+}
 export type Confirmation = {
   id: string;
   run: string;
@@ -253,18 +332,23 @@ function dependency(plan: Definition, duty: string, reply: number) {
   ]);
 }
 type Storage = {
+  projects?: { samples: () => Promise<Sample[]> };
   drafts: (test: string) => Promise<Definition[]>;
   insertDraft: (plan: Definition) => Promise<void>;
   confirmations: (test: string) => Promise<Confirmation[]>;
   confirmMapping: (c: Confirmation, p: Definition["pin"]) => Promise<void>;
   read: (s: Sample) => Promise<State>;
   insertReplay: (r: Replay) => Promise<void>;
+  insertReplays: (runs: Replay[]) => Promise<void>;
   readReplay: (id: string) => Promise<Replay>;
-  replayHistory: (test: string) => Promise<History[]>;
+  replayHistory: (test: string, current: Frozen) => Promise<History[]>;
 };
 export function workflows(store: Storage, samples: Sample[]) {
+  async function catalogSamples() {
+    return [...samples, ...((await store.projects?.samples()) ?? [])];
+  }
   async function context(test: string) {
-    const s = samples.find((s) => s.id === test);
+    const s = (await catalogSamples()).find((s) => s.id === test);
     if (!s) throw new Invalid("Unknown workflow.");
     const state = await store.read(s);
     const f = snapshot(s, state);
@@ -282,7 +366,12 @@ export function workflows(store: Storage, samples: Sample[]) {
         );
       plans.push(p);
     }
-    return { f, plans };
+    return {
+      f,
+      plans,
+      suggestions: !!s.source && !state.replySuggestions && !state.approved,
+      assisted: !!state.exposed,
+    };
   }
   async function current(id: string) {
     const previous = inspectReplay(await store.readReplay(id));
@@ -314,36 +403,6 @@ export function workflows(store: Storage, samples: Sample[]) {
       await store.insertDraft(plan);
       return plan;
     },
-    async assess(cmd: Assessment) {
-      const { previous, plan, f } = await current(cmd.run);
-      const duty = plan.duties.find((d) => d.id === cmd.duty);
-      if (
-        !duty ||
-        !hasHuman(plan.rules[duty.id]) ||
-        !cmd.reason.trim() ||
-        !["PASS", "FAIL", "UNCERTAIN"].includes(cmd.grade)
-      )
-        throw new Invalid(
-          "Choose a mapped meaning check and provide a reason.",
-        );
-      const assessments = [
-        ...previous.assessments.filter((a) => a.duty !== cmd.duty),
-        cmd,
-      ];
-      const result = executeReplay(
-        plan,
-        f,
-        {
-          reply: previous.reply,
-          through: "full",
-          test: plan.pin.id,
-          definition: plan.id,
-        },
-        assessments,
-      );
-      await store.insertReplay(result);
-      return result;
-    },
     async confirm(cmd: ConfirmMapping) {
       const { previous, plan } = await current(cmd.run);
       const d = plan.duties.find((d) => d.id === cmd.duty);
@@ -368,7 +427,7 @@ export function workflows(store: Storage, samples: Sample[]) {
     },
     async catalog() {
       return Promise.all(
-        samples.map(async (s) => {
+        (await catalogSamples()).map(async (s) => {
           const state = await store.read(s);
           return {
             id: s.id,
@@ -379,7 +438,7 @@ export function workflows(store: Storage, samples: Sample[]) {
       );
     },
     async open(test: string) {
-      const { f, plans } = await context(test);
+      const { f, plans, suggestions, assisted } = await context(test);
       const confirmations = await store.confirmations(test);
       const approvals = Object.fromEntries(
         plans.map((p) => [
@@ -408,8 +467,24 @@ export function workflows(store: Storage, samples: Sample[]) {
         approvals,
         plans,
         replies: f.evidence.replies.map((r) => r.name),
-        history: await store.replayHistory(test),
+        history: await store.replayHistory(test, f),
+        assisted,
+        suggestible: f.evidence.replies.map(
+          (_, i) => suggestions && !f.reviews[i + 1],
+        ),
       };
+    },
+    async runAll(cmd: ReplayAllCommand) {
+      const { f, plans } = await context(cmd.test);
+      const plan = plans.find((p) => p.id === cmd.definition);
+      if (!plan)
+        throw new Invalid("Revision changed. Refresh before replaying.");
+      const batch = randomUUID();
+      const runs = f.evidence.replies.map((_, i) =>
+        executeReplay(plan, f, { ...cmd, reply: i + 1 }, [], batch),
+      );
+      await store.insertReplays(runs);
+      return { batch, end: runs[0].end, count: runs.length };
     },
     async run(cmd: ReplayCommand) {
       const { f, plans } = await context(cmd.test);

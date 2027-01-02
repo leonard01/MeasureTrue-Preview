@@ -240,6 +240,10 @@
 }
 .fixHead {
   font-weight: 650;
+  flex-wrap: wrap;
+}
+.fixHead > span {
+  flex: 1 0 auto;
 }
 .fixRow {
   flex-wrap: wrap;

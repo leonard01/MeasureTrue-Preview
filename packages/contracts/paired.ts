@@ -48,8 +48,13 @@ export type Ruling = {
   values: Record<string, string>;
 };
 export type Pass = "A" | "B";
-export type PairedCall = AuditCall & { pass: Pass };
+export type PairedCall = AuditCall & {
+  pass: Pass;
+  responseAudit?: { version: string; hash: string; originalValid: boolean };
+};
 export type PairedRound = {
+  // A missing pin denotes a historical two-pass review.
+  profile?: { id: string; version: number };
   pack: string;
   test: string;
   revision: number;

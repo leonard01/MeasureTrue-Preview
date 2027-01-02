@@ -8,12 +8,7 @@ import {
   type Group,
   type Edit,
 } from "../../packages/contracts/replay.ts";
-import {
-  explain,
-  hasHuman,
-  mapping,
-  validRules,
-} from "../../packages/core/replay.ts";
+import { explain, mapping, validRules } from "../../packages/core/replay.ts";
 import { allowed, operation, operators } from "../../packages/core/index.ts";
 import type {
   Definition,
@@ -318,7 +313,7 @@ export function Assertions({
     </section>
   );
 }
-export function HumanReview({
+export function MappingReview({
   run,
   approvals,
   done,
@@ -354,86 +349,22 @@ function ReviewDuty({
   status: string;
   done: (id: string) => void;
 }) {
-  const [grade, choose] = useState(""),
-    [reason, edit] = useState("");
-  const human = hasHuman(run.plan.rules[d.id]);
   const result = run.obligations.find((o) => o.id === d.id)!;
-  const prior = run.assessments.find((a) => a.duty === d.id);
   const submit = useMutation({
-    mutationFn: async (confirm: boolean) => {
-      const body = { run: run.id, duty: d.id };
-      if (confirm) {
-        await api("/confirmations", body);
-        return run.id;
-      }
-      return (await api<Replay>("/assessments", { ...body, grade, reason })).id;
-    },
-    onSuccess: done,
+    mutationFn: () => api("/confirmations", { run: run.id, duty: d.id }),
+    onSuccess: () => done(run.id),
   });
-  if (!human && status !== "Review required") return null;
+  if (!run.plan.parent || !result.match || status !== "Review required")
+    return null;
   return (
     <div className="wfTrace">
-      <b>
-        {d.label} · {status}
-      </b>
-      {human && (
-        <>
-          <p>{d.detail}</p>
-          <p className="wfDiff">
-            {String(
-              (run.trace[2].outputs as Record<string, string>)?.[
-                d.field.slice(6)
-              ] ?? "Missing field",
-            )}
-          </p>
-          {prior && (
-            <p>
-              Saved assessment · {prior.grade} · {prior.reason}
-            </p>
-          )}
-          <details open={!prior}>
-            <summary>{prior ? "Reassess meaning" : "Assess meaning"}</summary>
-            <label>
-              Your assessment · {d.label}
-              <select value={grade} onChange={(e) => choose(e.target.value)}>
-                <option value="">Choose a judgment</option>
-                <option value="PASS">Met</option>
-                <option value="FAIL">Violated</option>
-                <option value="UNCERTAIN">Insufficient evidence</option>
-              </select>
-            </label>
-            <label>
-              Reason · {d.label}
-              <textarea
-                maxLength={1200}
-                value={reason}
-                onChange={(e) => edit(e.target.value)}
-              />
-            </label>
-            <Button
-              disabled={!grade || !reason.trim() || submit.isPending}
-              onClick={() => submit.mutate(false)}
-            >
-              Save assessment and replay
-            </Button>
-          </details>
-        </>
-      )}
-      {status === "Review required" &&
-        (result.match ? (
-          <Button
-            variant="outline"
-            disabled={submit.isPending}
-            onClick={() => submit.mutate(true)}
-          >
-            Confirm {d.label} for {run.name}
-          </Button>
-        ) : (
-          <small>
-            Confirm this mapping after a conclusive match with a verified
-            reference.
-          </small>
-        ))}
+      <Button
+        variant="outline"
+        disabled={submit.isPending}
+        onClick={() => submit.mutate()}
+      >
+        Confirm draft mapping · {d.label}
+      </Button>
       {submit.error && <p role="alert">{submit.error.message}</p>}
     </div>
   );

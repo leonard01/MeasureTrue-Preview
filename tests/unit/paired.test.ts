@@ -101,6 +101,15 @@ it("holds a disputed review across reloads, resumes without calls and requires s
     set("split");
     await command("start", ["T07"]);
     await service.wait();
+    expect((await service.report()).baseline[0]).toMatchObject({
+      profile: { id: "OP1a", version: 1 },
+      matching: true,
+      evidence: "Pinned match",
+      attempts: 4,
+      expectationCalls: 2,
+      expectationTokens: 20,
+      tokens: 40,
+    });
     const held = (await command("hold", ["T07"])).tests[0];
     expect(held).toMatchObject({ held: true, ready: false, approved: false });
     expect((await pairedReview(store).report()).tests[0].held).toBe(true);

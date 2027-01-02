@@ -1,3 +1,6 @@
+import { oracleProfiles } from "../../packages/contracts/oracle-profiles.ts";
+import { blindInput } from "../../packages/oracle/blind.ts";
+import { digest } from "../../packages/oracle/evidence.ts";
 import { batches } from "../../packages/oracle/pack.ts";
 import { Invalid } from "../../packages/oracle/index.ts";
 import {
@@ -99,6 +102,59 @@ export function pairedReview(
       pack,
       active,
       enabled: !!provider,
+      profile: oracleProfiles.OP1a,
+      baseline: entries.map(({ source, state, rounds }) => {
+        const round = rounds.find((r) => r.revision === state.revision);
+        const calls = round?.calls ?? [];
+        const matching =
+          round?.status === "complete" &&
+          (!round.profile ||
+            (round.profile.id === "OP1a" &&
+              round.profile.version === oracleProfiles.OP1a.version)) &&
+          (["A", "B"] as const).every((pass) =>
+            (["expectation", "replies"] as const).every((phase) =>
+              calls.some(
+                (c) =>
+                  c.pass === pass &&
+                  c.phase === phase &&
+                  c.rows &&
+                  c.inputHash === digest(blindInput(source, phase)),
+              ),
+            ),
+          );
+        return {
+          test: source.id,
+          revision: state.revision,
+          profile: round?.profile ?? null,
+          matching: !!matching,
+          evidence: !round
+            ? "No review"
+            : round.status !== "complete"
+              ? "Review incomplete"
+              : matching
+                ? round.profile
+                  ? "Pinned match"
+                  : "Legacy match"
+                : calls.some((c) => c.rows && !c.inputHash)
+                  ? "Legacy review · input hashes unavailable"
+                  : "Profile or input mismatch",
+          attempts: calls.length,
+          expectationCalls: calls.filter((c) => c.phase === "expectation")
+            .length,
+          expectationTokens: calls.some(
+            (c) => c.phase === "expectation" && !c.usage,
+          )
+            ? null
+            : calls.reduce(
+                (sum, c) =>
+                  sum + (c.phase === "expectation" ? (c.usage?.total ?? 0) : 0),
+                0,
+              ),
+          tokens: calls.some((c) => !c.usage)
+            ? null
+            : calls.reduce((sum, c) => sum + (c.usage?.total ?? 0), 0),
+        };
+      }),
       tests,
       metrics: metrics(tests, rounds),
     };

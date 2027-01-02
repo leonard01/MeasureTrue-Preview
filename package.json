@@ -2,7 +2,7 @@
   "name": "measuretrue",
   "private": true,
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.2.9",
   "engines": {
     "node": ">=24.12.0"
   },
@@ -15,24 +15,26 @@
     "build": "vite build apps/web",
     "start": "node apps/api/server.ts",
     "check": "tsc --noEmit",
-    "test": "vitest run --dir tests/unit --maxWorkers=2",
-    "test:e2e": "playwright test oracle.spec.ts && playwright test assisted.spec.ts",
+    "demo:check": "node scripts/demo-cases.mjs",
+    "test": "vitest run --dir tests/unit --maxWorkers=1 --testTimeout=30000",
+    "test:e2e": "playwright test examples.spec.ts inventory.spec.ts oracle.spec.ts oracle-profiles.spec.ts assurance.spec.ts aml.spec.ts && playwright test assisted.spec.ts && playwright test t06.spec.ts",
     "format": "prettier --write apps packages tests playwright.config.ts"
   },
   "dependencies": {
     "@fastify/static": "^8",
     "@fastify/swagger": "^9",
     "@libsql/client": "^0.17",
-    "@tanstack/react-query": "^5",
     "@sinclair/typebox": "^0.34",
+    "@tanstack/react-query": "^5",
+    "@xyflow/react": "^12.12.1",
     "ajv": "^8",
+    "class-variance-authority": "^0.7",
+    "clsx": "^2",
     "drizzle-orm": "^0.45",
     "fastify": "^5",
     "lucide-react": "^0.560",
     "react": "^19",
     "react-dom": "^19",
-    "class-variance-authority": "^0.7",
-    "clsx": "^2",
     "tailwind-merge": "^3"
   },
   "devDependencies": {

@@ -1,3 +1,5 @@
+import { oracleValidationVersion } from "../../packages/oracle/response-validation.ts";
+import { oracleProfiles } from "../../packages/contracts/oracle-profiles.ts";
 import { batches } from "../../packages/oracle/pack.ts";
 import { activityTracker } from "./activity.ts";
 import { blindInput, parseVerdicts } from "../../packages/oracle/blind.ts";
@@ -97,14 +99,31 @@ export function pairedRunner(
             // results, test ids, pass identity or approved answers enter either call.
             const { answer, unknownOutcome, ...meta } = await call(input);
             if (unknownOutcome) halt = true;
-            const rows = meta.failure
-              ? undefined
-              : parseVerdicts(input, answer);
+            const rows =
+              meta.failure || unknownOutcome
+                ? undefined
+                : parseVerdicts(input, answer);
             entry = {
               ...base,
               ...meta,
               elapsedMs: Date.now() - start,
               rows,
+              ...(!unknownOutcome && !meta.failure
+                ? {
+                    responseAudit: {
+                      version: oracleValidationVersion,
+                      hash: digest([
+                        oracleValidationVersion,
+                        round.profile,
+                        pass,
+                        phase,
+                        base.inputHash,
+                        answer,
+                      ]),
+                      originalValid: !!rows,
+                    },
+                  }
+                : {}),
               failure: rows
                 ? undefined
                 : (meta.failure ?? "Invalid or incomplete judgments."),
@@ -173,7 +192,15 @@ export function pairedRunner(
         throw new Invalid(
           "Cannot resume a partial review with different evidence.",
         );
+      const profile = oracleProfiles.OP1a;
+      if (
+        existing?.profile &&
+        (existing.profile.id !== profile.id ||
+          existing.profile.version !== profile.version)
+      )
+        throw new Invalid("Cannot resume a different Oracle profile version.");
       rounds.push({
+        profile,
         pack: batch.pack,
         test: s.id,
         revision: state.revision,

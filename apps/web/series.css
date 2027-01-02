@@ -1,0 +1,145 @@
+.matrix .batchToggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #eef3f6;
+  border-radius: 10px;
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+}
+.matrix .batchToggle button,
+.matrix .batchItem button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: #115b59;
+  border-radius: 7px;
+  padding: 8px 12px;
+}
+.matrix .batchToggle button:hover,
+.matrix .batchItem button:hover {
+  background: #dceae9;
+}
+.matrix :is(.batchToggle, .batchItem) button[aria-pressed="true"] {
+  background: #115b59;
+  color: white;
+}
+.matrix .batchToggle input {
+  width: 62px;
+  min-width: 0;
+  border: 1px solid #b8cbd3;
+  border-radius: 7px;
+  padding: 6px;
+  color: #19354a;
+}
+.matrix .batchOptions {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.matrix .batchOptions > *,
+.matrix .batchStats > div {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  min-width: 0;
+}
+.matrix .batchHeading {
+  margin: 15px 0 8px;
+}
+.matrix .batchList {
+  max-height: 355px;
+  overflow: auto;
+  border: 1px solid #cfdfe4;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+.matrix .batchList:empty {
+  display: none;
+}
+.matrix .batchItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.matrix .batchItem + .batchItem {
+  border-top: 1px solid #dae6ea;
+}
+.matrix .batchItem:has(:checked),
+.matrix .batchItem:has([aria-pressed="true"]) {
+  background: #f0faf8;
+}
+.matrix .batchItem label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  margin: 0;
+  flex: 1;
+}
+.matrix .batchItem input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #115b59;
+}
+.matrix .batchItem small {
+  display: block;
+  margin: 3px 0 0;
+  font-weight: 400;
+}
+.matrix .batchItem button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.matrix .batchStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.matrix .batchStats > div {
+  color: #496174;
+  font-weight: 400;
+  border-left: 3px solid #a0ccc4;
+  padding-left: 12px;
+}
+.matrix .batchStats b {
+  font-size: 20px;
+  font-weight: 650;
+  color: #17394d;
+}
+.matrix progress {
+  width: 100%;
+  accent-color: #14796e;
+  height: 10px;
+}
+.matrix .batchGood {
+  color: #086557;
+  font-weight: 650;
+}
+@media (max-width: 550px) {
+  .matrix .batchToggle button,
+  .matrix .batchItem button {
+    padding: 7px 6px;
+    font-size: 13px;
+  }
+  .matrix .batchItem {
+    padding: 10px 6px;
+  }
+  .matrix .batchItem label {
+    gap: 6px;
+  }
+}

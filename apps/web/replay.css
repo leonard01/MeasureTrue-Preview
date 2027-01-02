@@ -1,3 +1,28 @@
+.wfOutcome {
+  padding: 16px;
+  background: #e6f7f2;
+  color: #125951;
+  border-radius: 10px;
+  border-left: 4px solid currentColor;
+  font-size: 15px;
+}
+.wfOutcome.pending {
+  background: #fff6e4;
+  color: #724606;
+}
+.wfOutcome.failed {
+  background: #fff1f0;
+  color: #962c31;
+}
+.wfOutcome h2,
+.wfOutcome small {
+  color: inherit;
+}
+.wfOutcome p,
+.wfOutcome .wfButtons,
+.wfOutcome small {
+  margin-top: 8px;
+}
 .wfGrid {
   display: grid;
   grid-template-columns: minmax(330px, 2fr) minmax(0, 3fr);

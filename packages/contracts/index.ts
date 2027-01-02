@@ -8,11 +8,28 @@ export const commandSchema = T.Object(
   {
     version: T.Integer({ minimum: 0 }),
     action: T.Union(
-      ["judge", "confirm", "dispute", "amend", "edit", "fix", "approve"].map(
-        (x) => T.Literal(x),
-      ),
+      [
+        "judge",
+        "confirm",
+        "dispute",
+        "amend",
+        "edit",
+        "fix",
+        "approve",
+        "suggest",
+        "prefill",
+        "accept",
+        "prepare",
+      ].map((x) => T.Literal(x)),
     ),
     item: T.Optional(T.Integer({ minimum: 0, maximum: 6 })),
+    items: T.Optional(
+      T.Array(T.Integer({ minimum: 1, maximum: 6 }), {
+        minItems: 1,
+        maxItems: 6,
+        uniqueItems: true,
+      }),
+    ),
     duty: T.Optional(string),
     answers: T.Optional(T.Record(T.String({ pattern: "^[a-z]+$" }), string)),
     evidence: T.Optional(
@@ -69,6 +86,10 @@ export type TestSummary = {
   status: string;
 };
 export type EventItem = {
+  scopeReview?: {
+    proof: string;
+    duties: { item: number; duty: string; disputed?: boolean }[];
+  };
   messageResolution?: MessageResolution;
   appliedFixes?: SuggestedFix[];
   batch?: {
@@ -89,6 +110,7 @@ export type EventItem = {
   judgment?: Judgment;
 };
 export type TestView = TestSummary & {
+  replySuggestions?: boolean;
   fixes?: SuggestedFix[];
   exposed?: boolean;
   suite: string;

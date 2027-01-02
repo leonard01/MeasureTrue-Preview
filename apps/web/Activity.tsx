@@ -207,39 +207,52 @@ export function ActivityMenu({
         ) : (
           <>
             {!busy.length && <p>No calls are currently running or queued.</p>}
-            {(["paired", "starter", "extended", "runs"] as const).map(
-              (area) => {
-                const group = tasks.filter((t) => t.area === area);
-                const active = group.some(activeTask);
-                if (!active && !group.some(failedTask)) return null;
-                return (
-                  <section key={area}>
-                    <Meter
-                      label={
-                        {
-                          paired: "Oracle · Two blind passes",
-                          starter: "Starter audit",
-                          extended: "Extended audit",
-                          runs: "Test runs · TP1",
-                        }[area]
-                      }
-                      done={group.filter((t) => t.state === "complete").length}
-                      total={group.length}
-                    />
-                    <Tasks
-                      showId
-                      tasks={group
-                        .filter((t) => t.state !== "complete")
-                        .sort(
-                          (a, b) =>
-                            Number(b.state === "running") -
-                            Number(a.state === "running"),
-                        )}
-                    />
-                  </section>
-                );
-              },
-            )}
+            {(
+              [
+                "matrix",
+                "inventory",
+                "oracle",
+                "connection",
+                "paired",
+                "starter",
+                "extended",
+                "runs",
+              ] as const
+            ).map((area) => {
+              const group = tasks.filter((t) => t.area === area);
+              const active = group.some(activeTask);
+              if (!active && !group.some(failedTask)) return null;
+              return (
+                <section key={area}>
+                  <Meter
+                    label={
+                      {
+                        inventory: "Oracle · Inventory reverification",
+                        oracle: "Oracle · Live profile comparison",
+                        paired: "Oracle · Two blind passes",
+                        connection: "AUT connection",
+                        matrix: "Network comparison",
+                        starter: "Starter audit",
+                        extended: "Extended audit",
+                        runs: "Test runs · TP1",
+                      }[area]
+                    }
+                    done={group.filter((t) => t.state === "complete").length}
+                    total={group.length}
+                  />
+                  <Tasks
+                    showId
+                    tasks={group
+                      .filter((t) => t.state !== "complete")
+                      .sort(
+                        (a, b) =>
+                          Number(b.state === "running") -
+                          Number(a.state === "running"),
+                      )}
+                  />
+                </section>
+              );
+            })}
             {failed.length > 0 && (
               <p>Inspect failed or stopped work before retrying.</p>
             )}

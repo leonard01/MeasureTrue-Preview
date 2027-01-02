@@ -1,4 +1,4 @@
-import { type Sample, batchFor, suite } from "./pack.ts";
+import { type Sample, samplePack, suite } from "./pack.ts";
 import { sourceEvidence } from "./evidence.ts";
 import { checkBindings, gaps, same, suggestedFixes } from "../core/index.ts";
 import {
@@ -16,6 +16,7 @@ export type State = {
   paired?: import("../contracts/paired.ts").Decision[];
   messageResolutions?: Record<number, MessageResolution>;
   exposed?: boolean;
+  replySuggestions?: boolean;
   version: number;
   revision: number;
   checks: Checks;
@@ -52,6 +53,10 @@ export function project(source: Sample, s: State): TestView {
     complete &&
     excluded.length < source.replies.length;
   const comparisons: TestView["comparisons"] = {};
+  if (s.replySuggestions && expectationsDone)
+    source.replies.forEach((r, i) => {
+      comparisons[i + 1] = r.reference;
+    });
   for (const key of Object.keys(s.reviews).map(Number))
     comparisons[key] =
       key === 0 ? source.expected : source.replies[key - 1].reference;
@@ -64,10 +69,11 @@ export function project(source: Sample, s: State): TestView {
     records,
     duties,
     fields,
-    pack: batchFor(id).pack,
+    pack: samplePack(source),
     suite,
     count: source.replies.length,
     exposed: !!s.exposed,
+    replySuggestions: !!s.replySuggestions && expectationsDone,
     version: s.version,
     revision: s.revision,
     status: s.approved
@@ -88,15 +94,17 @@ export function project(source: Sample, s: State): TestView {
     reviews: s.reviews,
     comparisons,
     checks: expectationsDone ? s.checks : undefined,
-    fixes: expectationsDone
-      ? suggestedFixes(
-          duties,
-          s.checks,
-          fields,
-          s.reviews[0].answers.decision,
-          records,
-        )
-      : undefined,
+    fixes:
+      expectationsDone ||
+      (source.source && s.reviews[0]?.acceptedProposal === false)
+        ? suggestedFixes(
+            duties,
+            s.checks,
+            fields,
+            s.reviews[0].answers.decision,
+            records,
+          )
+        : undefined,
     gaps: expectationsDone ? open : [],
     replies: expectationsDone
       ? source.replies.map(({ name, answer }) => ({ name, answer }))
@@ -120,7 +128,147 @@ export function apply(source: Sample, previous: State, cmd: Command): State {
   const item = cmd.item ?? 0,
     prior = s.reviews[item];
   const note = cmd.note?.trim() || "";
-  if (cmd.action === "fix") {
+  if (cmd.items !== undefined)
+    requireThat(
+      (cmd.action === "accept" || cmd.action === "approve") &&
+        cmd.item === undefined,
+      "Select replies only for grouped confirmation.",
+    );
+  if (cmd.action === "prepare") {
+    // The reviewer has seen the CP1 expectation and each proposed check change.
+    const proposed = s.reviews[0];
+    requireThat(
+      !!source.source &&
+        !s.approved &&
+        !s.replySuggestions &&
+        !item &&
+        !cmd.checks &&
+        !cmd.answers &&
+        !cmd.note &&
+        !cmd.evidence &&
+        !cmd.duty &&
+        Object.keys(s.reviews).length === 1 &&
+        proposed?.status === "recorded" &&
+        proposed.acceptedProposal === false &&
+        proposed.assisted &&
+        !proposed.confirmed.length &&
+        source.duties.every(
+          (d) =>
+            proposed.answers[d.id] === source.expected.answers[d.id] &&
+            !["NA", "UNCERTAIN"].includes(proposed.answers[d.id]),
+        ),
+      "Review the proposed expectations and changes before continuing.",
+    );
+    proposed.status = "verified";
+    proposed.confirmed = source.duties.map((d) => d.id);
+    proposed.acceptedProposal = true;
+    event.item = 0;
+    event.judgment = structuredClone(proposed);
+    if (project(source, s).fixes?.length)
+      applyFixes(source, s, event, proposed.answers.decision);
+    requireThat(
+      !project(source, s).gaps.length,
+      "Resolve the remaining check gaps before continuing.",
+    );
+    s.replySuggestions = true;
+    event.checks = s.checks;
+    event.label = "Expectations confirmed and reply suggestions opened";
+    event.detail = [
+      proposed.note,
+      ...(event.appliedFixes ?? []).map((f) => f.explanation),
+    ].join(" ");
+  } else if (
+    cmd.action === "accept" ||
+    (cmd.action === "approve" && cmd.items)
+  ) {
+    const selected = cmd.items ?? [item];
+    requireThat(
+      !!source.source &&
+        !s.approved &&
+        verified(s, 0) &&
+        s.replySuggestions &&
+        !cmd.answers &&
+        !cmd.note &&
+        !cmd.evidence &&
+        !cmd.duty &&
+        !cmd.checks &&
+        selected.length &&
+        new Set(selected).size === selected.length &&
+        selected.every(
+          (i) =>
+            Number.isInteger(i) &&
+            i > 0 &&
+            i <= source.replies.length &&
+            !s.reviews[i] &&
+            source.duties.every((d) =>
+              choices(d, i).includes(
+                source.replies[i - 1].reference.answers[d.id],
+              ),
+            ),
+        ),
+      "Select only unassessed replies with saved suggestions. Refresh if the review changed.",
+    );
+    const accepted: Record<number, Judgment> = {};
+    for (const i of selected) {
+      const ref = source.replies[i - 1].reference;
+      accepted[i] = s.reviews[i] = {
+        answers: structuredClone(ref.answers),
+        evidence: [...ref.evidence],
+        note: ref.reason,
+        assisted: true,
+        acceptedProposal: true,
+        confirmed: source.duties.map((d) => d.id),
+        status: "verified",
+      };
+    }
+    if (cmd.items) {
+      event.label = "Reply suggestions confirmed together";
+      event.accepted = structuredClone(accepted);
+      event.detail = selected.map((i) => source.replies[i - 1].name).join(", ");
+      if (cmd.action === "approve") {
+        const view = project(source, s);
+        requireThat(
+          view.ready,
+          "Resolve all outstanding replies and check gaps before approval.",
+        );
+        s.approved = true;
+        event.label = "Reply suggestions confirmed and test approved";
+        event.checks = s.checks;
+        event.detail +=
+          " · Approved revision " +
+          s.revision +
+          " · " +
+          (source.replies.length - view.excluded.length) +
+          " of " +
+          source.replies.length +
+          " replies eligible for scoring." +
+          (view.excluded.length
+            ? " Excluded for uncertainty · " +
+              view.excluded.map((i) => source.replies[i - 1].name).join(", ")
+            : "");
+      }
+    } else {
+      event.item = item;
+      event.label = "Reply suggestion confirmed";
+      event.judgment = structuredClone(accepted[item]);
+      event.detail =
+        source.replies[item - 1].name + " · " + accepted[item].note;
+    }
+  } else if (cmd.action === "prefill") {
+    requireThat(
+      !!source.source &&
+        verified(s, 0) &&
+        !s.approved &&
+        !s.replySuggestions &&
+        source.replies.some((_, i) => !s.reviews[i + 1]),
+      "Select a generated test with unassessed replies.",
+    );
+    s.exposed = true;
+    s.replySuggestions = true;
+    event.label = "Reply suggestions opened";
+    event.detail =
+      "Assisted review enabled. Each reply still requires a human decision.";
+  } else if (cmd.action === "fix") {
     requireThat(
       verified(s, 0) && !cmd.checks,
       "Verify expectations before applying a suggested fix.",
@@ -144,7 +292,24 @@ export function apply(source: Sample, previous: State, cmd: Command): State {
       "Review this expectation first.",
     );
     event.item = item;
-    if (cmd.action === "judge" || cmd.action === "amend") {
+    if (cmd.action === "suggest") {
+      requireThat(
+        !!source.source && !s.approved && !prior,
+        "Select an unassessed draft item.",
+      );
+      const ref = item ? source.replies[item - 1].reference : source.expected;
+      s.exposed = true;
+      s.reviews[item] = {
+        answers: structuredClone(ref.answers),
+        evidence: [...ref.evidence],
+        note: ref.reason,
+        assisted: true,
+        acceptedProposal: false,
+        confirmed: [],
+        status: "recorded",
+      };
+      event.label = "Assisted proposal opened";
+    } else if (cmd.action === "judge" || cmd.action === "amend") {
       requireThat(
         cmd.action === "judge" ? !prior : !!prior,
         "Select an available review.",
@@ -227,6 +392,14 @@ export function apply(source: Sample, previous: State, cmd: Command): State {
           ? "verified"
           : "recorded";
       if (!item && prior.status === "verified") event.checks = s.checks;
+      if (
+        source.source &&
+        prior.assisted &&
+        prior.status === "verified" &&
+        !disagrees &&
+        prior.acceptedProposal === false
+      )
+        prior.acceptedProposal = true;
       prior.resolution = note;
       event.label = confirmed
         ? target

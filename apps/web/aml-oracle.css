@@ -1,0 +1,101 @@
+.aml-oracle {
+  background: white;
+  border: 1px solid #cddce2;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.aml-status,
+.aml-stage h3,
+.aml-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.aml-status span,
+.aml-stage small {
+  font-size: 13px;
+  color: #4b6370;
+}
+.aml-buttons button {
+  background: #f3f7f9;
+  border: 1px solid #cfdee2;
+  color: #19465b;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.aml-stage {
+  border-top: 1px solid #cddce2;
+  margin: 14px 0;
+  padding-top: 12px;
+}
+.aml-stage h3 {
+  font-size: 17px;
+}
+.aml-stage p {
+  margin: 6px 0;
+}
+.aml-stage details {
+  margin: 7px 0;
+}
+.aml-stage summary {
+  color: #225671;
+  padding: 2px 0;
+}
+.aml-flag,
+.aml-agree {
+  padding: 12px;
+  margin: 9px 0;
+  border-radius: 7px;
+  background: #f4f8fa;
+}
+.aml-flag {
+  background: #fff6e4;
+  border-left: 4px solid #c47a2a;
+}
+.aml-stage select {
+  display: inline-block;
+  padding: 6px 10px;
+  margin: 0 5px;
+}
+.aml-readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.aml-readings > div {
+  background: white;
+  padding: 10px;
+  border: 1px solid #d1e2e5;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+}
+.aml-buttons .aml-save {
+  background: #0a6c5e;
+  color: white;
+}
+.aml-buttons button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+
+.aml-oracle .aml-stage {
+  border: 0;
+  padding-top: 0;
+}
+.aml-checks {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 12px 0;
+}
+.aml-reason {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: #f4f8fa;
+  border-radius: 8px;
+}

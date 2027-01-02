@@ -9,6 +9,7 @@ import { apply, initial } from "../../packages/oracle/index.ts";
 import {
   workflows,
   executeReplay,
+  replayOutcome,
   definitions,
   definition,
   snapshot,
@@ -42,6 +43,37 @@ function prepared(t = samples[0]) {
   }
   return apply(t, state, { action: "fix", version: state.version });
 }
+it("keeps Oracle decisions out of execution grades and scopes them to the reply and evidence", () => {
+  const state = prepared();
+  const f = snapshot(t, state);
+  const plan = definitions(t, state, f)[0];
+  const run = executeReplay(plan, f, {
+    test: t.id,
+    reply: 3,
+    through: "full",
+    definition: plan.id,
+  });
+  const current = structuredClone(f);
+  expect(replayOutcome(run, current)).toMatchObject({
+    status: "Execution complete",
+    answers: { question: "FAIL" },
+  });
+  current.reviews[3].answers.question = "UNCERTAIN";
+  expect(replayOutcome(run, current)).toMatchObject({
+    status: "Execution complete",
+    answers: { question: "UNCERTAIN" },
+    pending: [],
+  });
+  current.reviews[3].status = "disputed";
+  expect(replayOutcome(run, current).status).toBe("Awaiting human assessment");
+  current.basis.evidenceHash = "changed";
+  expect(replayOutcome(run, current)).toMatchObject({
+    archived: true,
+    pending: [],
+    answers: { question: "FAIL" },
+  });
+  expect(inspectReplay(run).assessed).toBe(1);
+});
 it("evaluates nested groups without turning unknown evidence into a pass", () => {
   const d = t.duties[0],
     same = t.checks.decision,
@@ -160,27 +192,30 @@ it("versions T01 edits and isolates text signals, assessments, bindings and per-
             ? "Order number distinguishes the records."
             : "Both orders arrived on Tuesday.",
       });
-      expect(assessed.json()).toMatchObject({
-        applicable: 2,
-        assessed: 2,
-        correct: 2,
+      expect(assessed.statusCode).toBe(404);
+      expect(replayOutcome(r)).toMatchObject({
+        status: "Execution complete",
+        answers: { question: want },
       });
       expect((await engine.inspect(r.id)).assessed).toBe(1);
       expect(
-        (
-          await post("confirmations", {
-            run: assessed.json().id,
-            duty: "question",
-          })
-        ).statusCode,
+        (await post("confirmations", { run: r.id, duty: "question" }))
+          .statusCode,
+      ).toBe(409);
+      expect(
+        (await post("confirmations", { run: r.id, duty: "decision" }))
+          .statusCode,
       ).toBe(200);
     }
     const before = await engine.open(t.id);
-    expect(before.approvals[group.id].map((a) => a.question)).toEqual([
+    expect(before.approvals[group.id].map((a) => a.decision)).toEqual([
       "Confirmed in replay",
-      "Review required",
+      "Oracle approval retained",
       "Confirmed in replay",
     ]);
+    expect(before.approvals[group.id].map((a) => a.question)).toEqual(
+      Array(3).fill("Review required"),
+    );
     expect(await store.read(t)).toEqual(state);
   } finally {
     await api.close();
@@ -264,6 +299,11 @@ it("starts each prefix cleanly and keeps planned obligations, stored references 
       .slice(2)
       .every((r) => r.status === "Outside range" && !r.outputs),
   ).toBe(true);
+  expect(replayOutcome(short)).toMatchObject({
+    status: "Execution complete",
+    partial: true,
+    pending: [],
+  });
   expect(short.obligations[0].reference).toBeUndefined();
   expect(JSON.stringify(short)).not.toContain(t.replies[2].answer.question);
   expect(full.id).not.toBe(short.id);
@@ -275,6 +315,7 @@ it("starts each prefix cleanly and keeps planned obligations, stored references 
     expect(blocked.status).toBe("Blocked");
     expect(blocked.trace[0].reason).toMatch(/fresh reply/);
     expect(blocked.assessed).toBe(0);
+    expect(replayOutcome(blocked).status).toBe("Execution failed");
   }
   const missing = structuredClone(f);
   missing.evidence.records = [];
@@ -329,6 +370,33 @@ it("replays the same verified revision through headless and HTTP paths, with imm
       expect(read.json()).toEqual(await engine.inspect(id));
     }
     expect(await store.replayHistory(t.id)).toHaveLength(3);
+    const all = {
+      test: t.id,
+      definition: cmd.definition,
+      through: "full" as const,
+    };
+    const batch = await api.inject({
+      method: "POST",
+      url: "/api/replays/batch",
+      payload: all,
+    });
+    expect(batch.statusCode).toBe(200);
+    expect(batch.json().count).toBe(t.replies.length);
+    const rows = (await engine.open(t.id)).history.filter(
+      (r) => r.batch === batch.json().batch,
+    );
+    expect(rows.map((r) => r.reply).sort()).toEqual([1, 2, 3]);
+    for (const row of rows) {
+      const replay = await engine.inspect(row.id);
+      expect(replay.plan.id).toBe(cmd.definition);
+      expect(replay.batch).toBe(batch.json().batch);
+      expect(replay.end).toBe(replay.trace.length);
+      expect(replay.calls).toBe(0);
+    }
+    const prefix = await engine.runAll({ ...all, through: 2 });
+    expect(prefix.batch).not.toBe(batch.json().batch);
+    expect(prefix.end).toBe(2);
+    expect((await store.read(t)).version).toBe(state.version);
     const extra = await api.inject({
       method: "POST",
       url: "/api/replays",
@@ -341,6 +409,8 @@ it("replays the same verified revision through headless and HTTP paths, with imm
       checks: t.checks,
     });
     await expect(engine.run(cmd)).rejects.toThrow(/changed/);
+    await expect(engine.runAll(all)).rejects.toThrow(/changed/);
+    expect(await store.replayHistory(t.id)).toHaveLength(9);
     await expect(
       store.insertReplay({ ...full, id: crypto.randomUUID() }),
     ).rejects.toThrow();

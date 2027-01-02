@@ -1,0 +1,331 @@
+.matrix .netDefault {
+  border: 1px solid #b5ded7;
+  border-left: 4px solid #14796e;
+  background: #f3fbf9;
+  padding: 16px;
+  margin-top: 16px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.matrix .netDefault summary {
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.matrix .netDefault h3 {
+  margin: 0;
+  font-size: 19px;
+  color: #114d4a;
+}
+.matrix .netDefault .netActions {
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+.matrix {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  color: #19354a;
+}
+.matrix :is(h2, .netLine) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.matrix .netLine {
+  justify-content: space-between;
+}
+.matrix .netLine select {
+  width: auto;
+  max-width: min(100%, 460px);
+}
+.matrix .netLine label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.matrix .netLine h2 {
+  margin-right: auto;
+}
+.matrix .netConfig label {
+  margin: 4px 0;
+}
+.matrix .netChoices label {
+  margin: 0;
+}
+.matrix .panel.pad {
+  padding: 20px 24px;
+}
+.matrix h2 {
+  font-size: 18px;
+  font-weight: 680;
+  margin: 0;
+}
+.matrix p,
+.matrix small {
+  font-size: 14px;
+  color: #496174;
+  margin: 9px 0;
+  line-height: 1.55;
+}
+.matrix select {
+  max-width: 100%;
+  border: 1px solid #b8cbd3;
+  background: white;
+  border-radius: 8px;
+  padding: 9px;
+  color: #17384e;
+  font-size: 14px;
+}
+.matrix .netConfig,
+.matrix .netChoices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.netConfig label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.matrix fieldset {
+  border: none;
+  padding: 0;
+  margin: 16px 0;
+  min-width: 0;
+}
+.matrix legend,
+.matrix label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.matrix .netChoices label,
+.netFree {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #cfdfe4;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.matrix .netChoices label:has(:checked) {
+  background: #f0faf8;
+  border-color: #5aa99c;
+}
+.matrix .netChoices span {
+  font-weight: 400;
+  color: #425e70;
+  line-height: 1.45;
+}
+.netChoices b {
+  display: block;
+  color: #163e50;
+  margin-bottom: 3px;
+}
+.matrix input[type="checkbox"] {
+  accent-color: #08766b;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 2px 0;
+}
+.matrix .netPairs {
+  justify-content: flex-start;
+  gap: 6px;
+  border-top: 1px solid #dfebef;
+  padding: 16px 0;
+}
+.netPairs button,
+.netTag {
+  background: #f0f5f8;
+  border: 1px solid #d3e1e6;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+}
+.netPairs button[aria-pressed="true"] {
+  color: white;
+  background: #115b59;
+  border-color: #115b59;
+}
+.matrix button,
+.matrix summary {
+  cursor: pointer;
+}
+.matrix :focus-visible {
+  outline: 3px solid #388dd2;
+  outline-offset: 2px;
+}
+.netCanvas {
+  border-radius: 10px;
+  background: #f6f9fc;
+  border: 1px solid #e0e9ef;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.netCanvas .flowBox {
+  position: relative;
+  border: 1.5px solid #8eaabe;
+  border-radius: 9px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 181px;
+  height: 52px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+}
+.netCanvas .flowBox.test {
+  background: #e3f1ff;
+  border-color: #72a1d3;
+}
+.netCanvas .flowBox.review {
+  background: #f0ebff;
+  border-color: #a48bd6;
+}
+.netCanvas .flowBox.oracle {
+  background: #e3f7ee;
+  border-color: #68af97;
+}
+.netCanvas .flowBox.score {
+  background: #174962;
+  color: #fff;
+  border-color: #174962;
+}
+.netCanvas .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+.matrix summary,
+.matrix a,
+.netTable button {
+  color: #006d65;
+  font-weight: 620;
+  font-size: 14px;
+}
+.matrix ul {
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.matrix .netReply {
+  border-top: 1px solid #dee9ec;
+  padding: 12px 0;
+}
+.matrix .netReply:first-of-type {
+  margin-top: 14px;
+}
+.matrix pre {
+  font-size: 12px;
+  max-height: 380px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: #f2f7f9;
+}
+.matrix progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  accent-color: var(--teal);
+  margin-top: 10px;
+}
+.matrix .netTable {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 14px 0;
+}
+.netTable table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.netTable th,
+.netTable td {
+  padding: 12px 9px;
+  border-bottom: 1px solid #e1eaef;
+  white-space: nowrap;
+}
+.netTable th {
+  font-size: 12px;
+  color: #4a6476;
+  background: #f1f6f9;
+}
+.netTable td:last-child {
+  white-space: normal;
+}
+.netTable button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.netTable .focused {
+  background: #ecfaf6;
+}
+.netGood {
+  color: #057262;
+  font-weight: 650;
+}
+.netWarn,
+.matrix [role="alert"] {
+  color: #994316;
+  font-weight: 600;
+}
+.matrix .netFree {
+  margin: 12px 0;
+}
+@media (max-width: 650px) {
+  .matrix .panel {
+    padding: 14px;
+  }
+  .netCanvas {
+    max-height: 208px;
+  }
+  .matrix .netLine {
+    gap: 8px;
+  }
+  .matrix select {
+    font-size: 13px;
+  }
+  .matrix .netTable {
+    border-right: 1px solid #ccdbe0;
+  }
+  .netTable th:first-child,
+  .netTable td:first-child {
+    position: sticky;
+    left: 0;
+    background: #f5f9fa;
+  }
+  .matrix .netPairs button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .matrix .react-flow__controls {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .matrix .panel.pad {
+    padding: 14px;
+  }
+  .matrix .netCanvas {
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .matrix * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

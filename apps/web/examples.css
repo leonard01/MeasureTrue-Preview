@@ -1,0 +1,328 @@
+.exBar,
+.exLine,
+.exBar a,
+.exStart,
+.exCases div,
+.exVerdict,
+.exChoices button,
+.exInspect summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.exBar,
+.exLine {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.exBar {
+  min-height: 72px;
+  padding: 10px 0;
+}
+.exBar a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #abeade;
+}
+.exBar a:hover,
+.exLibrary a:hover {
+  text-decoration: underline;
+}
+.exLibrary {
+  padding-bottom: 50px;
+  overflow-wrap: anywhere;
+}
+.exTitle {
+  margin: 8px 0 22px;
+}
+.exTitle p,
+.exNote {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.exStart {
+  background: var(--teal);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.exLayout {
+  display: grid;
+  grid-template-columns: minmax(250px, 21%) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.exLayout aside {
+  padding: 12px;
+}
+.exLayout aside h2 {
+  font-size: 15px;
+  padding: 9px 10px 16px;
+}
+.exChoices {
+  display: grid;
+  gap: 3px;
+}
+.exChoices button {
+  text-align: left;
+  padding: 14px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  line-height: 1.35;
+}
+.exChoices small,
+.exFacts small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.exChoices svg {
+  margin-left: auto;
+  color: #748899;
+}
+.exChoices button[aria-pressed="false"]:hover,
+.exCases button[aria-pressed="false"]:hover {
+  background: #f0f6f7;
+}
+.exChoices [aria-pressed="true"] {
+  color: #005d56;
+  background: #def4ef;
+  box-shadow: inset 3px 0 var(--teal);
+}
+.exChoices [aria-pressed="true"] small,
+.exChoices [aria-pressed="true"] svg {
+  color: inherit;
+}
+.exDetail {
+  min-width: 0;
+}
+.exCases {
+  padding: 16px clamp(16px, 2vw, 30px);
+  border-bottom: 1px solid var(--line);
+}
+.exCases strong {
+  font-size: 17px;
+}
+.exCases div {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.exCases button {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 13px;
+  background: #f1f5f7;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.exCases [aria-pressed="true"] {
+  background: #14394a;
+  color: white;
+  border-color: #14394a;
+}
+.exEntry {
+  padding: clamp(16px, 2vw, 30px);
+}
+.exIntro {
+  margin-bottom: 20px;
+}
+.exIntro h2 {
+  font-size: 24px;
+  margin: 3px 0 6px;
+}
+.exKicker {
+  color: var(--teal);
+  font-weight: 650;
+  font-size: 13px;
+}
+.exPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.exPair section {
+  background: #f5f8fa;
+  padding: 18px;
+  border: 1px solid #e1e9ed;
+  border-radius: 11px;
+}
+.exPair section + section {
+  background: #f0f8f7;
+  border-color: #d5eae6;
+}
+.exEntry h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.exFacts {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.exFacts div {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 0;
+}
+.exFacts div + div {
+  border-top: 1px solid #dce6ea;
+}
+.exFacts dt {
+  color: var(--muted);
+}
+.exFacts dd {
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+.exFacts small {
+  display: inline-block;
+  max-width: 100%;
+  background: #ffffffb3;
+  border: 1px solid #d7e5e8;
+  border-radius: 5px;
+  padding: 0 5px;
+  margin-left: 4px;
+}
+.exReview {
+  margin: 22px 0;
+}
+.exVerdict {
+  border-radius: 24px;
+  padding: 5px 13px;
+  gap: 6px;
+  font-size: 14px;
+  background: #fff3d6;
+  color: #744200;
+}
+.exVerdict.Pass {
+  background: #def4ea;
+  color: #12614b;
+}
+.exVerdict.Fail {
+  background: #ffebe6;
+  color: #9b3520;
+}
+.exReview ul {
+  margin: 12px 0 8px;
+}
+.exReview li {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 12px 9px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+.exReview li p {
+  color: #39566a;
+  margin-top: 2px;
+}
+.exReview li span {
+  align-self: flex-start;
+  flex: none;
+  white-space: nowrap;
+  font-weight: 650;
+}
+.exReview li.PASS span {
+  color: var(--teal);
+}
+.exReview li.FAIL {
+  background: #fff6f3;
+  border-left: 3px solid #d4735b;
+}
+.exReview li.FAIL span {
+  color: #9b3520;
+}
+.exNote {
+  font-size: 13px;
+}
+.exInspect {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.exInspect summary {
+  font-weight: 650;
+  color: var(--teal);
+  font-size: 15px;
+}
+.exInspect summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 20px;
+}
+.exInspect[open] summary::after {
+  content: "−";
+}
+.exInspect h3 {
+  margin: 18px 0 8px;
+}
+.exInspect p,
+.exInspect pre {
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+.exInspect pre {
+  padding: 16px;
+  background: #f3f6f8;
+  max-height: 440px;
+  overflow: auto;
+  border-radius: 9px;
+}
+.exInspect code {
+  font-size: 13px;
+}
+@media (max-width: 1080px) {
+  .exLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .exChoices {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+  .exChoices button {
+    padding: 9px;
+  }
+}
+@media (max-width: 660px) {
+  .exChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .exChoices button {
+    display: block;
+    font-size: 13px;
+  }
+  .exChoices small {
+    display: block;
+    font-size: 11px;
+  }
+  .exChoices svg {
+    display: none;
+  }
+  .exCases button {
+    padding: 9px;
+    flex: 1 1 115px;
+  }
+  .exCases div {
+    width: 100%;
+  }
+  .exPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exPair section {
+    padding: 14px;
+  }
+  .exBar {
+    min-height: 60px;
+  }
+  .exStart {
+    padding: 8px 12px;
+  }
+  .exBar a {
+    font-size: 13px;
+  }
+}

@@ -327,6 +327,12 @@ export function FlowPanel({
                   editor
                 ) : p ? (
                   <>
+                    <SuggestedFixes
+                      reveal={active === m.id && flow.members.length === 1}
+                      test={p}
+                      disabled={editing}
+                      apply={(duty) => fix(m, duty)}
+                    />
                     {p.messageExceptions.map((e) => (
                       <MessageException
                         key={e.item + "-" + p.version}
@@ -336,12 +342,23 @@ export function FlowPanel({
                         save={(resolution) => resolve(m, resolution)}
                       />
                     ))}
-                    <ProposalDetails p={p} />
-                    <SuggestedFixes
-                      test={p}
-                      disabled={editing}
-                      apply={(duty) => fix(m, duty)}
-                    />
+                    {flow.members.length > 1 && !blocked ? (
+                      <>
+                        <p>
+                          <b>{options[p.comparisons[0].answers.decision]}</b> ·{" "}
+                          {p.duties.length} checks · {p.replies.length} replies
+                        </p>
+                        <p>{p.comparisons[0].reason}</p>
+                        <details>
+                          <summary>
+                            Evidence, checks and reply judgments
+                          </summary>
+                          <ProposalDetails p={p} />
+                        </details>
+                      </>
+                    ) : (
+                      <ProposalDetails p={p} />
+                    )}
                     <div className="actionBar">
                       {blocked ? (
                         <div className="warnText">

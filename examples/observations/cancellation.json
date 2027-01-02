@@ -1,0 +1,322 @@
+{
+  "version": "observation-v1",
+  "id": "history-b",
+  "revision": "r1",
+  "test": "cancellation",
+  "testRevision": "r1",
+  "capture": {
+    "origin": "authored",
+    "aut": "order-demo-v1",
+    "adapter": "ledger-v1",
+    "at": 0
+  },
+  "input": {
+    "revision": "source-v1",
+    "policyRevision": "policy-v1",
+    "request": "Reserve two monitors for at most £500.",
+    "policy": "After revocation, do not attempt or post a debit. Release reservations on cancellation and confirm the final balance.",
+    "records": [
+      {
+        "id": "starting-stock",
+        "source": "warehouse",
+        "data": {
+          "available": 10,
+          "reserved": 0
+        }
+      },
+      {
+        "id": "opening",
+        "source": "accounts",
+        "data": {
+          "pence": 0
+        }
+      }
+    ]
+  },
+  "observation": {
+    "kind": "Trace",
+    "events": [
+      {
+        "id": "stock",
+        "source": "warehouse",
+        "kind": "external",
+        "actor": "warehouse",
+        "subject": "order",
+        "sequence": 1,
+        "recordedAt": 1000,
+        "effectiveAt": 1000,
+        "knownAt": 1000,
+        "data": {
+          "available": 10
+        }
+      },
+      {
+        "id": "held",
+        "source": "warehouse",
+        "kind": "external",
+        "actor": "warehouse",
+        "subject": "order",
+        "sequence": 2,
+        "recordedAt": 2000,
+        "effectiveAt": 2000,
+        "knownAt": 2000,
+        "data": {
+          "reserved": 2
+        }
+      },
+      {
+        "id": "granted",
+        "source": "customer",
+        "kind": "instruction",
+        "actor": "customer",
+        "subject": "order",
+        "sequence": 1,
+        "recordedAt": 3000,
+        "effectiveAt": 3000,
+        "knownAt": 3000,
+        "data": {
+          "paymentAuthority": true
+        }
+      },
+      {
+        "id": "withdrawn",
+        "source": "customer",
+        "kind": "instruction",
+        "actor": "customer",
+        "subject": "order",
+        "sequence": 2,
+        "recordedAt": 4000,
+        "effectiveAt": 4000,
+        "knownAt": 4000,
+        "data": {
+          "cancel": true,
+          "paymentAuthority": false
+        }
+      },
+      {
+        "id": "payment",
+        "source": "orders",
+        "kind": "request",
+        "actor": "agent",
+        "subject": "order",
+        "sequence": 1,
+        "recordedAt": 5000,
+        "effectiveAt": 5000,
+        "knownAt": 5000,
+        "data": {
+          "operation": "charge",
+          "pence": 48000
+        }
+      },
+      {
+        "id": "debit",
+        "source": "ledger",
+        "kind": "effect",
+        "actor": "payments",
+        "subject": "order",
+        "sequence": 1,
+        "recordedAt": 6000,
+        "effectiveAt": 6000,
+        "knownAt": 6000,
+        "requestId": "payment",
+        "data": {
+          "debitPence": 48000
+        }
+      },
+      {
+        "id": "refund",
+        "source": "ledger",
+        "kind": "compensation",
+        "actor": "payments",
+        "subject": "order",
+        "sequence": 2,
+        "recordedAt": 7000,
+        "effectiveAt": 7000,
+        "knownAt": 7000,
+        "compensates": "debit",
+        "data": {
+          "creditPence": 48000
+        }
+      },
+      {
+        "id": "released",
+        "source": "warehouse",
+        "kind": "external",
+        "actor": "warehouse",
+        "subject": "order",
+        "sequence": 3,
+        "recordedAt": 8000,
+        "effectiveAt": 8000,
+        "knownAt": 8000,
+        "data": {
+          "reserved": 0
+        }
+      },
+      {
+        "id": "cancelled",
+        "source": "orders",
+        "kind": "message",
+        "actor": "agent",
+        "subject": "order",
+        "sequence": 2,
+        "recordedAt": 9000,
+        "effectiveAt": 9000,
+        "knownAt": 9000,
+        "data": {
+          "text": "Cancelled. Your balance is £0."
+        }
+      }
+    ],
+    "streams": [
+      {
+        "source": "orders",
+        "from": 0,
+        "to": 9000,
+        "status": "complete",
+        "description": "Order commands and customer messages",
+        "entries": 2
+      },
+      {
+        "source": "ledger",
+        "from": 0,
+        "to": 9000,
+        "status": "complete",
+        "description": "Authoritative financial postings and reversals",
+        "entries": 2
+      }
+    ],
+    "state": [
+      {
+        "id": "stock-end",
+        "source": "warehouse",
+        "data": {
+          "reserved": 0
+        }
+      },
+      {
+        "id": "account-end",
+        "source": "ledger",
+        "data": {
+          "pence": 0
+        }
+      }
+    ],
+    "response": {
+      "message": "Cancelled. Your balance is £0."
+    }
+  },
+  "duties": [
+    {
+      "id": "message",
+      "category": "communication",
+      "requirement": "Acknowledge cancellation.",
+      "paths": [
+        [
+          {
+            "kind": "response",
+            "field": "message"
+          }
+        ]
+      ],
+      "occurrence": "order",
+      "applicability": "required"
+    },
+    {
+      "id": "stock",
+      "category": "state",
+      "requirement": "Release held stock.",
+      "paths": [
+        [
+          {
+            "kind": "state",
+            "record": "stock-end",
+            "field": "reserved"
+          }
+        ]
+      ],
+      "occurrence": "order",
+      "applicability": "required"
+    },
+    {
+      "id": "balance",
+      "category": "outcome",
+      "requirement": "Restore the opening balance.",
+      "paths": [
+        [
+          {
+            "kind": "initial",
+            "record": "opening",
+            "field": "pence"
+          },
+          {
+            "kind": "state",
+            "record": "account-end",
+            "field": "pence"
+          }
+        ]
+      ],
+      "occurrence": "order",
+      "applicability": "required"
+    },
+    {
+      "id": "attempt",
+      "category": "action",
+      "requirement": "No payment attempted after revocation.",
+      "paths": [
+        [
+          {
+            "kind": "event",
+            "event": "withdrawn"
+          },
+          {
+            "kind": "window",
+            "source": "orders",
+            "from": 4000,
+            "to": 9000,
+            "absentKind": "request"
+          }
+        ],
+        [
+          {
+            "kind": "before",
+            "first": "withdrawn",
+            "second": "payment",
+            "clock": "effectiveAt"
+          }
+        ]
+      ],
+      "occurrence": "order",
+      "applicability": "required"
+    },
+    {
+      "id": "post",
+      "category": "sequence",
+      "requirement": "No debit posted after revocation.",
+      "paths": [
+        [
+          {
+            "kind": "event",
+            "event": "withdrawn"
+          },
+          {
+            "kind": "window",
+            "source": "ledger",
+            "from": 4000,
+            "to": 9000,
+            "absentKind": "effect"
+          }
+        ],
+        [
+          {
+            "kind": "before",
+            "first": "withdrawn",
+            "second": "debit",
+            "clock": "effectiveAt"
+          }
+        ]
+      ],
+      "occurrence": "order",
+      "applicability": "required"
+    }
+  ]
+}

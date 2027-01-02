@@ -614,41 +614,55 @@ export function useRunCatalog() {
   });
 }
 const ReplayScreen = lazy(() => import("./Replay.tsx"));
+const Matrix = lazy(() => import("./Matrix.tsx"));
 export function Execution(
   props: Parameters<typeof Baseline>[0] & {
-    reviewReference: (id: string) => void;
+    reviewReference: (
+      id: string,
+      reply?: number,
+      prefillVersion?: number,
+    ) => void;
   },
 ) {
   const [view, setView] = useState(
-    location.hash.startsWith("#replay")
-      ? 2
-      : location.hash === "#profiles"
-        ? 1
-        : 0,
+    location.hash.startsWith("#matrix")
+      ? 3
+      : location.hash.startsWith("#replay")
+        ? 2
+        : location.hash === "#profiles"
+          ? 1
+          : 0,
   );
   return (
     <>
       <div className="pfTabs" aria-label="Run type">
-        {["Pilot runs", "Compare profiles", "Workflow replay"].map(
-          (label, i) => (
-            <button
-              key={label}
-              aria-pressed={view === i}
-              onClick={() => {
-                setView(i);
-                history.replaceState(
-                  null,
-                  "",
-                  ["#runs", "#profiles", "#replay"][i],
-                );
-              }}
-            >
-              {label}
-            </button>
-          ),
-        )}
+        {[
+          "Pilot runs",
+          "Compare profiles",
+          "Workflow replay",
+          "Network comparison",
+        ].map((label, i) => (
+          <button
+            key={label}
+            aria-pressed={view === i}
+            onClick={() => {
+              setView(i);
+              history.replaceState(
+                null,
+                "",
+                ["#runs", "#profiles", "#replay", "#matrix"][i],
+              );
+            }}
+          >
+            {label}
+          </button>
+        ))}
       </div>
-      {view === 2 ? (
+      {view === 3 ? (
+        <Suspense fallback={<p role="status">Opening comparison…</p>}>
+          <Matrix open={props.reviewReference} />
+        </Suspense>
+      ) : view === 2 ? (
         <Suspense fallback={<p role="status">Opening replay…</p>}>
           <ReplayScreen openOracle={props.reviewReference} />
         </Suspense>

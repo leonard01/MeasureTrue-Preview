@@ -1,4 +1,28 @@
+import { baselineActivity } from "./inventory-baseline.ts";
+import { dirname } from "node:path";
+import {
+  inbox,
+  prepareChanges,
+  type ScopeCommand,
+} from "../../packages/oracle/disputes.ts";
+import {
+  clarificationSchema,
+  type Clarification,
+} from "../../packages/contracts/oracle-profiles.ts";
 import Fastify from "fastify";
+import { assurance } from "./assurance.ts";
+import {
+  assuranceSchema,
+  type AssuranceCommand,
+} from "../../packages/contracts/assurance.ts";
+import { windowService } from "./live-window.ts";
+import { registerInventory } from "./inventory.ts";
+import { registerAML } from "./aml.ts";
+import { amlCases, amlPair } from "../../packages/projects/aml.ts";
+import { registerObservations } from "./observations.ts";
+import { registerProjects } from "./projects.ts";
+import { registerMatrix } from "./matrix.ts";
+import type { Adapter } from "../../packages/adapters/rest.ts";
 import { auditor } from "./audit.ts";
 import { executionService } from "./execution.ts";
 import { workflows } from "../../packages/execution/replay.ts";
@@ -13,14 +37,14 @@ import {
 import { exportProfiles } from "../../packages/reporting/profiles.ts";
 import {
   editSchema,
-  assessmentSchema,
   confirmMappingSchema,
   type ConfirmMapping,
-  type Assessment,
   type Edit,
 } from "../../packages/contracts/replay.ts";
 import {
   replaySchema,
+  replayAllSchema,
+  type ReplayAllCommand,
   type ReplayCommand,
 } from "../../packages/contracts/replay.ts";
 import {
@@ -67,6 +91,7 @@ export async function buildApp(
   assets = false,
   provider?: Provider,
   tester?: Tester,
+  staging?: Adapter,
 ) {
   const app = Fastify({
     bodyLimit: 32000,
@@ -74,6 +99,7 @@ export async function buildApp(
   });
   const store = await openStore(path);
   const activity = activityTracker();
+  const liveOracle = windowService(store.liveWindows, activity, tester);
   const execution = executionService(store, tester, activity);
   const investigation = veracity(store);
   const paired = pairedReview(store, provider, activity);
@@ -91,6 +117,8 @@ export async function buildApp(
     batchFor(id) === batches.extended ? audits.extended : audits.starter;
   app.addHook("onClose", async () => {
     try {
+      await inventory.wait();
+      await liveOracle.wait();
       await execution.wait();
       await paired.wait();
       await Promise.all(Object.values(audits).map((a) => a.wait()));
@@ -130,14 +158,62 @@ export async function buildApp(
     });
   });
   await app.register(swagger, {
-    openapi: { info: { title: "MeasureTrue local API", version: "0.2.0" } },
+    openapi: {
+      info: { title: "MeasureTrue local API", version: "0.3.0-rc.1" },
+    },
   });
   app.get("/api/openapi.json", { schema: { hide: true } }, async () =>
     app.swagger(),
   );
+  registerObservations(app, store.observations);
+  const amlActivity = registerAML(app, store.observations.aml);
+  app.get("/api/aml", () => amlCases);
+  app.get<{ Params: { test:string } }>("/api/aml/:test", req => amlPair(req.params.test));
+  const inventory = registerInventory(
+    app,
+    store.observations,
+    activity,
+    tester,
+    dirname(path),
+  );
+  registerProjects(app, store, activity, staging);
+  await registerMatrix(app, store, activity, execution.claimMatrix, tester);
   app.get("/api/blind", async (req) => audit(req.query).report());
   app.get("/api/paired", paired.report);
-  app.get("/api/activity", activity.snapshot);
+  app.get("/api/oracle-profiles", store.oracleProfiles.report);
+  app.get("/api/oracle-profiles/live", () => liveOracle.report());
+  app.get("/api/oracle-profiles/live/archive", () => liveOracle.report(true));
+  app.post<{ Body: { action: "compare" } }>(
+    "/api/oracle-profiles/live",
+    {
+      schema: {
+        body: {
+          type: "object",
+          properties: {
+            action: { enum: ["compare"], type: "string" },
+          },
+          required: ["action"],
+          additionalProperties: false,
+        },
+      },
+    },
+    () => liveOracle.start(),
+  );
+  app.post<{ Body: Clarification }>(
+    "/api/oracle-profiles",
+    { schema: { body: clarificationSchema } },
+    (req) => store.oracleProfiles.decide(req.body),
+  );
+  app.get("/api/activity", async () =>
+    baselineActivity(dirname(path), await amlActivity(activity.snapshot())),
+  );
+  const optional = assurance(store);
+  app.get("/api/assurance", optional.catalog);
+  app.post<{ Body: AssuranceCommand }>(
+    "/api/assurance",
+    { schema: { body: assuranceSchema } },
+    (req) => optional.execute(req.body),
+  );
   app.get("/api/veracity", investigation.view);
   app.get("/api/veracity/comparison", async () => savedComparison());
   app.get("/api/veracity/rp1", async () => savedRP1());
@@ -186,11 +262,6 @@ export async function buildApp(
     { schema: { body: editSchema } },
     (r) => workflow.edit(r.body),
   );
-  app.post<{ Body: Assessment }>(
-    "/api/replays/assessments",
-    { schema: { body: assessmentSchema } },
-    (r) => workflow.assess(r.body),
-  );
   app.post<{ Body: ConfirmMapping }>(
     "/api/replays/confirmations",
     { schema: { body: confirmMappingSchema } },
@@ -206,6 +277,11 @@ export async function buildApp(
     "/api/replays",
     { schema: { body: replaySchema } },
     (r) => workflow.run(r.body),
+  );
+  app.post<{ Body: ReplayAllCommand }>(
+    "/api/replays/batch",
+    { schema: { body: replayAllSchema } },
+    (r) => workflow.runAll(r.body),
   );
   app.get("/api/execution/comparisons", execution.comparisons);
   app.get<{ Params: { id: string } }>(
@@ -299,6 +375,51 @@ export async function buildApp(
       return reply.code(202).send({ started: true });
     },
   );
+  async function disputeMembers() {
+    const generated = await store.projects.samples();
+    return Promise.all(
+      generated.map(async (sample) => ({
+        sample,
+        state: await store.read(sample),
+      })),
+    );
+  }
+  app.get("/api/disputes", async () => inbox(await disputeMembers()));
+  app.post<{ Body: ScopeCommand }>(
+    "/api/disputes",
+    {
+      schema: {
+        body: {
+          type: "object",
+          additionalProperties: false,
+          required: ["action", "targets"],
+          properties: {
+            action: { enum: ["repair", "revalidate", "approve"] },
+            group: { type: "string", pattern: "^[a-f0-9]{64}$" },
+            targets: {
+              type: "array",
+              minItems: 1,
+              maxItems: 100,
+              items: {
+                type: "object",
+                additionalProperties: false,
+                required: ["id", "pin"],
+                properties: {
+                  id: { type: "string" },
+                  pin: { type: "string", pattern: "^[a-f0-9]{64}$" },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    async (req) => {
+      const rows = prepareChanges(await disputeMembers(), req.body);
+      await store.saveRows(rows);
+      return inbox(await disputeMembers());
+    },
+  );
   app.get("/api/suite", async () =>
     Promise.all(
       samples.map(async (sample) => {
@@ -340,8 +461,18 @@ export async function buildApp(
   const params = {
     type: "object",
     required: ["id"],
-    properties: { id: { type: "string", enum: samples.map((x) => x.id) } },
+    properties: {
+      id: { type: "string", pattern: "^(T(0[1-9]|1[0-2])|G[a-f0-9]{12})$" },
+    },
   };
+  async function getSample(
+    id: string,
+  ): Promise<import("../../packages/oracle/pack.ts").Sample> {
+    const s =
+      samples.find((s) => s.id === id) ?? (await store.projects.sample(id));
+    if (!s) throw new Invalid("Unknown test.");
+    return s;
+  }
   const response = {
     200: {
       description:
@@ -360,7 +491,7 @@ export async function buildApp(
     "/api/tests/:id",
     { schema: { params, response } },
     async (req) => {
-      const sample = samples.find((s) => s.id === req.params.id)!;
+      const sample = await getSample(req.params.id);
       return project(sample, await store.read(sample));
     },
   );
@@ -368,10 +499,10 @@ export async function buildApp(
     "/api/tests/:id",
     { schema: { params, body: commandSchema, response } },
     async (req) => {
-      const sample = samples.find((s) => s.id === req.params.id)!;
-      await paired.guard([sample.id]);
+      const sample = await getSample(req.params.id);
+      if (!sample.source) await paired.guard([sample.id]);
       const state = await store.save(sample, req.body);
-      if (req.body.action === "approve")
+      if (req.body.action === "approve" && !sample.source)
         await forTest(sample.id).afterApproval();
       return project(sample, state);
     },

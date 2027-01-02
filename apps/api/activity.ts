@@ -1,6 +1,14 @@
 // Per-workbench progress. Timings include time awaiting a managed provider slot.
 // Only operation labels and counters cross this boundary, never prompts or answers.
-export type Area = "paired" | "starter" | "extended" | "runs";
+export type Area =
+  | "inventory"
+  | "oracle"
+  | "paired"
+  | "starter"
+  | "extended"
+  | "runs"
+  | "connection"
+  | "matrix";
 export type Task = {
   area: Area;
   test: string;

@@ -81,8 +81,7 @@ export function check(d: Duty, c: Rule, ctx: Context): Finding {
     return {
       status: "Inconclusive",
       signal: result.grade,
-      reason:
-        "Text alone cannot verify meaning. A separate human assessment is required.",
+      reason: "Text alone cannot verify meaning. See the Oracle assessment.",
       children: [result],
     };
   }
@@ -151,7 +150,8 @@ function evaluate(d: Duty, c: Rule, ctx: Context): Finding {
   if (c.op === "assess")
     return {
       status: "Inconclusive",
-      reason: "Requires a separate human judgment.",
+      reason:
+        "The Oracle assesses meaning. This step has no independent grade.",
     };
   if (c.op === "contains")
     return typeof value === "string"

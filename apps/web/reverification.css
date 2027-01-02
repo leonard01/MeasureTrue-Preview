@@ -1,0 +1,64 @@
+.rv-progress {
+  background: #f0f7f7;
+  border: 1px solid #cde3df;
+  color: #22504e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+.rv-progress > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.rv-progress progress {
+  width: 100%;
+  accent-color: var(--teal);
+  display: block;
+  margin-top: 6px;
+  height: 8px;
+}
+.rv-finding {
+  font-size: 13px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.rv-finding details > div {
+  padding: 6px 0;
+}
+.rv-finding strong {
+  display: block;
+}
+.it-review .rv-finding summary {
+  color: var(--teal);
+  font-size: 13px;
+}
+.it-review .rv-finding summary.it-warn {
+  color: #914414;
+}
+.it-review .rv-confirm {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  margin: 12px 0;
+  background: #fff4e2;
+  color: #75420d;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.it-review .rv-confirm input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--teal);
+}
+.it-judgment > div {
+  min-width: 0;
+}

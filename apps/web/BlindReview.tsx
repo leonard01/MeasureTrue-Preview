@@ -162,7 +162,12 @@ export function BlindReview({
             : "Loading reviews…"}
         </p>
       ) : extended && paired?.active ? (
-        <PairedReview data={paired} />
+        <>
+          <p className="muted">
+            {paired.profile?.id ?? "Legacy review"} · Two independent passes per test
+          </p>
+          <PairedReview data={paired} />
+        </>
       ) : (
         <BatchReview key={String(extended)} extended={extended} />
       )}

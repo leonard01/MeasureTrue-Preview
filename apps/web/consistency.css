@@ -1,0 +1,76 @@
+.consistency {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.consistency .netTable {
+  margin-top: 12px;
+}
+.consistency .netTable th,
+.consistency .netTable td {
+  white-space: nowrap;
+}
+.consistency summary {
+  font-size: 14px;
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.consistency .dutyTests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+.dutyTests button {
+  color: #115b59;
+  background: #eff7f5;
+  border: 1px solid #bddad6;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+.dutyTests button[aria-pressed="true"] {
+  background: #115b59;
+  color: white;
+}
+.dutyRows details {
+  border-top: 1px solid #dae6ea;
+  padding: 2px 8px;
+}
+.dutyRows details[open] {
+  background: #f6f9fb;
+  padding-bottom: 12px;
+}
+.dutyRows summary span:last-child {
+  float: right;
+  color: #486476;
+  font-weight: 500;
+}
+@media (max-width: 650px) {
+  .dutyRows summary span:last-child {
+    display: block;
+    float: none;
+    margin: 6px 0 0 18px;
+  }
+  .consistency .netLine select {
+    width: 100%;
+  }
+}
+.consistency .inspectPair {
+  font: inherit;
+  font-weight: 650;
+  color: #115b59;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.consistency tr.highlightFinding td {
+  background: #fff3da;
+  color: #734718;
+}

@@ -169,7 +169,7 @@ export function executionService(
     return comparisonReport(await store.readComparison(id), comparison === id);
   }
   async function startComparison(cmd: Selection) {
-    if (active || comparison)
+    if (active || comparison || matrixActive)
       throw new Invalid("A profile run is already active.");
     const problem = incompatible(cmd);
     if (problem) throw new Invalid(problem);
@@ -233,7 +233,7 @@ export function executionService(
     }
   }
   async function start(cmd: RunRequest, reviewId?: string) {
-    if (active || comparison)
+    if (active || comparison || matrixActive)
       throw new Invalid("A profile run is already active.");
     const id = randomUUID();
     active = id;
@@ -306,7 +306,14 @@ export function executionService(
       throw error;
     }
   }
+  let matrixActive = false;
+  function claimMatrix(value: boolean) {
+    if (value && (active || comparison || matrixActive))
+      throw new Invalid("A profile run is already active.");
+    matrixActive = value;
+  }
   return {
+    claimMatrix,
     catalog,
     start,
     get,

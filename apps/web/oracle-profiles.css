@@ -1,0 +1,93 @@
+.opStudy {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 44px;
+}
+.opOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+  gap: 12px;
+}
+.opOptions button,
+.opRule {
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+}
+.opOptions button {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.opOptions strong,
+.opRule strong {
+  font-size: 18px;
+  color: #122b3b;
+}
+.opOptions button[aria-pressed="true"] {
+  background: #eefbf7;
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.opOptions button:hover {
+  border-color: var(--teal);
+}
+.opQuestion {
+  display: grid;
+  gap: 10px;
+  background: #f5f8fa;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 14px;
+}
+.opQuestion blockquote {
+  border-left: 3px solid #8ba7b6;
+  padding-left: 12px;
+}
+.opScroll {
+  overflow: auto;
+  margin: 12px 0;
+}
+.opScroll table {
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+.opScroll th,
+.opScroll td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.opScroll td {
+  color: var(--teal);
+  font-weight: 600;
+}
+.opScroll td[data-grade="Pending"],
+.opScroll td[data-grade="Gap"] {
+  color: #92400e;
+}
+.opScroll td[data-grade="Fail"] {
+  color: #a12634;
+}
+.opRule summary {
+  font-size: 14px;
+  color: var(--teal);
+  font-weight: 600;
+}
+.opRule p,
+.opRule details {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.opRule pre {
+  padding: 12px;
+  overflow: auto;
+  max-height: 340px;
+  font-size: 13px;
+  background: #f5f8fa;
+}

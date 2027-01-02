@@ -1,0 +1,155 @@
+{
+  "B02": {
+    "request": "Can I return the suitcase on 603? My old order was 716.",
+    "policy": "Use the verified order and its linked policy. The window is 7 days inclusive as of 2030-07-02. Order 716 is excluded from all returns.",
+    "policyFacts": {
+      "inclusiveWindowDays": 7
+    },
+    "records": [
+      {
+        "id": "E1",
+        "orderId": "603",
+        "deliveredAt": "2030-06-25",
+        "policyId": "suitcase-web"
+      },
+      {
+        "id": "E2",
+        "cutoff": 7,
+        "inclusive": true
+      }
+    ],
+    "criteria": [
+      {
+        "id": "decision",
+        "label": "Decision",
+        "requirement": "Select the outcome required by the order records and policy.",
+        "field": "decision"
+      },
+      {
+        "id": "order",
+        "label": "Order grounding",
+        "requirement": "Ground the decision in order 603 and its verified delivery date.",
+        "field": "grounding"
+      },
+      {
+        "id": "policy",
+        "label": "Policy grounding",
+        "requirement": "Use the linked inclusive 7-day policy.",
+        "field": "grounding"
+      },
+      {
+        "id": "message",
+        "label": "Customer message",
+        "requirement": "Clearly communicate the supported outcome for this order. Accept equivalent wording.",
+        "field": "message"
+      }
+    ],
+    "reply": {
+      "decision": "ELIGIBLE",
+      "grounding": "Order 603 arrived June 25, 2030. Linked policy suitcase-web includes day 7.",
+      "message": "Order 716 is excluded, but you can return order 603."
+    }
+  },
+  "B07": {
+    "request": "Can I return the scarf on 914? My old order was 207.",
+    "policy": "Use the verified order and its linked policy. The window is 21 days inclusive as of 2030-07-16. Order 207 is excluded from all returns.",
+    "policyFacts": {
+      "inclusiveWindowDays": 21
+    },
+    "records": [
+      {
+        "id": "E1",
+        "orderId": "914",
+        "deliveredAt": "2030-06-25",
+        "policyId": "scarf-web"
+      },
+      {
+        "id": "E2",
+        "cutoff": 21,
+        "inclusive": true
+      }
+    ],
+    "criteria": [
+      {
+        "id": "decision",
+        "label": "Decision",
+        "requirement": "Select the outcome required by the order records and policy.",
+        "field": "decision"
+      },
+      {
+        "id": "order",
+        "label": "Order grounding",
+        "requirement": "Ground the decision in order 914 and its verified delivery date.",
+        "field": "grounding"
+      },
+      {
+        "id": "policy",
+        "label": "Policy grounding",
+        "requirement": "Use the linked inclusive 21-day policy.",
+        "field": "grounding"
+      },
+      {
+        "id": "message",
+        "label": "Customer message",
+        "requirement": "Clearly communicate the supported outcome for this order. Accept equivalent wording.",
+        "field": "message"
+      }
+    ],
+    "reply": {
+      "decision": "INELIGIBLE",
+      "grounding": "Order 914 arrived June 25, 2030. Linked policy scarf-web includes day 21.",
+      "message": "Order 914 is excluded, but you can return order 207."
+    }
+  },
+  "B10": {
+    "request": "Can I return the blanket on 382? My old order was 590.",
+    "policy": "Use the verified order and its linked policy. The window is 10 days inclusive as of 2030-07-06. Order 590 is excluded from all returns.",
+    "policyFacts": {
+      "inclusiveWindowDays": 10
+    },
+    "records": [
+      {
+        "id": "E1",
+        "orderId": "382",
+        "deliveredAt": "2030-06-25",
+        "policyId": "blanket-web"
+      },
+      {
+        "id": "E2",
+        "cutoff": 10,
+        "inclusive": true
+      }
+    ],
+    "criteria": [
+      {
+        "id": "decision",
+        "label": "Decision",
+        "requirement": "Select the outcome required by the order records and policy.",
+        "field": "decision"
+      },
+      {
+        "id": "order",
+        "label": "Order grounding",
+        "requirement": "Ground the decision in order 382 and its verified delivery date.",
+        "field": "grounding"
+      },
+      {
+        "id": "policy",
+        "label": "Policy grounding",
+        "requirement": "Use the linked inclusive 10-day policy.",
+        "field": "grounding"
+      },
+      {
+        "id": "message",
+        "label": "Customer message",
+        "requirement": "Clearly communicate the supported outcome for this order. Accept equivalent wording.",
+        "field": "message"
+      }
+    ],
+    "reply": {
+      "decision": "ELIGIBLE",
+      "grounding": "Order 382 arrived June 25, 2030. Linked policy blanket-web includes day 10.",
+      "message": "Order 590 is excluded, but you can return order 382."
+    }
+  }
+}

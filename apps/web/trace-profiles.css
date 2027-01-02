@@ -1,0 +1,170 @@
+.op-review {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 18px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+.op-review[role="status"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: #445d6b;
+}
+.op-review progress {
+  accent-color: var(--teal);
+  max-width: 100%;
+}
+.op-review .op-line,
+.op-line strong,
+.op-line button,
+.op-links,
+.op-reasons,
+.op-votes {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.op-line strong,
+.op-review button {
+  color: var(--teal);
+  font-weight: 650;
+}
+.op-line span {
+  color: #476270;
+}
+.op-line button {
+  margin-left: auto;
+  gap: 4px;
+}
+.op-line button[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.op-review .op-links {
+  margin-top: 10px;
+  color: #7e4a12;
+}
+.op-links button,
+.op-votes span {
+  background: #f1f6f8;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.op-links button:hover,
+.op-links button[aria-current] {
+  background: #dcf4ef;
+  text-decoration: underline;
+}
+.op-review .op-expanded {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.op-review .op-expanded p {
+  margin: 5px 0;
+}
+.op-review .op-table {
+  overflow: auto;
+}
+.op-table table {
+  width: 100%;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.op-table th,
+.op-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.op-review small {
+  margin-top: 5px;
+}
+.op-review h3 {
+  margin: 16px 0 6px;
+}
+.it-review .op-detail summary {
+  font-size: 13px;
+  padding: 4px 0;
+}
+.op-reasons {
+  align-items: flex-start;
+  padding: 7px 0 10px;
+  gap: 14px;
+}
+.op-reasons > div {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.op-reasons > div > div {
+  margin-top: 5px;
+  font-size: 14px;
+}
+.op-reasons strong {
+  display: block;
+  font-size: 13px;
+  color: #456270;
+}
+.op-votes {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.op-votes span {
+  color: #405c6a;
+}
+.op-review summary .op-votes {
+  margin: 0 0 0 9px;
+}
+.op-votes span.op-flag,
+.it-review .op-flag {
+  color: #8d470b;
+  background: #fff2da;
+}
+.it-judgment.op-disputed {
+  border-left: 3px solid #d99835;
+  padding: 9px 0 9px 10px;
+  align-items: flex-start;
+}
+.it-judgment.op-disputed > div {
+  min-width: 0;
+}
+@media (max-width: 680px) {
+  .op-line button {
+    margin-left: 0;
+  }
+  .op-review summary .op-votes {
+    margin: 4px 0 0;
+  }
+  .op-review {
+    padding: 12px;
+  }
+}
+
+.op-source {
+  display: block;
+  margin: 2px 0;
+}
+.op-review summary .op-votes span {
+  float: none;
+}
+
+.op-review .op-changes {
+  color: #456270;
+}
+.op-before {
+  border-left: 2px solid var(--line);
+  padding-left: 10px;
+}
+.op-table td strong {
+  color: var(--teal);
+}
+.op-review small {
+  overflow-wrap: anywhere;
+  display: block;
+}

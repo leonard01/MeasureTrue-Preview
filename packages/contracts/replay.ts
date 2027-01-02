@@ -2,7 +2,7 @@ import { Type as T, type Static } from "@sinclair/typebox";
 import type { Check } from "./index.ts";
 export const replaySchema = T.Object(
   {
-    test: T.String({ pattern: "^T(0[1-9]|1[0-2])$" }),
+    test: T.String({ pattern: "^(T(0[1-9]|1[0-2])|G[a-f0-9]{12})$" }),
     definition: T.String({ pattern: "^[a-f0-9]{64}$" }),
     reply: T.Integer({ minimum: 1, maximum: 6 }),
     through: T.Union([
@@ -13,6 +13,10 @@ export const replaySchema = T.Object(
   { additionalProperties: false },
 );
 export type ReplayCommand = Static<typeof replaySchema>;
+export const replayAllSchema = T.Omit(replaySchema, ["reply"], {
+  additionalProperties: false,
+});
+export type ReplayAllCommand = Static<typeof replayAllSchema>;
 export const groups = ["ALL", "ANY", "NONE"] as const;
 export type Group = (typeof groups)[number];
 export type Rule = Check | { op: Group; children: Rule[] };

@@ -21,7 +21,7 @@ function requireSame(actual: unknown, expected: unknown, where: string) {
 }
 // Compare against the unprojected fixture, independently of the pack mapper.
 export function sourceEvidence(s: Sample, masked = false): SourceView {
-  const raw = sources.find((x) => x.id === s.sourceId);
+  const raw = s.source ?? sources.find((x) => x.id === s.sourceId);
   if (!raw) throw Error("Unknown evidence source");
   const {
     request,
@@ -68,7 +68,7 @@ export function verifyEvidence(
   masked = false,
 ) {
   const { request, policy, policyFacts, records } = view;
-  const raw = sources.find((x) => x.id === s.sourceId);
+  const raw = s.source ?? sources.find((x) => x.id === s.sourceId);
   if (!raw || !records || !policyFacts)
     throw Error("Framework evidence mismatch · missing facts");
   // Round-trip the projected values rather than trusting a second call to the same mapper.

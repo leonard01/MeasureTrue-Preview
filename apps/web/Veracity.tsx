@@ -14,6 +14,7 @@ import "./veracity.css";
 import { Independence } from "./Independence.tsx";
 import { ReviewComparison } from "./ReviewComparison.tsx";
 import { Adjudication } from "./Adjudication.tsx";
+const Assurance = lazy(() => import("./Assurance.tsx"));
 const FactReview = lazy(() =>
   import("./FactReview.tsx").then((m) => ({ default: m.FactReview })),
 );
@@ -612,10 +613,15 @@ export function Veracity({ openOracle }: { openOracle: () => void }) {
       />
     );
   return (
-    <Study
-      openOracle={openOracle}
-      compare={() => switchStudy("#independence")}
-    />
+    <>
+      <Suspense fallback={<p role="status">Loading optional assurance…</p>}>
+        <Assurance openOracle={openOracle} />
+      </Suspense>
+      <Study
+        openOracle={openOracle}
+        compare={() => switchStudy("#independence")}
+      />
+    </>
   );
 }
 function Study({
